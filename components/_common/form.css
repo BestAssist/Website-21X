@@ -1,0 +1,245 @@
+/* HubSpot targets use per-instance ids; style the embed mount wrapper. */
+.hs-form-wrapper {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: #646464;
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+  letter-spacing: -0.6%;
+
+  .input {
+    position: relative;
+    margin-top: 10px;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  input,
+  select {
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    width: 100%;
+    position: relative;
+    background-color: #ffffff;
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0.599609 0.600098L4.59961 4.6001L8.59961 0.600098' stroke='%23646464' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 10px 6px;
+  }
+
+  /* Replace UA autofill (yellow/blue) — background + text only; border stays from base + :focus-visible */
+  input:not([type="submit"]):not([type="checkbox"]):-webkit-autofill,
+  input:not([type="submit"]):not([type="checkbox"]):-webkit-autofill:hover,
+  input:not([type="submit"]):not([type="checkbox"]):-webkit-autofill:focus,
+  input:not([type="submit"]):not([type="checkbox"]):-webkit-autofill:active,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: #646464;
+    caret-color: #646464;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+    box-shadow: 0 0 0 1000px #ffffff inset;
+    transition: background-color 50000s ease-in-out 0s;
+  }
+
+  input:not([type="submit"]):not([type="checkbox"]):autofill,
+  select:autofill,
+  textarea:autofill {
+    box-shadow: 0 0 0 1000px #ffffff inset;
+    color: #646464;
+  }
+
+  input:focus-visible,
+  select:focus-visible {
+    outline: none;
+    border: 1px solid #006fff;
+    background-color: white;
+  }
+
+  input[type="checkbox"] {
+    width: auto;
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    border-radius: 6px;
+  }
+
+  .hs-form-field {
+    margin-top: 24px;
+  }
+
+  .hs-form-required {
+    color: #006fff;
+  }
+
+  .hs-error-msg {
+    font-size: 12px;
+    color: #006fff;
+  }
+
+  input[type="submit"] {
+    background-color: #006fff;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+    width: 100%;
+    cursor: pointer;
+    margin-top: 24px;
+  }
+
+  input[name="firstname"],
+  input[name="email"] {
+    padding-left: 38px;
+  }
+
+  /* firstname icon */
+  .input:has(input[name="firstname"])::after {
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M14.25 15.75V14.25C14.25 13.4544 13.9339 12.6913 13.3713 12.1287C12.8087 11.5661 12.0456 11.25 11.25 11.25H6.75C5.95435 11.25 5.19129 11.5661 4.62868 12.1287C4.06607 12.6913 3.75 13.4544 3.75 14.25V15.75' stroke='%23646464' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9 8.25C10.6569 8.25 12 6.90685 12 5.25C12 3.59315 10.6569 2.25 9 2.25C7.34315 2.25 6 3.59315 6 5.25C6 6.90685 7.34315 8.25 9 8.25Z' stroke='%23646464' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 18px 18px;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+  }
+
+  /* firstname fake placeholder */
+  .input:has(input[name="firstname"]:placeholder-shown)::before {
+    content: "Enter your name...";
+    position: absolute;
+    left: 38px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #646464;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .input:has(input[name="firstname"]:not(:placeholder-shown))::before {
+    content: "";
+  }
+
+  /* email icon */
+  .input:has(input[name="email"])::after {
+    content: "";
+    background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16.5 5.25L9.75675 9.54525C9.52792 9.67816 9.268 9.74817 9.00337 9.74817C8.73875 9.74817 8.47883 9.67816 8.25 9.54525L1.5 5.25' stroke='%23646464' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M15 3H3C2.17157 3 1.5 3.67157 1.5 4.5V13.5C1.5 14.3284 2.17157 15 3 15H15C15.8284 15 16.5 14.3284 16.5 13.5V4.5C16.5 3.67157 15.8284 3 15 3Z' stroke='%23646464' stroke-width='1.3125' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 18px 18px;
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+  }
+
+  /* email fake placeholder */
+  .input:has(input[name="email"]:placeholder-shown)::before {
+    content: "Your email address";
+    position: absolute;
+    left: 38px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #646464;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .input:has(input[name="email"]:not(:placeholder-shown))::before {
+    content: "";
+  }
+
+  /* Mirrors live-demo-phone-row submitted + LiveDemoAnimatedBorder, CSS-only */
+  .submitted-message {
+    position: relative;
+    isolation: isolate;
+    max-width: 250px;
+    margin: 0.75rem auto;
+    box-sizing: border-box;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px 3px;
+    text-align: center;
+    color: #202020;
+    font-size: 14px;
+    line-height: 1.42857;
+    letter-spacing: -0.01em;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .submitted-message > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Base track + soft blue wash (Replaced React: 3px strip, bg #FAFAFA + first gradient) */
+  .submitted-message::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0, 111, 255, 0.2) 0%,
+        transparent 50%,
+        rgba(0, 111, 255, 0.12) 100%
+      ),
+      #fafafa;
+  }
+
+  /* Animated sweep (same as .animate-live-demo-border-sweep + live-demo-border-sweep in globals.css) */
+  .submitted-message::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      #006fff 50%,
+      transparent 100%
+    );
+    opacity: 0.75;
+    will-change: transform;
+    animation: live-demo-border-sweep 2.8s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .submitted-message::after {
+      animation: none;
+      transform: translateX(0);
+    }
+  }
+}
