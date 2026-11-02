@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { HERO } from "@/data/home-21x";
-import { ButtonLink, CONTAINER, GUTTER, Mark21X } from "../ui";
+import { BUTTON_HOVER, ButtonLink, CONTAINER, GUTTER, Mark21X } from "../ui";
 
 const MOBILE_QUERY = "(max-width: 767px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
@@ -49,6 +49,38 @@ function useHeroVideo() {
   }, [source]);
 
   return { videoRef, source };
+}
+
+/**
+ * The headline and subtitle take turns between three entrances, then repeat:
+ * 1. lines wipe in from left to right, the subtitle fades in;
+ * 2. lines drop from the top, the subtitle flips up from the center while it grows;
+ * 3. lines grow from nothing, the subtitle rises from below.
+ * Each entrance holds for 3 seconds, fades out, and the next one starts.
+ */
+const HERO_MODES = 3;
+const HERO_ENTER_MS = 5500;
+const HERO_HOLD_MS = 3000;
+const HERO_EXIT_MS = 1200;
+
+function useHeroMode() {
+  const [mode, setMode] = useState(1);
+  const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => {
+    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) return;
+    if (leaving) {
+      const timer = window.setTimeout(() => {
+        setMode((current) => (current % HERO_MODES) + 1);
+        setLeaving(false);
+      }, HERO_EXIT_MS);
+      return () => window.clearTimeout(timer);
+    }
+    const timer = window.setTimeout(() => setLeaving(true), HERO_ENTER_MS + HERO_HOLD_MS);
+    return () => window.clearTimeout(timer);
+  }, [mode, leaving]);
+
+  return leaving ? "hero-exit" : `hero-mode-${mode}`;
 }
 
 function VideoModal({ onClose }: { onClose: () => void }) {
@@ -100,7 +132,8 @@ function WatchVideoButton({ onClick, className }: { onClick: () => void; classNa
       type="button"
       onClick={onClick}
       className={cn(
-        "group text-primary flex cursor-pointer items-center gap-2 rounded-full border border-white/70 bg-white/35 py-1 pr-3 pl-1 font-medium backdrop-blur-[8px] transition-colors hover:bg-white/55 lg:pr-3.5",
+        "group text-primary flex cursor-pointer items-center gap-2 rounded-full border border-white/70 bg-white/35 py-1 pr-3 pl-1 font-medium backdrop-blur-[8px] transition-[background-color,box-shadow,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/55 hover:shadow-[0_14px_28px_-12px_rgba(29,36,56,0.35)] lg:pr-3.5",
+        BUTTON_HOVER,
         className,
       )}
     >
@@ -114,10 +147,11 @@ function WatchVideoButton({ onClick, className }: { onClick: () => void; classNa
 
 export default function HeroSection() {
   const { videoRef, source } = useHeroVideo();
+  const heroMode = useHeroMode();
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <section className="bg-primary">
+    <section className={cn("bg-primary", heroMode)}>
       <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#1d2438] md:aspect-video md:max-h-[810px] lg:aspect-auto lg:h-[min(56.25vw,810px)] lg:min-h-[600px]">
         <picture>
           <source media="(min-width: 768px)" srcSet={HERO.video.posterDesktop} />
@@ -153,16 +187,16 @@ export default function HeroSection() {
           <div className={cn(CONTAINER, "flex flex-col items-start gap-4 lg:gap-6")}>
             <h1 className="text-primary text-[30px] leading-[38px] font-semibold tracking-[-0.02em] md:text-h3 md:leading-[44px] lg:text-h2 lg:leading-[60px]">
               {HERO.lines.map((line, index) => (
-                <span key={line} className="hero-line block" style={{ animationDelay: `${index * 0.4}s` }}>
+                <span key={line} className="hero-title-line block w-fit" style={{ "--line": index } as CSSProperties}>
                   {line}
                 </span>
               ))}
-              <span className="hero-line block" style={{ animationDelay: "0.8s" }}>
+              <span className="hero-title-line block w-fit" style={{ "--line": HERO.lines.length } as CSSProperties}>
                 Powered by <Mark21X /> AI
               </span>
             </h1>
 
-            <p className="hero-fade text-body-xl text-secondary hidden max-w-[560px] lg:block">{HERO.subtitle}</p>
+            <p className="hero-copy text-body-xl text-secondary hidden max-w-[560px] lg:block">{HERO.subtitle}</p>
 
             <div className="hero-fade flex flex-wrap items-center gap-6">
               <div className="hidden items-start gap-6 lg:flex">
@@ -178,7 +212,7 @@ export default function HeroSection() {
       </div>
 
       <div className={cn("flex flex-col items-center gap-6 pt-6 pb-8 md:gap-7 md:pt-8 md:pb-10 lg:hidden", GUTTER)}>
-        <p className="text-body-md md:text-body-lg text-secondary max-w-[560px] text-center">{HERO.subtitle}</p>
+        <p className="hero-copy text-body-md md:text-body-lg text-secondary max-w-[560px] text-center">{HERO.subtitle}</p>
         <div className="flex flex-col items-center gap-6 md:flex-row">
           <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>
           <ButtonLink href={HERO.secondaryCta.href} variant="secondary">

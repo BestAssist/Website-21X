@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CUSTOMER_STORIES, KEY_NUMBERS, RESULTS_SECTION, type KeyNumber } from "@/data/home-21x";
-import { Section, SectionHeader } from "../ui";
+import { CARD_HOVER, Section, SectionHeader } from "../ui";
+import { cn } from "@/lib/utils";
 
 function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
   if (!bars) {
@@ -31,7 +32,7 @@ export default function ResultsSection() {
       <div className="flex flex-col gap-6">
         <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">
           {KEY_NUMBERS.map((stat) => (
-            <li key={stat.value} className="border-primary flex flex-col gap-2 rounded-2xl border px-4 py-6 md:px-7 md:py-8">
+            <li key={stat.value} className={cn("border-primary bg-secondary hover:bg-primary flex flex-col gap-2 rounded-2xl border px-4 py-6 md:px-7 md:py-8", CARD_HOVER)}>
               <MiniVisual bars={stat.bars} />
               <p className="text-h4 lg:text-h3 text-primary whitespace-nowrap">{stat.value}</p>
               <p className="text-body-md text-secondary">{stat.label}</p>
@@ -43,7 +44,7 @@ export default function ResultsSection() {
           {CUSTOMER_STORIES.map((story) => (
             <li
               key={story.industry}
-              className="bg-primary border-primary flex flex-col gap-4 rounded-3xl border p-7 lg:min-h-[363px]"
+              className={cn("bg-primary border-primary hover:border-brand-200 flex flex-col gap-4 rounded-3xl border p-7 lg:min-h-[363px]", CARD_HOVER)}
             >
               <p className="text-body-sm text-brand font-semibold">{story.industry}</p>
               <div className="flex flex-col gap-1">

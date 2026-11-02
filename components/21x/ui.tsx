@@ -17,6 +17,10 @@ const TONE_CLASS: Record<Tone, string> = {
 export const CONTAINER = "mx-auto w-full max-w-content";
 export const GUTTER = "px-8 md:px-14 lg:px-10";
 
+/** Hover for cards: the card grows a little and lifts onto a deeper shadow. */
+export const CARD_HOVER =
+  "transition-[transform,box-shadow,border-color,background-color] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-[0_28px_56px_-20px_rgba(29,36,56,0.32)] motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100";
+
 /** Standard section spacing: 96 / 128 / 160px top and bottom. */
 export function Section({
   id,
@@ -82,11 +86,23 @@ export function SectionHeader({
 type ButtonVariant = "primary" | "secondary" | "glass" | "tertiary";
 type ButtonSize = "md" | "lg";
 
+/** Buttons grow slightly and lift onto a deeper shadow on hover, and press in on click. */
+export const BUTTON_HOVER =
+  "hover:-translate-y-0.5 hover:scale-[1.05] active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100";
+
 const BUTTON_VARIANT: Record<ButtonVariant, string> = {
-  primary: "bg-brand-solid text-white hover:bg-brand-solid-hover",
-  secondary: "bg-primary text-primary border border-primary hover:bg-secondary",
-  glass:
-    "text-primary border border-white/80 bg-white/60 backdrop-blur-[6px] hover:bg-white/80",
+  primary: cn(
+    "bg-brand-solid text-white hover:bg-brand-solid-hover hover:shadow-[0_14px_28px_-10px_rgba(0,155,73,0.6)]",
+    BUTTON_HOVER,
+  ),
+  secondary: cn(
+    "bg-primary text-primary border border-primary hover:bg-secondary hover:shadow-[0_14px_28px_-12px_rgba(29,36,56,0.35)]",
+    BUTTON_HOVER,
+  ),
+  glass: cn(
+    "text-primary border border-white/80 bg-white/60 backdrop-blur-[6px] hover:bg-white/80 hover:shadow-[0_14px_28px_-12px_rgba(29,36,56,0.35)]",
+    BUTTON_HOVER,
+  ),
   tertiary: "text-primary px-0! hover:opacity-80",
 };
 
@@ -120,13 +136,13 @@ export function ButtonLink({
           alt=""
           width={16}
           height={16}
-          className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+          className="size-4 transition-transform duration-700 group-hover:translate-x-0.5"
         />
       ) : null}
     </>
   );
   const classes = cn(
-    "group inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500",
+    "group inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[color,background-color,box-shadow,transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500",
     BUTTON_VARIANT[variant],
     BUTTON_SIZE[size],
     className,

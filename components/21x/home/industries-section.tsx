@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
+import { cn } from "@/lib/utils";
 import { FEATURED_INDUSTRIES, MORE_INDUSTRIES, getIndustryHref } from "@/data/industries";
 import { INDUSTRIES_SECTION, INDUSTRY_ICONS, SITE_LINKS } from "@/data/home-21x";
-import { ButtonLink, Section, SectionHeader } from "../ui";
+import { ButtonLink, CARD_HOVER, Section, SectionHeader } from "../ui";
 
 export default function IndustriesSection() {
   return (
@@ -16,9 +17,12 @@ export default function IndustriesSection() {
             <li key={industry.slug}>
               <Link
                 href={getIndustryHref(industry.slug)}
-                className="bg-primary border-primary hover:border-brand-200 flex h-full flex-col items-start gap-2.5 rounded-3xl border px-4 pt-5 pb-[18px] transition-[border-color,box-shadow] duration-200 hover:shadow-md lg:h-[228px]"
+                className={cn(
+                  "group bg-primary border-primary hover:border-brand-200 flex h-full flex-col items-start gap-2.5 rounded-3xl border px-4 pt-5 pb-[18px] lg:h-[228px]",
+                  CARD_HOVER,
+                )}
               >
-                <span className="flex size-10 items-center justify-center rounded-[10px] bg-[#e9f5ed]">
+                <span className="flex size-10 items-center justify-center rounded-[10px] bg-[#e9f5ed] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 group-hover:-rotate-6">
                   <Image src={INDUSTRY_ICONS[industry.slug]} alt="" width={20} height={20} />
                 </span>
                 <h3 className="text-h5 text-primary tracking-[-0.01em]">{industry.name}</h3>
@@ -28,7 +32,10 @@ export default function IndustriesSection() {
           ))}
         </ul>
 
-        <div className="border-brand-500 bg-primary flex flex-col items-start gap-4 rounded-2xl border-[1.5px] px-6 py-5 md:flex-row md:items-center md:justify-between">
+        <div className={cn(
+            "border-brand-500 bg-primary flex flex-col items-start gap-4 rounded-2xl border-[1.5px] px-6 py-5 md:flex-row md:items-center md:justify-between",
+            "transition-[transform,box-shadow] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_24px_48px_-20px_rgba(0,155,73,0.4)] motion-reduce:hover:translate-y-0",
+          )}>
           <p className="text-body-md text-primary font-medium">
             <span className="font-semibold">Built for More.</span>{" "}
             {MORE_INDUSTRIES.map((industry) => (
