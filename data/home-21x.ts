@@ -1,0 +1,259 @@
+/**
+ * Homepage content for the 21X redesign (final design V7, Option A).
+ * Kept in one place so it can move into Sanity without touching the components.
+ */
+
+const ASSETS = "/assets/21x";
+
+export const SITE_LINKS = {
+  contact: "/contact",
+  liveCall: "/try",
+  signIn: "https://accounts.structurely.com/",
+  /** Product pages are planned; until they exist, the offer links go to sales. */
+  platform: "/contact",
+  developers: "/contact",
+} as const;
+
+export const HERO = {
+  lines: ["Every conversation", "Every channel"],
+  subtitle:
+    "The enterprise AI-agent platform that turns customer conversations across voice, SMS/RCS, and email into revenue.",
+  primaryCta: { label: "Talk to our team", href: SITE_LINKS.contact },
+  secondaryCta: { label: "Hear a live AI call", href: SITE_LINKS.liveCall },
+  video: {
+    desktop: "/videos/21x-hero-desktop.mp4",
+    mobile: "/videos/21x-hero-mobile.mp4",
+    posterDesktop: `${ASSETS}/hero/hero-poster-desktop.jpg`,
+    posterMobile: `${ASSETS}/hero/hero-poster-mobile.jpg`,
+  },
+};
+
+export type CustomerLogo = {
+  name: string;
+  src: string;
+  /** Size in the desktop grid; tablet keeps it, mobile scales it down. */
+  width: number;
+  height: number;
+};
+
+export const CUSTOMER_LOGOS: readonly CustomerLogo[] = [
+  { name: "Rocket", src: "rocket.png", width: 151, height: 28 },
+  { name: "Mutual of Omaha", src: "mutual-of-omaha.png", width: 78, height: 54 },
+  { name: "UWM", src: "uwm.png", width: 99, height: 42 },
+  { name: "Lower", src: "lower.png", width: 114, height: 37 },
+  { name: "Ethos", src: "ethos.png", width: 150, height: 28 },
+  { name: "AVFlight", src: "avflight.png", width: 151, height: 28 },
+  { name: "eMortgage Capital", src: "emortgage-capital.png", width: 136, height: 31 },
+  { name: "Sierra Interactive", src: "sierra-interactive.png", width: 160, height: 19 },
+  { name: "QuinStreet", src: "quinstreet.png", width: 143, height: 29 },
+  { name: "ValleyDreamTeam", src: "valleydreamteam.png", width: 88, height: 48 },
+  { name: "Follow Up Boss", src: "follow-up-boss.svg", width: 103, height: 41 },
+  { name: "Detroit Pistons", src: "detroit-pistons.svg", width: 56, height: 56 },
+  { name: "GameAbove", src: "gameabove.svg", width: 152, height: 26 },
+  { name: "eXp Realty", src: "exp-realty.png", width: 90, height: 47 },
+  { name: "HomeGenius", src: "homegenius.svg", width: 162, height: 30 },
+  { name: "Salesforce", src: "salesforce.svg", width: 74, height: 52 },
+  { name: "Golf Channel", src: "golf-channel.svg", width: 116, height: 36 },
+  { name: "Avfuel", src: "avfuel.png", width: 40, height: 57 },
+  { name: "Premier Jets", src: "premier-jets.png", width: 140, height: 44 },
+].map((logo) => ({ ...logo, src: `${ASSETS}/customer-logos/${logo.src}` }));
+
+export const INDUSTRY_ICONS: Record<string, string> = {
+  sports: `${ASSETS}/icons/trophy.svg`,
+  mortgage: `${ASSETS}/icons/landmark.svg`,
+  aviation: `${ASSETS}/icons/plane.svg`,
+};
+
+export const INDUSTRIES_SECTION = {
+  title: "Built for the industries where conversations matter",
+  subtitle:
+    "A decade of AI experience. Millions of conversations. Built to deliver real business outcomes.",
+};
+
+export type StoryCard = {
+  still: string;
+  animation: string;
+  /** Screen reader description of the animated scene. */
+  description: string;
+  painPoint: string;
+};
+
+export const STORY_SECTION = {
+  title: "Better conversations. More opportunities.",
+  subtitle: "One customer story. A better experience at every touchpoint.",
+  footnote:
+    "An example customer story · Voice, text and email, connected around your customer.",
+};
+
+export const STORY_CARDS: readonly StoryCard[] = [
+  {
+    still: `${ASSETS}/story-cards/21x-01-instant-response.png`,
+    animation: `${ASSETS}/story-cards/21x-01-instant-response.gif`,
+    description:
+      "Be there. Right away. James calls in the morning and the 21X AI answers live: “Hi James. Happy to help.”",
+    painPoint: "No more leads waiting hours for a first reply.",
+  },
+  {
+    still: `${ASSETS}/story-cards/21x-02-connected-channels.png`,
+    animation: `${ASSETS}/story-cards/21x-02-connected-channels.gif`,
+    description:
+      "Every channel. One conversation. James moves from voice to text to email, and his story stays with him.",
+    painPoint: "No more customers repeating themselves on every channel.",
+  },
+  {
+    still: `${ASSETS}/story-cards/21x-03-warm-handoff.png`,
+    animation: `${ASSETS}/story-cards/21x-03-warm-handoff.gif`,
+    description:
+      "A warm handoff. The full story. James is transferred live to Alex, a loan officer who joins with full context.",
+    painPoint: "No more cold transfers without context.",
+  },
+  {
+    still: `${ASSETS}/story-cards/21x-04-easy-booking.png`,
+    animation: `${ASSETS}/story-cards/21x-04-easy-booking.gif`,
+    description:
+      "The next step. Made easy. James picks 9:30 AM and gets a calendar invite by email: you're booked.",
+    painPoint: "No more back-and-forth to book a time.",
+  },
+];
+
+export type KeyNumber = {
+  value: string;
+  label: string;
+  /** Bar heights of the mini chart (the last bar is green); omitted for the trophy. */
+  bars?: readonly number[];
+};
+
+export const RESULTS_SECTION = { title: "The results speak for themselves" };
+
+export const KEY_NUMBERS: readonly KeyNumber[] = [
+  { value: "21x", label: "more conversations resolved by AI", bars: [16, 22, 30, 40] },
+  { value: "50%", label: "reduction in administration labor", bars: [40, 30, 22, 14] },
+  { value: "24/7", label: "always-on customer engagement", bars: [30, 30, 30, 30] },
+  { value: "10 years", label: "of voice, SMS and email conversations" },
+];
+
+export type CustomerStory = {
+  industry: string;
+  value: string;
+  result: string;
+  quote: string;
+  initials: string;
+  avatarColor: string;
+  name: string;
+  role: string;
+};
+
+export const CUSTOMER_STORIES: readonly CustomerStory[] = [
+  {
+    industry: "Sports",
+    value: "60%",
+    result: "more ticket sales with RCS",
+    quote:
+      "The campaign also produced up to 70% higher engagement among casual and lapsing fans.",
+    initials: "LA",
+    avatarColor: "#eaf1fe",
+    name: "LA Rams",
+    role: "RCS ticket sales campaign",
+  },
+  {
+    industry: "Mortgage",
+    value: "2.5x",
+    result: "more transfers than a human-led call center",
+    quote:
+      "“Our loan officers start the day with booked calls instead of a list of leads to chase.”",
+    initials: "MC",
+    avatarColor: "#f0ebfd",
+    name: "Maria Chen",
+    role: "VP of Sales · Harbor Point Mortgage",
+  },
+  {
+    industry: "Aviation",
+    value: "67%",
+    result: "higher revenue from answered calls",
+    quote:
+      "“Every charter request gets an answer, day or night. Our team steps in when the trip is ready to book.”",
+    initials: "DR",
+    avatarColor: "#fff6d9",
+    name: "Daniel Reyes",
+    role: "Director of Charter Sales · Skyline Jet Services",
+  },
+];
+
+export const PRODUCT_SECTION = {
+  subtitle:
+    "The conversational AI API platform built for voice, SMS, RCS, web, and email.",
+  /** Each tab gets its own visual once the new dashboard screens arrive. */
+  tabs: ["AI portal", "Performance & reporting", "CRM integration", "Conversation tracking"],
+  layers: [
+    `${ASSETS}/product/dashboard-layer-1.png`,
+    `${ASSETS}/product/dashboard-layer-2.png`,
+    `${ASSETS}/product/dashboard-layer-3.png`,
+  ],
+  captions: [
+    { title: "See every conversation", text: "Calls, texts and emails in one timeline." },
+    { title: "Track real outcomes", text: "Appointments, transfers and revenue by channel." },
+    { title: "Step in any time", text: "Your team can take over a conversation in one click." },
+  ],
+};
+
+export type Offering = {
+  tag: string;
+  tagTone: "green" | "blue";
+  name: string;
+  tagline: string;
+  description: string;
+  points: readonly string[];
+  link: { label: string; href: string };
+};
+
+export const BUILD_SECTION = {
+  subtitle:
+    "Deploy powerful conversational AI agents on our platform, or build your own AI products using our APIs.",
+};
+
+export const OFFERINGS: readonly Offering[] = [
+  {
+    tag: "No code required",
+    tagTone: "green",
+    name: "Platform",
+    tagline: "Powerful AI agents. Ready for your business.",
+    description:
+      "Build, deploy, and manage conversational AI agents across voice, SMS, RCS, and email, all from one platform.",
+    points: [
+      "Launch AI agents without writing code",
+      "Automate conversations, workflows, and customer engagement",
+      "Connect your existing systems and turn conversations into outcomes",
+    ],
+    link: { label: "Explore 21X Platform", href: SITE_LINKS.platform },
+  },
+  {
+    tag: "For developers · Plug and play",
+    tagTone: "blue",
+    name: "Developer Platform",
+    tagline: "Your AI product. Powered by 21X.",
+    description:
+      "Build and scale your own conversational AI products using our APIs. We handle the carriers, compliance, voice technology, and AI models.",
+    points: [
+      "One API platform for voice, SMS, RCS, and email",
+      "Carrier connectivity, messaging compliance, and voice optimization",
+      "Access leading AI models without rebuilding your technology stack",
+    ],
+    link: { label: "Explore the APIs", href: SITE_LINKS.developers },
+  },
+];
+
+export const COMPLIANCE_SECTION = {
+  title: "Enterprise-grade security and compliance",
+  badges: [
+    { name: "SOC 2 Type II", text: "Independently audited security controls", seal: "soc2-aicpa.png", sealAlt: "AICPA SOC 2 seal" },
+    { name: "GDPR", text: "EU data protection and privacy", seal: "gdpr.png", sealAlt: "GDPR seal" },
+    { name: "EU AI Act", text: "Responsible, transparent AI", seal: "eu-ai-act.png", sealAlt: "EU AI Act seal" },
+    { name: "PCI DSS", text: "Secure payment card handling", seal: "pci-dss.png", sealAlt: "PCI DSS seal" },
+  ].map((badge) => ({ ...badge, seal: `${ASSETS}/compliance/${badge.seal}` })),
+};
+
+export const CTA_SECTION = {
+  subtitleStart: "Find out how ",
+  subtitleEnd: " can turn more of your conversations into customers.",
+  footnote: "#1 conversational AI platform in the US, AI Magazine",
+};

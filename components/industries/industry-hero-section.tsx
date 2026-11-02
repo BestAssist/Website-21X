@@ -1,4 +1,5 @@
 import type { Industry } from "@/data/industries";
+import { Section } from "@/components/21x/ui";
 
 export default function IndustryHeroSection({
   industry,
@@ -6,19 +7,9 @@ export default function IndustryHeroSection({
   industry: Industry;
 }) {
   return (
-    <section id="industry-hero" className="relative z-0">
-      <div className="px-global py-section-md">
-        <div className="max-w-content mx-auto">
-          <div className="flex flex-col items-center gap-4 text-center">
-            <h1 className="text-h3 md:text-h1 max-w-[12em]">
-              {industry.name}
-            </h1>
-            <p className="text-body-lg md:text-body-xl text-secondary max-w-[28em]">
-              {industry.summary}
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <Section id="industry-hero" innerClassName="flex flex-col items-center gap-4 text-center">
+      <h1 className="text-h3 md:text-h1 text-primary max-w-[12em]">{industry.name}</h1>
+      <p className="text-body-lg md:text-body-xl text-secondary max-w-[28em]">{industry.summary}</p>
+    </Section>
   );
 }

@@ -1,0 +1,73 @@
+import Image from "next/image";
+import { CUSTOMER_STORIES, KEY_NUMBERS, RESULTS_SECTION, type KeyNumber } from "@/data/home-21x";
+import { Section, SectionHeader } from "../ui";
+
+function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
+  if (!bars) {
+    return (
+      <div className="flex h-10 items-end">
+        <Image src="/assets/21x/icons/trophy-lg.svg" alt="" width={32} height={32} />
+      </div>
+    );
+  }
+  return (
+    <div aria-hidden className="flex h-10 items-end gap-1">
+      {bars.map((height, index) => (
+        <span
+          key={index}
+          className={index === bars.length - 1 ? "bg-brand-solid w-3 rounded-t-[3px]" : "bg-navy-soft w-3 rounded-t-[3px]"}
+          style={{ height }}
+        />
+      ))}
+    </div>
+  );
+}
+
+export default function ResultsSection() {
+  return (
+    <Section id="customer-stories" tone="gray" innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14">
+      <SectionHeader title={RESULTS_SECTION.title} className="[&_h2]:text-h3" />
+
+      <div className="flex flex-col gap-6">
+        <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+          {KEY_NUMBERS.map((stat) => (
+            <li key={stat.value} className="border-primary flex flex-col gap-2 rounded-2xl border px-4 py-6 md:px-7 md:py-8">
+              <MiniVisual bars={stat.bars} />
+              <p className="text-h4 lg:text-h3 text-primary whitespace-nowrap">{stat.value}</p>
+              <p className="text-body-md text-secondary">{stat.label}</p>
+            </li>
+          ))}
+        </ul>
+
+        <ul className="grid gap-6 lg:grid-cols-3">
+          {CUSTOMER_STORIES.map((story) => (
+            <li
+              key={story.industry}
+              className="bg-primary border-primary flex flex-col gap-4 rounded-3xl border p-7 lg:min-h-[363px]"
+            >
+              <p className="text-body-sm text-brand font-semibold">{story.industry}</p>
+              <div className="flex flex-col gap-1">
+                <p className="text-h3 text-primary">{story.value}</p>
+                <p className="text-body-md text-secondary">{story.result}</p>
+              </div>
+              <hr className="border-primary" />
+              <blockquote className="text-body-lg text-primary flex-1">{story.quote}</blockquote>
+              <div className="flex items-center gap-3">
+                <span
+                  className="text-body-sm text-primary flex size-10 shrink-0 items-center justify-center rounded-full font-semibold"
+                  style={{ backgroundColor: story.avatarColor }}
+                >
+                  {story.initials}
+                </span>
+                <div className="flex flex-col gap-0.5">
+                  <p className="text-body-sm text-primary font-semibold">{story.name}</p>
+                  <p className="text-body-xs text-tertiary">{story.role}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+  );
+}

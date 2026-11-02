@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Header from "@/components/_common/header";
-import FooterSection from "@/components/_common/footer-section";
+import SiteHeader from "@/components/21x/site-header";
+import SiteFooter from "@/components/21x/site-footer";
 import IndustryHeroSection from "@/components/industries/industry-hero-section";
 import { getIndustryBySlug, INDUSTRIES } from "@/data/industries";
 
@@ -34,12 +34,10 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
   if (!industry) notFound();
 
   return (
-    <main className="min-h-screen max-w-full overflow-x-clip">
-      <Header />
-      <div className="design-21x">
-        <IndustryHeroSection industry={industry} />
-      </div>
-      <FooterSection />
+    <main className="design-21x min-h-screen max-w-full overflow-x-clip">
+      <SiteHeader />
+      <IndustryHeroSection industry={industry} />
+      <SiteFooter />
     </main>
   );
 }
