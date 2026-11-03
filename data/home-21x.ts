@@ -199,19 +199,99 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
 export const PRODUCT_SECTION = {
   subtitle:
     "The conversational AI API platform built for voice, SMS, RCS, web, and email.",
-  /** Each tab gets its own visual once the new dashboard screens arrive. */
+  /** Each tab shows its own live view of the demo below. */
   tabs: ["AI portal", "Performance & reporting", "CRM integration", "Conversation tracking"],
-  layers: [
-    `${ASSETS}/product/dashboard-layer-1.png`,
-    `${ASSETS}/product/dashboard-layer-2.png`,
-    `${ASSETS}/product/dashboard-layer-3.png`,
-  ],
   captions: [
     { title: "See every conversation", text: "Calls, texts and emails in one timeline." },
     { title: "Track real outcomes", text: "Appointments, transfers and revenue by channel." },
     { title: "Step in any time", text: "Your team can take over a conversation in one click." },
   ],
 };
+
+export type DemoChannel = "SMS" | "RCS" | "Voice" | "Email";
+
+export type DemoScenario = {
+  industry: string;
+  channel: DemoChannel;
+  /** Shown on the floating lead card, as in the design. */
+  lead: { name: string; initials: string; phone: string; source: string; assistant: string; tone: "purple" | "blue" | "green" };
+  /** The example conversation, shown message by message on the lead card. */
+  messages: readonly { from: "ai" | "lead"; text: string }[];
+  /** What the conversation turns into, added to the dashboard when it ends. */
+  outcome: { kind: "appointment" | "transfer" | "qualified"; title: string; detail: string };
+};
+
+export type DemoActivity = {
+  name: string;
+  status: string;
+  tone: "blue" | "green" | "red" | "amber";
+  text: string;
+  ago: string;
+};
+
+/**
+ * Live product demo for "Meet 21X", in the layout of the design: the dashboard in the middle,
+ * the lead card with the conversation floating on the left and the pipeline chart on the right.
+ */
+export const PRODUCT_DEMO = {
+  scenarios: [
+    {
+      industry: "Mortgage",
+      channel: "SMS",
+      lead: { name: "James Miller", initials: "JM", phone: "(555) 123-4567", source: "Follow Up Boss", assistant: "Mortgage Assistant", tone: "purple" },
+      messages: [
+        { from: "ai", text: "Hi James, it's Ava from Harbor Point Mortgage. You asked about refinancing. Is now a good time?" },
+        { from: "lead", text: "Yes! Have rates dropped?" },
+        { from: "ai", text: "They have. You could lower your monthly payment. Want to talk it through with a loan officer?" },
+        { from: "lead", text: "Tuesday at 2pm works for the consultation. I'll have my W2s ready by then." },
+        { from: "ai", text: "You're booked for Tuesday at 2:00 PM with Mike Ross. I've sent the invite." },
+      ],
+      outcome: { kind: "appointment", title: "Requested appointment.", detail: "Tuesday at 2pm consultation scheduled" },
+    },
+    {
+      industry: "Sports",
+      channel: "RCS",
+      lead: { name: "Sofia Park", initials: "SP", phone: "(555) 284-1190", source: "Ticketing list", assistant: "Ticketing Assistant", tone: "blue" },
+      messages: [
+        { from: "ai", text: "Hi Sofia! Two seats together just opened in Section 112 for Sunday's home game. Want me to hold them?" },
+        { from: "lead", text: "How much are they?" },
+        { from: "ai", text: "$89 each, and parking is included this week." },
+        { from: "lead", text: "Let's do it!" },
+        { from: "ai", text: "Done! Your tickets are in your wallet. Enjoy the game, Sofia." },
+      ],
+      outcome: { kind: "qualified", title: "Tickets purchased.", detail: "2 seats in Section 112 synced to the CRM" },
+    },
+    {
+      industry: "Aviation",
+      channel: "Voice",
+      lead: { name: "Daniel Kim", initials: "DK", phone: "(555) 806-3321", source: "Website call", assistant: "Charter Assistant", tone: "green" },
+      messages: [
+        { from: "lead", text: "I need a jet from Teterboro to Miami on Friday morning, six passengers." },
+        { from: "ai", text: "I can help with that. A midsize jet is available at 9:00 AM. Any pets or extra luggage?" },
+        { from: "lead", text: "Just two sets of golf clubs." },
+        { from: "ai", text: "Noted. I'm connecting you with a charter specialist to confirm your quote now." },
+      ],
+      outcome: { kind: "transfer", title: "Live transfer success.", detail: "Transfer answered by Mike Ross" },
+    },
+  ],
+  stats: { enrolled: 12, answered: 34, calls: 47, transfers: 6, appointments: 3, qualified: 5 },
+  activity: [
+    { name: "Robert Johnson", status: "Live transfer success.", tone: "blue", text: "Transfer answered by Mike Ross", ago: "44m ago" },
+    { name: "James Morgan", status: "Lead qualified", tone: "green", text: "by Follow Up Boss, assigned to Mike Ross", ago: "44m ago" },
+    { name: "Howard Hamlin", status: "Live transfer failed.", tone: "red", text: "No agent available, transfer missed", ago: "44m ago" },
+    { name: "Martin Lewandowsky", status: "Requested appointment.", tone: "amber", text: "Tuesday at 2pm consultation scheduled", ago: "44m ago" },
+  ],
+  /** Pipeline overview card: stage names and starting bar heights (px at design size), from the design. */
+  pipeline: [
+    { name: "New lead", height: 125, color: "#ddd3fd" },
+    { name: "Contacted", height: 95, color: "#d1c0fb" },
+    { name: "Application", height: 46, color: "#b08bf8" },
+    { name: "Docs needed", height: 78, color: "#9b5ff5" },
+    { name: "Pre-approval", height: 43, color: "#8e36f0" },
+    { name: "Searching", height: 81, color: "#7a22dc" },
+    { name: "Underwriting", height: 61, color: "#6520b8" },
+  ],
+} as const;
 
 export type Offering = {
   tag: string;
