@@ -11,7 +11,7 @@ const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 /**
  * Plays the muted hero loop (9:16 on mobile, 16:9 above) and pauses it when it leaves the screen.
- * The stage always keeps the video's own ratio at full width, so the video is never cropped.
+ * The video always keeps its own ratio and is never cropped (see the stage below).
  * With reduced motion turned on, only the still poster is shown.
  */
 function useHeroVideo() {
@@ -153,13 +153,25 @@ export default function HeroSection() {
 
   return (
     <section className={cn("bg-primary", heroMode)}>
-      <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#1d2438] md:aspect-video">
+      {/* The stage is as large as the screen allows at the video's own ratio: full width, or the screen
+          height below the header on wide screens. A soft blurred still fills any space at the sides. */}
+      <div className="relative h-[min(177.78vw,calc(100svh-61px))] w-full overflow-hidden bg-[#eef1f5] md:h-[min(56.25vw,calc(100svh-69px))] lg:h-[min(56.25vw,calc(100svh-77px))] lg:min-h-[540px]">
+        <div
+          aria-hidden
+          className="absolute inset-0 scale-110 bg-cover bg-center opacity-70 blur-2xl md:hidden"
+          style={{ backgroundImage: `url(${HERO.video.posterMobile})` }}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 hidden scale-110 bg-cover bg-center opacity-70 blur-2xl md:block"
+          style={{ backgroundImage: `url(${HERO.video.posterDesktop})` }}
+        />
         <picture>
           <source media="(min-width: 768px)" srcSet={HERO.video.posterDesktop} />
           <img
             src={HERO.video.posterMobile}
             alt=""
-            className="absolute inset-0 size-full object-cover"
+            className="absolute inset-0 size-full object-contain"
             fetchPriority="high"
           />
         </picture>
@@ -175,7 +187,7 @@ export default function HeroSection() {
             autoPlay
             preload="metadata"
             aria-hidden
-            className="absolute inset-0 size-full object-cover"
+            className="absolute inset-0 size-full object-contain"
           />
         ) : null}
 
@@ -186,7 +198,7 @@ export default function HeroSection() {
 
         <div className={cn("absolute inset-x-0 top-16 md:top-10 lg:top-[104px]", GUTTER)}>
           <div className={cn(CONTAINER, "flex flex-col items-start gap-4 lg:gap-6")}>
-            <h1 className="text-primary text-[30px] leading-[38px] font-semibold tracking-[-0.02em] md:text-h3 md:leading-[44px] lg:text-h2 lg:leading-[60px]">
+            <h1 className="text-primary text-[26px] leading-[34px] font-semibold tracking-[-0.02em] md:text-[32px] md:leading-[40px] lg:text-[40px] lg:leading-[50px]">
               {HERO.lines.map((line, index) => (
                 <span key={line} className="hero-title-line block w-fit" style={{ "--line": index } as CSSProperties}>
                   {line}
@@ -197,7 +209,7 @@ export default function HeroSection() {
               </span>
             </h1>
 
-            <p className="hero-copy text-body-xl text-secondary hidden max-w-[560px] lg:block">{HERO.subtitle}</p>
+            <p className="hero-copy text-body-lg text-secondary hidden max-w-[500px] lg:block">{HERO.subtitle}</p>
 
             <div className="hero-fade flex flex-wrap items-center gap-6">
               <div className="hidden items-start gap-6 lg:flex">
@@ -213,7 +225,7 @@ export default function HeroSection() {
       </div>
 
       <div className={cn("flex flex-col items-center gap-6 pt-6 pb-8 md:gap-7 md:pt-8 md:pb-10 lg:hidden", GUTTER)}>
-        <p className="hero-copy text-body-md md:text-body-lg text-secondary max-w-[560px] text-center">{HERO.subtitle}</p>
+        <p className="hero-copy text-body-md text-secondary max-w-[520px] text-center">{HERO.subtitle}</p>
         <div className="flex flex-col items-center gap-6 md:flex-row">
           <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>
           <ButtonLink href={HERO.secondaryCta.href} variant="secondary">
