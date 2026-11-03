@@ -11,6 +11,7 @@ const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 /**
  * Plays the muted hero loop (9:16 on mobile, 16:9 above) and pauses it when it leaves the screen.
+ * The stage always keeps the video's own ratio at full width, so the video is never cropped.
  * With reduced motion turned on, only the still poster is shown.
  */
 function useHeroVideo() {
@@ -152,7 +153,7 @@ export default function HeroSection() {
 
   return (
     <section className={cn("bg-primary", heroMode)}>
-      <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#1d2438] md:aspect-video md:max-h-[810px] lg:aspect-auto lg:h-[min(56.25vw,810px)] lg:min-h-[600px]">
+      <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#1d2438] md:aspect-video">
         <picture>
           <source media="(min-width: 768px)" srcSet={HERO.video.posterDesktop} />
           <img
