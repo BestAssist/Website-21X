@@ -133,7 +133,7 @@ function WatchVideoButton({ onClick, className }: { onClick: () => void; classNa
       type="button"
       onClick={onClick}
       className={cn(
-        "group text-primary flex cursor-pointer items-center gap-2 rounded-full border border-white/70 bg-white/35 py-1 pr-3 pl-1 font-medium backdrop-blur-[8px] transition-[background-color,box-shadow,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/55 hover:shadow-[0_14px_28px_-12px_rgba(29,36,56,0.35)] lg:pr-3.5",
+        "group text-primary flex cursor-pointer items-center gap-2 rounded-full border border-white/70 bg-white/35 py-1 pr-3 pl-1 font-medium backdrop-blur-[8px] transition-[background-color,box-shadow,transform,translate,scale,rotate] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:bg-white/55 hover:shadow-[0_14px_28px_-12px_rgba(29,36,56,0.35)] lg:pr-3.5",
         BUTTON_HOVER,
         className,
       )}

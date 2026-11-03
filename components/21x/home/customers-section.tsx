@@ -29,7 +29,7 @@ function LogoSet({ logos, copy }: { logos: readonly CustomerLogo[]; copy: number
         rel="noopener noreferrer"
         tabIndex={repeat ? -1 : undefined}
         aria-label={`${logo.name} (opens in a new tab)`}
-        className="flex size-full cursor-pointer items-center justify-center rounded-xl transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:hover:scale-100"
+        className="flex size-full cursor-pointer items-center justify-center rounded-xl transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:hover:scale-100"
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- mixed SVG/PNG brand files at fixed design sizes */}
         <img

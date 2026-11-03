@@ -19,7 +19,7 @@ export const GUTTER = "px-8 md:px-14 lg:px-10";
 
 /** Hover for cards: the card grows a little and lifts onto a deeper shadow. */
 export const CARD_HOVER =
-  "transition-[transform,box-shadow,border-color,background-color] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-[0_28px_56px_-20px_rgba(29,36,56,0.32)] motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100";
+  "transition-[transform,translate,scale,rotate,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-[0_28px_56px_-20px_rgba(29,36,56,0.32)] motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100";
 
 /** Standard section spacing: 96 / 128 / 160px top and bottom. */
 export function Section({
@@ -136,13 +136,13 @@ export function ButtonLink({
           alt=""
           width={16}
           height={16}
-          className="size-4 transition-transform duration-700 group-hover:translate-x-0.5"
+          className="size-4 transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-0.5"
         />
       ) : null}
     </>
   );
   const classes = cn(
-    "group inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[color,background-color,box-shadow,transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500",
+    "group inline-flex shrink-0 items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[color,background-color,box-shadow,transform,translate,scale,rotate,opacity] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500",
     BUTTON_VARIANT[variant],
     BUTTON_SIZE[size],
     className,
