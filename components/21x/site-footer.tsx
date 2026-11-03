@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { FOOTER } from "@/data/navigation-21x";
+import { Reveal } from "./reveal";
 import { CONTAINER, GUTTER } from "./ui";
 
 const LINK = "hover:text-primary transition-colors";
@@ -9,7 +10,8 @@ const LINK = "hover:text-primary transition-colors";
 export default function SiteFooter() {
   return (
     <footer className={cn("bg-footer pt-16 pb-8 md:pt-[72px] lg:pt-24", GUTTER)}>
-      <div className={cn(CONTAINER, "flex flex-col gap-10 lg:gap-16")}>
+      {/* The footer rises in from the bottom each time a visitor scrolls down to it. */}
+      <Reveal threshold={0.1} className={cn(CONTAINER, "rv rv-rise flex flex-col gap-10 lg:gap-16")}>
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-[120px]">
           <div className="flex flex-col justify-between gap-8">
             <div className="flex flex-col gap-5">
@@ -69,7 +71,7 @@ export default function SiteFooter() {
             ))}
           </ul>
         </div>
-      </div>
+      </Reveal>
     </footer>
   );
 }

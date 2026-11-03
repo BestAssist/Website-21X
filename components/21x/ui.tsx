@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Reveal } from "./reveal";
 
 const ICONS = "/assets/21x/icons";
 
@@ -65,21 +66,24 @@ export function SectionHeader({
   subtitleClassName?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center gap-4 text-center", className)}>
+    <Reveal className={cn("flex flex-col items-center gap-4 text-center", className)}>
       <h2
         className={cn(
-          "text-primary text-balance",
+          "rv rv-up text-primary text-balance",
           size === "h2" ? "text-h2" : "text-h4 lg:text-h3",
         )}
       >
         {title}
       </h2>
       {subtitle ? (
-        <p className={cn("text-body-md md:text-body-lg lg:text-body-xl text-secondary text-balance", subtitleClassName)}>
+        <p
+          className={cn("rv rv-up text-body-md md:text-body-lg lg:text-body-xl text-secondary text-balance", subtitleClassName)}
+          style={{ ["--rv-delay" as string]: "0.2s" }}
+        >
           {subtitle}
         </p>
       ) : null}
-    </div>
+    </Reveal>
   );
 }
 
@@ -103,7 +107,8 @@ const BUTTON_VARIANT: Record<ButtonVariant, string> = {
     "text-primary border border-white/80 bg-white/60 backdrop-blur-[6px] hover:bg-white/80 hover:shadow-[0_14px_28px_-12px_rgba(29,36,56,0.35)]",
     BUTTON_HOVER,
   ),
-  tertiary: "text-primary px-0! hover:opacity-80",
+  /** Text link: on hover the text grows and turns 21X green, and the arrow follows. */
+  tertiary: "text-primary px-0! origin-left hover:text-brand hover:scale-[1.12] motion-reduce:hover:scale-100",
 };
 
 const BUTTON_SIZE: Record<ButtonSize, string> = {
@@ -131,13 +136,18 @@ export function ButtonLink({
     <>
       <span>{children}</span>
       {arrow ? (
-        <Image
-          src={`${ICONS}/${variant === "primary" ? "arrow-white" : "arrow-dark"}.svg`}
-          alt=""
-          width={16}
-          height={16}
-          className="size-4 transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-0.5"
-        />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+          className="size-4 transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:translate-x-1"
+        >
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
       ) : null}
     </>
   );
