@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 import { HERO } from "@/data/home-21x";
 import { BUTTON_HOVER, ButtonLink, CONTAINER, GUTTER, Mark21X } from "../ui";
@@ -10,8 +10,8 @@ const MOBILE_QUERY = "(max-width: 767px)";
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 /**
- * Plays the muted hero loop (9:16 on mobile, 16:9 above) and pauses it when it leaves the screen.
- * The video always keeps its own ratio and is never cropped (see the stage below).
+ * Plays the muted hero loop (9:16 on mobile, 21:9 above) and pauses it when it leaves the screen.
+ * The video keeps its own ratio and covers the stage (see the stage below).
  * With reduced motion turned on, only the still poster is shown.
  */
 function useHeroVideo() {
@@ -41,7 +41,8 @@ function useHeroVideo() {
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !source) return;
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
       if (entry.isIntersecting) void video.play().catch(() => {});
       else video.pause();
     });
@@ -50,6 +51,104 @@ function useHeroVideo() {
   }, [source]);
 
   return { videoRef, source };
+}
+
+/**
+ * The 30 s loop has seven 4 s scenes (one per industry) and a 2 s closing scene.
+ * Within a scene the customer asks, 21X types, the next step appears, and the card leaves before the crossfade.
+ */
+const SCENE_S = 4;
+const CLOSING_INDEX = HERO.scenes.length;
+
+type ChatStage = "wait" | "ask" | "typing" | "done" | "leave";
+
+function stageAt(time: number): string {
+  const scene = Math.min(Math.floor(time / SCENE_S), CLOSING_INDEX);
+  const local = time - scene * SCENE_S;
+  const stage: ChatStage =
+    scene === CLOSING_INDEX
+      ? local < 0.2 ? "wait" : local < 1.5 ? "done" : "leave"
+      : local < 0.25 ? "wait" : local < 1.2 ? "ask" : local < 1.9 ? "typing" : local < 3.45 ? "done" : "leave";
+  return `${scene}:${stage}`;
+}
+
+/** Follows the video's clock so each conversation card matches the scene on screen. */
+function useHeroScene(videoRef: RefObject<HTMLVideoElement | null>, playing: boolean) {
+  const [key, setKey] = useState("0:wait");
+
+  useEffect(() => {
+    // With reduced motion only the still is shown, so the first conversation is shown complete.
+    if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
+      setKey("0:done");
+      return;
+    }
+    if (!playing) return;
+    let frame = 0;
+    const tick = () => {
+      const video = videoRef.current;
+      if (video) setKey(stageAt(video.currentTime));
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [videoRef, playing]);
+
+  const [scene, stage] = key.split(":");
+  return { scene: Number(scene), stage: stage as ChatStage };
+}
+
+function HeroConversation({ scene, stage }: { scene: number; stage: ChatStage }) {
+  if (stage === "wait") return null;
+  const card = cn(
+    "w-[min(300px,calc(100vw-48px))] rounded-2xl border border-white/80 bg-white/85 p-3 shadow-[0_24px_48px_-20px_rgba(29,36,56,0.35)] backdrop-blur-md md:w-[280px] lg:w-[300px] lg:p-4",
+    stage === "leave" ? "hero-chat-leave" : "hero-chat",
+  );
+
+  if (scene === CLOSING_INDEX) {
+    return (
+      <div key="closing" className={cn(card, "flex w-fit! items-center gap-3 pr-5 lg:pr-6")}>
+        <span className="bg-brand-solid flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white">
+          21X
+        </span>
+        <p className="text-primary text-body-sm font-semibold whitespace-nowrap">
+          {HERO.closing[0]} <span className="text-brand">{HERO.closing[1]}</span>
+        </p>
+      </div>
+    );
+  }
+
+  const { industry, channel, ask, answer } = HERO.scenes[scene];
+  return (
+    <div key={scene} className={card}>
+      <p className="text-tertiary flex items-center justify-between text-body-xs">
+        <span className="flex items-center gap-1.5">
+          <span className="bg-brand-solid size-1.5 rounded-full" />
+          {industry}
+        </span>
+        <span className="bg-tertiary text-secondary rounded-full px-2 py-px text-[11px] leading-4 font-medium">{channel}</span>
+      </p>
+      <p className="bg-tertiary text-primary mt-2.5 w-fit max-w-[92%] rounded-2xl rounded-tl-md px-3 py-2 text-body-xs lg:text-body-sm">
+        {ask}
+      </p>
+      <div className="mt-2 flex min-h-[54px] flex-col items-end justify-end gap-1 lg:min-h-[58px]">
+        {stage === "typing" ? (
+          <span className="hero-chat-step bg-brand-soft flex gap-1 rounded-2xl rounded-br-md px-3 py-3">
+            {[0, 1, 2].map((dot) => (
+              <span key={dot} className="demo-typing bg-brand-solid/60 size-1.5 rounded-full" style={{ animationDelay: `${dot * 0.18}s` }} />
+            ))}
+          </span>
+        ) : stage === "ask" ? null : (
+          <>
+            <span className="hero-chat-step text-brand text-[11px] leading-4 font-semibold">21X AI agent</span>
+            <p className="hero-chat-step bg-brand-soft text-primary flex w-fit max-w-[92%] items-center gap-1.5 rounded-2xl rounded-br-md border border-[#c6efd8] px-3 py-2 text-body-xs font-semibold lg:text-body-sm">
+              <Image src="/assets/21x/icons/check-sm.svg" alt="" width={14} height={14} className="shrink-0" />
+              {answer}
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  );
 }
 
 /**
@@ -120,7 +219,7 @@ function VideoModal({ onClose }: { onClose: () => void }) {
           controls
           autoPlay
           playsInline
-          className="aspect-video w-full rounded-2xl bg-black"
+          className="aspect-[21/9] w-full rounded-2xl bg-black"
         />
       </div>
     </div>
@@ -148,30 +247,21 @@ function WatchVideoButton({ onClick, className }: { onClick: () => void; classNa
 
 export default function HeroSection() {
   const { videoRef, source } = useHeroVideo();
+  const { scene, stage } = useHeroScene(videoRef, source !== null);
   const heroMode = useHeroMode();
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <section className={cn("bg-primary", heroMode)}>
-      {/* The stage is as large as the screen allows at the video's own ratio: full width, or the screen
-          height below the header on wide screens. A soft blurred still fills any space at the sides. */}
-      <div className="relative h-[min(177.78vw,calc(100svh-61px))] w-full overflow-hidden bg-[#eef1f5] md:h-[min(56.25vw,calc(100svh-69px))] lg:h-[min(56.25vw,calc(100svh-77px))] lg:min-h-[540px]">
-        <div
-          aria-hidden
-          className="absolute inset-0 scale-110 bg-cover bg-center opacity-70 blur-2xl md:hidden"
-          style={{ backgroundImage: `url(${HERO.video.posterMobile})` }}
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 hidden scale-110 bg-cover bg-center opacity-70 blur-2xl md:block"
-          style={{ backgroundImage: `url(${HERO.video.posterDesktop})` }}
-        />
+      {/* The stage fills the screen height below the header (16:9 on tablet). The video keeps its ratio and covers
+          the stage, held toward the right where the people are, so any trim falls on the calm left side. */}
+      <div className="relative h-[calc(100svh-61px)] max-h-[200vw] min-h-[480px] w-full overflow-hidden bg-[#eef1f5] md:h-[min(56.25vw,calc(100svh-69px))] md:max-h-none md:min-h-0 lg:h-[calc(100svh-77px)] lg:min-h-[560px]">
         <picture>
           <source media="(min-width: 768px)" srcSet={HERO.video.posterDesktop} />
           <img
             src={HERO.video.posterMobile}
             alt=""
-            className="absolute inset-0 size-full object-contain"
+            className="absolute inset-0 size-full object-cover object-center md:object-[80%_50%]"
             fetchPriority="high"
           />
         </picture>
@@ -187,16 +277,23 @@ export default function HeroSection() {
             autoPlay
             preload="metadata"
             aria-hidden
-            className="absolute inset-0 size-full object-contain"
+            className="absolute inset-0 size-full object-cover object-center md:object-[80%_50%]"
           />
         ) : null}
 
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.6)_26%,rgba(255,255,255,0)_40%)] md:bg-[linear-gradient(180deg,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.6)_42%,rgba(255,255,255,0)_60%)] lg:bg-[linear-gradient(90deg,rgba(255,255,255,0.85)_0%,rgba(255,255,255,0.6)_40%,rgba(255,255,255,0)_56%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.6)_26%,rgba(255,255,255,0)_40%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,0.85)_0%,rgba(255,255,255,0.6)_40%,rgba(255,255,255,0)_56%)]"
         />
 
-        <div className={cn("absolute inset-x-0 top-16 md:top-10 lg:top-[104px]", GUTTER)}>
+        {/* Live conversation card for the scene on screen: lower right on tablet and desktop, bottom center on mobile. */}
+        <div aria-hidden className={cn("absolute inset-x-0 bottom-4 md:bottom-6 lg:bottom-8", GUTTER)}>
+          <div className={cn(CONTAINER, "flex justify-center md:justify-end")}>
+            <HeroConversation scene={scene} stage={stage} />
+          </div>
+        </div>
+
+        <div className={cn("absolute inset-x-0 top-16 md:top-8 lg:top-[clamp(48px,7vw,104px)]", GUTTER)}>
           <div className={cn(CONTAINER, "flex flex-col items-start gap-4 lg:gap-6")}>
             <h1 className="text-primary text-[26px] leading-[34px] font-semibold tracking-[-0.02em] md:text-[32px] md:leading-[40px] lg:text-[40px] lg:leading-[50px]">
               {HERO.lines.map((line, index) => (

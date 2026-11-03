@@ -26,6 +26,21 @@ export const HERO = {
     posterDesktop: `${ASSETS}/hero/hero-poster-desktop.jpg`,
     posterMobile: `${ASSETS}/hero/hero-poster-mobile.jpg`,
   },
+  /**
+   * Live conversation cards shown over the hero video, one per scene (each scene is 4 s of the 30 s loop).
+   * The video itself has no text, so these stay sharp and are easy to change.
+   */
+  scenes: [
+    { industry: "Sports", channel: "SMS", ask: "What are my season ticket options?", answer: "Seats held · Section 112" },
+    { industry: "Aviation", channel: "Voice", ask: "Help me plan my next trip", answer: "Trip details sent to an advisor" },
+    { industry: "Mortgage", channel: "SMS", ask: "Can I talk through my options?", answer: "Advisor call · Today, 3 PM" },
+    { industry: "Real estate", channel: "RCS", ask: "Can we view this home?", answer: "Viewing booked · Tomorrow 10 AM" },
+    { industry: "Retail", channel: "SMS", ask: "Is this in my size?", answer: "Held for pickup today" },
+    { industry: "Insurance", channel: "Voice", ask: "Can I add my new car to my policy?", answer: "Policy updated · Confirmation sent" },
+    { industry: "Universities", channel: "Email", ask: "When is the application deadline?", answer: "Campus tour booked · Friday" },
+  ],
+  /** Shown over the closing scene (0:28–0:30) before the loop returns to the first scene. */
+  closing: ["Every customer.", "A clear next step."],
 };
 
 export type CustomerLogo = {
