@@ -18,14 +18,17 @@ export default function IndustriesSection() {
               <Link
                 href={getIndustryHref(industry.slug)}
                 className={cn(
-                  "group bg-primary border-primary hover:border-brand-200 flex h-full flex-col items-start gap-2.5 rounded-3xl border px-4 pt-5 pb-[18px] lg:h-[228px]",
+                  "group bg-primary border-primary hover:border-brand-200 flex h-full flex-col gap-2.5 rounded-3xl border px-4 pt-5 pb-[18px]",
                   CARD_HOVER,
                 )}
               >
-                <span className="flex size-10 items-center justify-center rounded-[10px] bg-[#e9f5ed] transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110 group-hover:-rotate-6">
-                  <Image src={INDUSTRY_ICONS[industry.slug]} alt="" width={20} height={20} />
-                </span>
-                <h3 className="text-h5 text-primary tracking-[-0.01em]">{industry.name}</h3>
+                {/* Icon and name on one line, set a little further in from the card edge than the description. */}
+                <div className="flex items-center gap-4 pt-1 pl-2">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#e9f5ed] transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:scale-110 group-hover:-rotate-6">
+                    <Image src={INDUSTRY_ICONS[industry.slug]} alt="" width={20} height={20} />
+                  </span>
+                  <h3 className="text-h5 text-primary tracking-[-0.01em]">{industry.name}</h3>
+                </div>
                 <p className="text-body-md text-secondary">{industry.summary}</p>
               </Link>
             </li>
