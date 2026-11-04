@@ -567,10 +567,26 @@ export default function ProductDemo() {
     return () => window.clearTimeout(timer);
   }, [running, autoTabs, tab]);
 
+  // On small screens the tab row scrolls sideways; the active tab slides to the middle so it stays in view.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = tabsRef.current;
+    const active = row?.querySelector<HTMLElement>(`#demo-tab-${tab}`);
+    if (!row || !active || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({
+      left: active.offsetLeft + active.offsetWidth / 2 - row.clientWidth / 2,
+      behavior: reduced ? "auto" : "smooth",
+    });
+  }, [tab, reduced]);
+
   return (
     <div ref={viewRef} className="flex w-full flex-col items-center gap-10 md:gap-12 lg:gap-16">
-      <div className="-mx-8 w-[calc(100%+4rem)] overflow-x-auto px-8 md:mx-0 md:w-auto md:px-0 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
-        <div role="tablist" aria-label="Product views" className="bg-primary border-primary mx-auto flex w-max gap-2 rounded-full border p-1.5">
+      {/* Mobile and tablet: one swipeable row across the screen, starting at the page margin, with soft fades at the edges. */}
+      <div
+        ref={tabsRef}
+        className="relative -mx-8 flex self-stretch overflow-x-auto px-8 [mask-image:linear-gradient(90deg,transparent,#000_28px,#000_calc(100%-28px),transparent)] [scrollbar-width:none] md:-mx-14 md:px-14 lg:mx-0 lg:self-center lg:overflow-visible lg:px-0 lg:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+      >
+        <div role="tablist" aria-label="Product views" className="bg-primary border-primary mx-auto flex w-max shrink-0 gap-2 rounded-full border p-1.5">
           {PRODUCT_SECTION.tabs.map((label, index) => (
             <button
               key={label}
