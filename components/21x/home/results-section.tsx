@@ -27,7 +27,7 @@ function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
 export default function ResultsSection() {
   return (
     <Section id="customer-stories" tone="gray" innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14">
-      <SectionHeader title={RESULTS_SECTION.title} className="[&_h2]:text-h3" />
+      <SectionHeader title={RESULTS_SECTION.title} className="md:[&_h2]:text-h3" />
 
       <div className="flex flex-col gap-6">
         <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">

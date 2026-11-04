@@ -318,7 +318,7 @@ export default function HeroSection() {
 
         <div className={cn("absolute inset-x-0 top-16 md:top-8 lg:top-[clamp(48px,7vw,104px)]", GUTTER)}>
           <div className={cn(CONTAINER, "flex flex-col items-start gap-4 lg:gap-6")}>
-            <h1 className="text-primary text-[26px] leading-[34px] font-semibold tracking-[-0.02em] md:text-[32px] md:leading-[40px] lg:text-[40px] lg:leading-[50px]">
+            <h1 className="text-primary text-[24px] leading-[32px] font-semibold tracking-[-0.02em] md:text-[32px] md:leading-[40px] lg:text-[40px] lg:leading-[50px]">
               {HERO.lines.map((line, index) => (
                 <span key={line} className="hero-title-line block w-fit" style={{ "--line": index } as CSSProperties}>
                   {line}

@@ -18,6 +18,12 @@ const TONE_CLASS: Record<Tone, string> = {
 export const CONTAINER = "mx-auto w-full max-w-content";
 export const GUTTER = "px-8 md:px-14 lg:px-10";
 
+/** Section titles: 24px on mobile, 30px on tablet, 36px on desktop. */
+export const TITLE_SECTION = "text-[24px]/[32px] font-semibold tracking-[-0.02em] md:text-h4 lg:text-h3";
+
+/** Display titles (Meet 21X, Two ways to build, closing CTA): 30px on mobile, 48px from tablet up. */
+export const TITLE_DISPLAY = "text-[30px]/[38px] font-semibold tracking-[-0.02em] md:text-h2";
+
 /** Hover for cards: the card grows a little and lifts onto a deeper shadow. */
 export const CARD_HOVER =
   "transition-[transform,translate,scale,rotate,box-shadow,border-color,background-color] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-[0_28px_56px_-20px_rgba(29,36,56,0.32)] motion-reduce:hover:translate-y-0 motion-reduce:hover:scale-100";
@@ -60,7 +66,7 @@ export function SectionHeader({
 }: {
   title: ReactNode;
   subtitle?: ReactNode;
-  /** h3: 30 → 36px section titles; h2: 48px display titles. */
+  /** h3: section titles (TITLE_SECTION); h2: display titles (TITLE_DISPLAY). */
   size?: "h2" | "h3";
   className?: string;
   subtitleClassName?: string;
@@ -70,7 +76,7 @@ export function SectionHeader({
       <h2
         className={cn(
           "rv rv-up text-primary text-balance",
-          size === "h2" ? "text-h2" : "text-h4 lg:text-h3",
+          size === "h2" ? TITLE_DISPLAY : TITLE_SECTION,
         )}
       >
         {title}
