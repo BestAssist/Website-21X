@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 import { HERO } from "@/data/home-21x";
+import { useAiChatWidgetStore } from "@/stores/ai-chat-widget-store";
 import { BUTTON_HOVER, ButtonLink, CONTAINER, GUTTER, Mark21X } from "../ui";
 
 const MOBILE_QUERY = "(max-width: 767px)";
@@ -183,6 +184,27 @@ function useHeroMode() {
   return leaving ? "hero-exit" : `hero-mode-${mode}`;
 }
 
+/** Tells the "Try our AI now" widget whether the hero is on screen; it waits until the visitor scrolls past it. */
+function useHeroInView() {
+  const ref = useRef<HTMLElement>(null);
+  const setHomeHeroInView = useAiChatWidgetStore((state) => state.setHomeHeroInView);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const observer = new IntersectionObserver((entries) => setHomeHeroInView(entries[entries.length - 1].intersectionRatio >= 0.2), {
+      threshold: [0, 0.2],
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      setHomeHeroInView(true);
+    };
+  }, [setHomeHeroInView]);
+
+  return ref;
+}
+
 function VideoModal({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
@@ -249,10 +271,11 @@ export default function HeroSection() {
   const { videoRef, source } = useHeroVideo();
   const { scene, stage } = useHeroScene(videoRef, source !== null);
   const heroMode = useHeroMode();
+  const heroRef = useHeroInView();
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
-    <section className={cn("bg-primary", heroMode)}>
+    <section ref={heroRef} className={cn("bg-primary", heroMode)}>
       {/* The stage fills the screen height below the header (16:9 on tablet). The video keeps its ratio and covers
           the stage, held toward the right where the people are, so any trim falls on the calm left side. */}
       <div className="relative h-[calc(100svh-61px)] max-h-[200vw] min-h-[480px] w-full overflow-hidden bg-[#eef1f5] md:h-[min(56.25vw,calc(100svh-69px))] md:max-h-none md:min-h-0 lg:h-[calc(100svh-77px)] lg:min-h-[560px]">

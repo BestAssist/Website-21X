@@ -7,12 +7,17 @@ import {
 } from "@/components/_ui/phone-e164-input";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Button from "@/components/_ui/button";
+import { cn } from "@/lib/utils";
 import { useAiChatWidgetStore } from "@/stores/ai-chat-widget-store";
 import { useLiveDemoAiCallStore } from "@/stores/live-demo-ai-call-store";
 
 export type LiveDemoPhoneRowProps = {
   /** Fires after a valid E.164 number is submitted (Enter or arrow). */
   onSubmitPhone?: (e164: string) => void;
+  /** Report when this row is on screen (the old homepage hides the floating widget then). */
+  trackInView?: boolean;
+  /** "brand": 21X green submit button and accent line. */
+  tone?: "default" | "brand";
 };
 
 /**
@@ -21,23 +26,30 @@ export type LiveDemoPhoneRowProps = {
 const ERROR_ID = "live-demo-phone-error";
 
 /** Animated bottom edge: same blue → fade as solution tabs / CRM accent lines. */
-function LiveDemoAnimatedBorder() {
+function LiveDemoAnimatedBorder({ color = "#006FFF" }: { color?: string }) {
   return (
     <div
       className="absolute bottom-0 z-0 h-[3px] w-full shrink-0 overflow-hidden bg-[#FAFAFA]"
       aria-hidden
     >
-      <div className="absolute inset-0 bg-linear-to-r from-[#006FFF]/20 via-transparent to-[#006FFF]/12 transition-opacity duration-300 group-focus-within/live-demo:from-[#006FFF]/35 group-focus-within/live-demo:to-[#006FFF]/22" />
-      <div className="absolute top-0 left-1/2 h-full w-[0%] -translate-x-1/2 bg-[#006FFF] opacity-0 transition-all duration-400 group-focus-within/live-demo:w-[100%] group-focus-within/live-demo:opacity-60" />
       <div
-        className="animate-live-demo-border-sweep absolute top-0 left-0 h-full w-[100%] bg-linear-to-r from-transparent via-[#006FFF] to-transparent opacity-75 transition-opacity duration-300 motion-reduce:hidden"
-        style={{ willChange: "transform" }}
+        className="absolute inset-0 opacity-25 transition-opacity duration-300 group-focus-within/live-demo:opacity-40"
+        style={{ backgroundImage: `linear-gradient(90deg, ${color}, transparent, ${color})` }}
+      />
+      <div
+        className="absolute top-0 left-1/2 h-full w-[0%] -translate-x-1/2 opacity-0 transition-all duration-400 group-focus-within/live-demo:w-[100%] group-focus-within/live-demo:opacity-60"
+        style={{ backgroundColor: color }}
+      />
+      <div
+        className="animate-live-demo-border-sweep absolute top-0 left-0 h-full w-[100%] opacity-75 transition-opacity duration-300 motion-reduce:hidden"
+        style={{ willChange: "transform", backgroundImage: `linear-gradient(90deg, transparent, ${color}, transparent)` }}
       />
     </div>
   );
 }
 
-export function LiveDemoPhoneRow({ onSubmitPhone }: LiveDemoPhoneRowProps) {
+export function LiveDemoPhoneRow({ onSubmitPhone, trackInView = true, tone = "default" }: LiveDemoPhoneRowProps) {
+  const accent = tone === "brand" ? "#009B49" : "#006FFF";
   const raw = useLiveDemoAiCallStore((s) => s.phoneRaw);
   const setPhoneRaw = useLiveDemoAiCallStore((s) => s.setPhoneRaw);
   const submitted = useLiveDemoAiCallStore((s) => s.submitted);
@@ -54,7 +66,7 @@ export function LiveDemoPhoneRow({ onSubmitPhone }: LiveDemoPhoneRowProps) {
 
   useEffect(() => {
     const element = wrapperRef.current;
-    if (!element) return;
+    if (!element || !trackInView) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -71,7 +83,7 @@ export function LiveDemoPhoneRow({ onSubmitPhone }: LiveDemoPhoneRowProps) {
       observer.disconnect();
       setHomeLiveDemoInView(false);
     };
-  }, [setHomeLiveDemoInView]);
+  }, [setHomeLiveDemoInView, trackInView]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -109,7 +121,7 @@ export function LiveDemoPhoneRow({ onSubmitPhone }: LiveDemoPhoneRowProps) {
             AI is calling you now!
           </p>
         </div>
-        <LiveDemoAnimatedBorder />
+        <LiveDemoAnimatedBorder color={accent} />
       </div>
     );
   }
@@ -176,7 +188,11 @@ export function LiveDemoPhoneRow({ onSubmitPhone }: LiveDemoPhoneRowProps) {
           variant="primary"
           size="md"
           iconOnly
-          className="col-start-2 row-start-2 !h-11 !w-11 !min-w-0 !shrink-0 !rounded-[8px] !p-2 sm:!w-11 sm:!justify-center"
+          className={cn(
+            "col-start-2 row-start-2 !h-11 !w-11 !min-w-0 !shrink-0 !rounded-[8px] !p-2 sm:!w-11 sm:!justify-center",
+            tone === "brand" &&
+              "!border-brand-solid !bg-brand-solid hover:!bg-brand-solid-hover !rounded-[10px] transition-[background-color,transform,translate,scale] duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-105 active:scale-95 motion-reduce:hover:scale-100",
+          )}
         >
           Submit
         </Button>
