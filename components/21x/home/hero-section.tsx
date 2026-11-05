@@ -205,6 +205,20 @@ function useHeroInView() {
   return ref;
 }
 
+/** Measures the real header, so the hero fills exactly the rest of the screen on every device. */
+function useHeaderHeight(target: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const header = document.querySelector("header");
+    const section = target.current;
+    if (!header || !section) return;
+    const update = () => section.style.setProperty("--header-h", `${header.offsetHeight}px`);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, [target]);
+}
+
 function VideoModal({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && onClose();
@@ -272,13 +286,14 @@ export default function HeroSection() {
   const { scene, stage } = useHeroScene(videoRef, source !== null);
   const heroMode = useHeroMode();
   const heroRef = useHeroInView();
+  useHeaderHeight(heroRef);
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <section ref={heroRef} className={cn("bg-primary", heroMode)}>
       {/* The stage fills the screen height below the header (16:9 on tablet). The video keeps its ratio and covers
           the stage, held toward the right where the people are, so any trim falls on the calm left side. */}
-      <div className="relative h-[calc(100svh-61px)] max-h-[200vw] min-h-[480px] w-full overflow-hidden bg-[#eef1f5] md:h-[min(56.25vw,calc(100svh-69px))] md:max-h-none md:min-h-0 lg:h-[calc(100svh-77px)] lg:min-h-[560px]">
+      <div className="relative h-[calc(100svh-var(--header-h,61px))] max-h-[240vw] min-h-[480px] w-full overflow-hidden bg-[#eef1f5] md:h-[min(56.25vw,calc(100svh-var(--header-h,69px)))] md:max-h-none md:min-h-0 lg:h-[calc(100svh-var(--header-h,77px))] lg:min-h-[560px]">
         <picture>
           <source media="(min-width: 768px)" srcSet={HERO.video.posterDesktop} />
           <img
