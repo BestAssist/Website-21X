@@ -23,26 +23,18 @@ function LogoSet({ logos, copy }: { logos: readonly CustomerLogo[]; copy: number
         repeat && "motion-reduce:hidden",
       )}
     >
-      <a
-        href={logo.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={repeat ? -1 : undefined}
-        aria-label={`${logo.name} (opens in a new tab)`}
-        className="flex size-full cursor-pointer items-center justify-center rounded-xl transition-transform duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:hover:scale-100"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element -- mixed SVG/PNG brand files at fixed design sizes */}
-        <img
-          src={logo.src}
-          alt=""
-          decoding="async"
-          className="object-contain"
-          style={{
-            width: `calc(${logo.width}px * var(--logo-scale))`,
-            height: `calc(${logo.height}px * var(--logo-scale))`,
-          }}
-        />
-      </a>
+      {/* Plain logos, not links, so visitors stay on the site. */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- mixed SVG/PNG brand files at fixed design sizes */}
+      <img
+        src={logo.src}
+        alt={repeat ? "" : logo.name}
+        decoding="async"
+        className="object-contain"
+        style={{
+          width: `calc(${logo.width}px * var(--logo-scale))`,
+          height: `calc(${logo.height}px * var(--logo-scale))`,
+        }}
+      />
     </li>
   ));
 }

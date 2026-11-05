@@ -45,8 +45,6 @@ export const HERO = {
 
 export type CustomerLogo = {
   name: string;
-  /** The customer's website; each logo opens it in a new tab. */
-  href: string;
   src: string;
   /** Size in the desktop grid; tablet keeps it, mobile scales it down. */
   width: number;
@@ -54,25 +52,25 @@ export type CustomerLogo = {
 };
 
 export const CUSTOMER_LOGOS: readonly CustomerLogo[] = [
-  { name: "Rocket", href: "https://www.rocketmortgage.com/", src: "rocket.png", width: 151, height: 28 },
-  { name: "Mutual of Omaha", href: "https://www.mutualofomaha.com/", src: "mutual-of-omaha.png", width: 78, height: 54 },
-  { name: "UWM", href: "https://www.uwm.com/", src: "uwm.png", width: 99, height: 42 },
-  { name: "Lower", href: "https://www.lower.com/", src: "lower.png", width: 114, height: 37 },
-  { name: "Ethos", href: "https://www.ethos.com/", src: "ethos.png", width: 150, height: 28 },
-  { name: "AVFlight", href: "https://www.avflight.com/", src: "avflight.png", width: 151, height: 28 },
-  { name: "eMortgage Capital", href: "https://www.emortgagecapital.com/", src: "emortgage-capital.png", width: 136, height: 31 },
-  { name: "Sierra Interactive", href: "https://www.sierrainteractive.com/", src: "sierra-interactive.png", width: 160, height: 19 },
-  { name: "QuinStreet", href: "https://www.quinstreet.com/", src: "quinstreet.png", width: 143, height: 29 },
-  { name: "ValleyDreamTeam", href: "https://www.vdthomes.com/", src: "valleydreamteam.png", width: 88, height: 48 },
-  { name: "Follow Up Boss", href: "https://www.followupboss.com/", src: "follow-up-boss.svg", width: 103, height: 41 },
-  { name: "Detroit Pistons", href: "https://www.nba.com/pistons/", src: "detroit-pistons.svg", width: 56, height: 56 },
-  { name: "GameAbove", href: "https://www.gameabove.com/", src: "gameabove.svg", width: 152, height: 26 },
-  { name: "eXp Realty", href: "https://www.exprealty.com/", src: "exp-realty.png", width: 90, height: 47 },
-  { name: "HomeGenius", href: "https://www.homegenius.com/", src: "homegenius.svg", width: 162, height: 30 },
-  { name: "Salesforce", href: "https://www.salesforce.com/", src: "salesforce.svg", width: 74, height: 52 },
-  { name: "Golf Channel", href: "https://www.golfchannel.com/", src: "golf-channel.svg", width: 116, height: 36 },
-  { name: "Avfuel", href: "https://www.avfuel.com/", src: "avfuel.png", width: 40, height: 57 },
-  { name: "Premier Jets", href: "https://www.premierjets.com/", src: "premier-jets.png", width: 140, height: 44 },
+  { name: "Rocket", src: "rocket.png", width: 151, height: 28 },
+  { name: "Mutual of Omaha", src: "mutual-of-omaha.png", width: 78, height: 54 },
+  { name: "UWM", src: "uwm.png", width: 99, height: 42 },
+  { name: "Lower", src: "lower.png", width: 114, height: 37 },
+  { name: "Ethos", src: "ethos.png", width: 150, height: 28 },
+  { name: "AVFlight", src: "avflight.png", width: 151, height: 28 },
+  { name: "eMortgage Capital", src: "emortgage-capital.png", width: 136, height: 31 },
+  { name: "Sierra Interactive", src: "sierra-interactive.png", width: 160, height: 19 },
+  { name: "QuinStreet", src: "quinstreet.png", width: 143, height: 29 },
+  { name: "ValleyDreamTeam", src: "valleydreamteam.png", width: 88, height: 48 },
+  { name: "Follow Up Boss", src: "follow-up-boss.svg", width: 103, height: 41 },
+  { name: "Detroit Pistons", src: "detroit-pistons.svg", width: 56, height: 56 },
+  { name: "GameAbove", src: "gameabove.svg", width: 152, height: 26 },
+  { name: "eXp Realty", src: "exp-realty.png", width: 90, height: 47 },
+  { name: "HomeGenius", src: "homegenius.svg", width: 162, height: 30 },
+  { name: "Salesforce", src: "salesforce.svg", width: 74, height: 52 },
+  { name: "Golf Channel", src: "golf-channel.svg", width: 116, height: 36 },
+  { name: "Avfuel", src: "avfuel.png", width: 40, height: 57 },
+  { name: "Premier Jets", src: "premier-jets.png", width: 140, height: 44 },
 ].map((logo) => ({ ...logo, src: `${ASSETS}/customer-logos/${logo.src}` }));
 
 export const INDUSTRY_ICONS: Record<string, string> = {
