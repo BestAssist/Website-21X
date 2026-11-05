@@ -101,11 +101,11 @@ function useHeroScene(videoRef: RefObject<HTMLVideoElement | null>, playing: boo
 function HeroConversation({ scene, stage }: { scene: number; stage: ChatStage }) {
   if (stage === "wait") return null;
   const card = cn(
-    "w-[min(300px,calc(100vw-48px))] rounded-[17px] bg-white/28 p-[5px] shadow-[0_6px_20px_-8px_rgba(29,36,56,0.12)] backdrop-blur-xl backdrop-saturate-150 md:w-[280px] lg:w-[300px]",
+    "w-[min(300px,calc(100vw-48px))] rounded-[17px] bg-[#cdf3ff]/36 p-[5px] shadow-[0_6px_20px_-8px_rgba(29,36,56,0.12)] backdrop-blur-xl backdrop-saturate-150 md:w-[280px] lg:w-[300px]",
     stage === "leave" ? "hero-chat-leave" : "hero-chat",
   );
   // Two layers instead of a border: the outer, more see-through layer shows as a soft rim around the inner panel.
-  const panel = "rounded-xl bg-white/40 p-[9px] lg:p-[11px]";
+  const panel = "rounded-xl bg-[#eafaff]/46 p-[9px] lg:p-[11px]";
 
   if (scene === CLOSING_INDEX) {
     return (
@@ -131,9 +131,9 @@ function HeroConversation({ scene, stage }: { scene: number; stage: ChatStage })
             <span className="bg-brand-solid size-1.5 rounded-full" />
             {industry}
           </span>
-          <span className="text-secondary rounded-full bg-white/70 px-2 py-px text-[11px] leading-4 font-medium">{channel}</span>
+          <span className="text-secondary rounded-full bg-[#f0fbff]/80 px-2 py-px text-[11px] leading-4 font-medium">{channel}</span>
         </p>
-        <p className="text-primary mt-2.5 w-fit max-w-[92%] rounded-2xl rounded-tl-md bg-white/80 px-3 py-2 text-body-xs lg:text-body-sm">
+        <p className="text-primary mt-2.5 w-fit max-w-[92%] rounded-2xl rounded-tl-md bg-[#f8fdff]/86 px-3 py-2 text-body-xs lg:text-body-sm">
           {ask}
         </p>
         <div className="mt-2 flex min-h-[54px] flex-col items-end justify-end gap-1 lg:min-h-[58px]">
@@ -327,7 +327,7 @@ export default function HeroSection() {
 
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.88)_0%,rgba(255,255,255,0.6)_26%,rgba(255,255,255,0)_40%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,0.85)_0%,rgba(255,255,255,0.6)_40%,rgba(255,255,255,0)_56%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0.8)_0%,rgba(255,255,255,0.66)_14%,rgba(255,255,255,0.42)_27%,rgba(255,255,255,0.2)_38%,rgba(255,255,255,0.07)_47%,rgba(255,255,255,0)_55%)] md:bg-[linear-gradient(90deg,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.6)_18%,rgba(255,255,255,0.4)_32%,rgba(255,255,255,0.2)_44%,rgba(255,255,255,0.07)_54%,rgba(255,255,255,0)_62%)]"
         />
 
         {/* Live conversation card for the scene on screen: lower right on tablet and desktop, bottom center on mobile. */}
