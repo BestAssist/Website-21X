@@ -25,21 +25,24 @@ export const HERO = {
     mobile: "/videos/21x-hero-mobile.mp4",
     posterDesktop: `${ASSETS}/hero/hero-poster-desktop.jpg`,
     posterMobile: `${ASSETS}/hero/hero-poster-mobile.jpg`,
+    /** The full 21X video with sound, opened by "Watch the video". */
+    film: { src: "/videos/21x-film.mp4", poster: `${ASSETS}/hero/film-poster.jpg` },
   },
   /**
-   * Live conversation cards shown over the hero video, one per scene (each scene is 4 s of the 30 s loop).
+   * The 30 s loop opens on 21X (the AI chip and the city, 0:00–0:04), then one 4 s scene per industry, and closes
+   * on the globe (0:28–0:30). Live conversation cards are shown over the industry scenes, one per scene.
    * The video itself has no text, so these stay sharp and are easy to change.
    */
+  introSeconds: 4,
   scenes: [
     { industry: "Sports", channel: "SMS", ask: "What are my season ticket options?", answer: "Seats held · Section 112" },
-    { industry: "Aviation", channel: "Voice", ask: "Help me plan my next trip", answer: "Trip details sent to an advisor" },
-    { industry: "Mortgage", channel: "SMS", ask: "Can I talk through my options?", answer: "Advisor call · Today, 3 PM" },
-    { industry: "Real estate", channel: "RCS", ask: "Can we view this home?", answer: "Viewing booked · Tomorrow 10 AM" },
+    { industry: "Mortgage & Home", channel: "SMS", ask: "Can I talk through my options?", answer: "Advisor call · Today, 3 PM" },
+    { industry: "Aviation", channel: "SMS", ask: "Help me plan my next trip", answer: "Trip details sent to an advisor" },
     { industry: "Retail", channel: "SMS", ask: "Is this in my size?", answer: "Held for pickup today" },
     { industry: "Insurance", channel: "Voice", ask: "Can I add my new car to my policy?", answer: "Policy updated · Confirmation sent" },
     { industry: "Universities", channel: "Email", ask: "When is the application deadline?", answer: "Campus tour booked · Friday" },
   ],
-  /** Shown over the closing scene (0:28–0:30) before the loop returns to the first scene. */
+  /** Shown over the 21X opening and closing (the globe, 0:28–0:30, then the chip and the city, 0:00–0:04). */
   closing: ["Every customer.", "A clear next step."],
 };
 

@@ -6,7 +6,14 @@ import { cn } from "@/lib/utils";
 import { useAiChatWidgetStore } from "@/stores/ai-chat-widget-store";
 import { BUTTON_HOVER, ButtonLink, CONTAINER, GUTTER } from "./ui";
 
-export type HeroVideo = { desktop: string; mobile: string; posterDesktop: string; posterMobile: string };
+export type HeroVideo = {
+  desktop: string;
+  mobile: string;
+  posterDesktop: string;
+  posterMobile: string;
+  /** The full 21X video with sound (16:9), played by "Watch the video"; without it the loop is played. */
+  film?: { src: string; poster: string };
+};
 export type HeroScene = { industry: string; channel: string; ask: string; answer: string };
 
 export type VideoHeroContent = {
@@ -23,6 +30,8 @@ export type VideoHeroContent = {
   closing: readonly [string, string];
   /** Length of the closing scene: 2 s on the homepage loop, 4 s on the industry loops. */
   closingSeconds: number;
+  /** A 21X opening before the first scene (homepage: 4 s); the closing line stays up across it and the loop point. */
+  introSeconds?: number;
 };
 
 const MOBILE_QUERY = "(max-width: 767px)";
@@ -73,43 +82,53 @@ function useHeroVideo(video: HeroVideo) {
 }
 
 /**
- * Each loop is a row of 4 s scenes and a closing scene (homepage: seven industries, then 2 s; an industry: four moments, then 4 s).
- * Within a scene the customer asks, 21X types, the next step appears, and the card leaves before the crossfade.
+ * Each loop is a row of 4 s scenes and a closing scene (homepage: a 4 s 21X opening, six industries, then 2 s;
+ * an industry: four moments, then 4 s). Within a scene the customer asks, 21X types, the next step appears,
+ * and the card leaves before the crossfade.
  */
 const SCENE_S = 4;
 
 type ChatStage = "wait" | "ask" | "typing" | "done" | "leave";
 
-function stageAt(time: number, closingIndex: number, closingSeconds: number): string {
-  const scene = Math.min(Math.floor(time / SCENE_S), closingIndex);
-  const local = time - scene * SCENE_S;
+function stageAt(time: number, closingIndex: number, closingSeconds: number, introSeconds: number): string {
+  // The opening carries on from the closing line at the end of the loop, so the line stays up across the loop point.
+  if (time < introSeconds) return `${closingIndex}:${time < introSeconds - 0.5 ? "done" : "leave"}`;
+  const t = time - introSeconds;
+  const scene = Math.min(Math.floor(t / SCENE_S), closingIndex);
+  const local = t - scene * SCENE_S;
   const stage: ChatStage =
     scene === closingIndex
-      ? local < 0.2 ? "wait" : local < closingSeconds - 0.5 ? "done" : "leave"
+      ? local < 0.2 ? "wait" : introSeconds > 0 || local < closingSeconds - 0.5 ? "done" : "leave"
       : local < 0.25 ? "wait" : local < 1.2 ? "ask" : local < 1.9 ? "typing" : local < 3.45 ? "done" : "leave";
   return `${scene}:${stage}`;
 }
 
 /** Follows the video's clock so each conversation card matches the scene on screen. */
-function useHeroScene(videoRef: RefObject<HTMLVideoElement | null>, playing: boolean, closingIndex: number, closingSeconds: number) {
+function useHeroScene(
+  videoRef: RefObject<HTMLVideoElement | null>,
+  playing: boolean,
+  closingIndex: number,
+  closingSeconds: number,
+  introSeconds: number,
+) {
   const [key, setKey] = useState("0:wait");
 
   useEffect(() => {
-    // With reduced motion only the still is shown, so the first conversation is shown complete.
+    // With reduced motion only the still is shown, so the conversation on that still is shown complete.
     if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
-      setKey("0:done");
+      setKey(introSeconds > 0 ? `${closingIndex}:done` : "0:done");
       return;
     }
     if (!playing) return;
     let frame = 0;
     const tick = () => {
       const video = videoRef.current;
-      if (video) setKey(stageAt(video.currentTime, closingIndex, closingSeconds));
+      if (video) setKey(stageAt(video.currentTime, closingIndex, closingSeconds, introSeconds));
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [videoRef, playing, closingIndex, closingSeconds]);
+  }, [videoRef, playing, closingIndex, closingSeconds, introSeconds]);
 
   const [scene, stage] = key.split(":");
   return { scene: Number(scene), stage: stage as ChatStage };
@@ -283,12 +302,12 @@ function VideoModal({ video, onClose }: { video: HeroVideo; onClose: () => void 
           </svg>
         </button>
         <video
-          src={video.desktop}
-          poster={video.posterDesktop}
+          src={video.film?.src ?? video.desktop}
+          poster={video.film?.poster ?? video.posterDesktop}
           controls
           autoPlay
           playsInline
-          className="aspect-[21/9] w-full rounded-2xl bg-black"
+          className={cn("w-full rounded-2xl bg-black", video.film ? "aspect-video" : "aspect-[21/9]")}
         />
       </div>
     </div>
@@ -333,7 +352,13 @@ export function VideoHero({
 }) {
   const HERO = content;
   const { videoRef, source } = useHeroVideo(content.video);
-  const { scene, stage } = useHeroScene(videoRef, source !== null, content.scenes.length, content.closingSeconds);
+  const { scene, stage } = useHeroScene(
+    videoRef,
+    source !== null,
+    content.scenes.length,
+    content.closingSeconds,
+    content.introSeconds ?? 0,
+  );
   const heroMode = useHeroMode();
   const heroRef = useHeroInView(trackWidget);
   useHeaderHeight(heroRef);

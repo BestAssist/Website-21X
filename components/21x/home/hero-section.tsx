@@ -2,7 +2,7 @@ import { HERO } from "@/data/home-21x";
 import { Mark21X } from "../ui";
 import { VideoHero } from "../video-hero";
 
-/** The homepage hero: the 30 s loop across seven industries; the "Try our AI now" widget waits until it is passed. */
+/** The homepage hero: the 30 s loop, a 21X opening and six industries; the "Try our AI now" widget waits until it is passed. */
 export default function HeroSection() {
   return (
     <VideoHero
