@@ -101,19 +101,23 @@ function useHeroScene(videoRef: RefObject<HTMLVideoElement | null>, playing: boo
 function HeroConversation({ scene, stage }: { scene: number; stage: ChatStage }) {
   if (stage === "wait") return null;
   const card = cn(
-    "w-[min(300px,calc(100vw-48px))] rounded-2xl border border-white/80 bg-white/85 p-3 shadow-[0_24px_48px_-20px_rgba(29,36,56,0.35)] backdrop-blur-md md:w-[280px] lg:w-[300px] lg:p-4",
+    "w-[min(300px,calc(100vw-48px))] rounded-[17px] bg-white/28 p-[5px] shadow-[0_6px_20px_-8px_rgba(29,36,56,0.12)] backdrop-blur-xl backdrop-saturate-150 md:w-[280px] lg:w-[300px]",
     stage === "leave" ? "hero-chat-leave" : "hero-chat",
   );
+  // Two layers instead of a border: the outer, more see-through layer shows as a soft rim around the inner panel.
+  const panel = "rounded-xl bg-white/40 p-[9px] lg:p-[11px]";
 
   if (scene === CLOSING_INDEX) {
     return (
-      <div key="closing" className={cn(card, "flex w-fit! items-center gap-3 pr-5 lg:pr-6")}>
-        <span className="bg-brand-solid flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white">
-          21X
-        </span>
-        <p className="text-primary text-body-sm font-semibold whitespace-nowrap">
-          {HERO.closing[0]} <span className="text-brand">{HERO.closing[1]}</span>
-        </p>
+      <div key="closing" className={cn(card, "w-fit!")}>
+        <div className={cn(panel, "flex items-center gap-3 pr-4 lg:pr-5")}>
+          <span className="bg-brand-solid flex size-8 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white">
+            21X
+          </span>
+          <p className="text-primary text-body-sm font-semibold whitespace-nowrap">
+            {HERO.closing[0]} <span className="text-brand">{HERO.closing[1]}</span>
+          </p>
+        </div>
       </div>
     );
   }
@@ -121,32 +125,34 @@ function HeroConversation({ scene, stage }: { scene: number; stage: ChatStage })
   const { industry, channel, ask, answer } = HERO.scenes[scene];
   return (
     <div key={scene} className={card}>
-      <p className="text-tertiary flex items-center justify-between text-body-xs">
-        <span className="flex items-center gap-1.5">
-          <span className="bg-brand-solid size-1.5 rounded-full" />
-          {industry}
-        </span>
-        <span className="bg-tertiary text-secondary rounded-full px-2 py-px text-[11px] leading-4 font-medium">{channel}</span>
-      </p>
-      <p className="bg-tertiary text-primary mt-2.5 w-fit max-w-[92%] rounded-2xl rounded-tl-md px-3 py-2 text-body-xs lg:text-body-sm">
-        {ask}
-      </p>
-      <div className="mt-2 flex min-h-[54px] flex-col items-end justify-end gap-1 lg:min-h-[58px]">
-        {stage === "typing" ? (
-          <span className="hero-chat-step bg-brand-soft flex gap-1 rounded-2xl rounded-br-md px-3 py-3">
-            {[0, 1, 2].map((dot) => (
-              <span key={dot} className="demo-typing bg-brand-solid/60 size-1.5 rounded-full" style={{ animationDelay: `${dot * 0.18}s` }} />
-            ))}
+      <div className={panel}>
+        <p className="text-tertiary flex items-center justify-between text-body-xs">
+          <span className="flex items-center gap-1.5">
+            <span className="bg-brand-solid size-1.5 rounded-full" />
+            {industry}
           </span>
-        ) : stage === "ask" ? null : (
-          <>
-            <span className="hero-chat-step text-brand text-[11px] leading-4 font-semibold">21X AI agent</span>
-            <p className="hero-chat-step bg-brand-soft text-primary flex w-fit max-w-[92%] items-center gap-1.5 rounded-2xl rounded-br-md border border-[#c6efd8] px-3 py-2 text-body-xs font-semibold lg:text-body-sm">
-              <Image src="/assets/21x/icons/check-sm.svg" alt="" width={14} height={14} className="shrink-0" />
-              {answer}
-            </p>
-          </>
-        )}
+          <span className="text-secondary rounded-full bg-white/70 px-2 py-px text-[11px] leading-4 font-medium">{channel}</span>
+        </p>
+        <p className="text-primary mt-2.5 w-fit max-w-[92%] rounded-2xl rounded-tl-md bg-white/80 px-3 py-2 text-body-xs lg:text-body-sm">
+          {ask}
+        </p>
+        <div className="mt-2 flex min-h-[54px] flex-col items-end justify-end gap-1 lg:min-h-[58px]">
+          {stage === "typing" ? (
+            <span className="hero-chat-step flex gap-1 rounded-2xl rounded-br-md bg-[#ecf9f2]/85 px-3 py-3">
+              {[0, 1, 2].map((dot) => (
+                <span key={dot} className="demo-typing bg-brand-solid/60 size-1.5 rounded-full" style={{ animationDelay: `${dot * 0.18}s` }} />
+              ))}
+            </span>
+          ) : stage === "ask" ? null : (
+            <>
+              <span className="hero-chat-step text-brand text-[11px] leading-4 font-semibold">21X AI agent</span>
+              <p className="hero-chat-step text-primary flex w-fit max-w-[92%] items-center gap-1.5 rounded-2xl rounded-br-md border border-[#c6efd8] bg-[#ecf9f2]/85 px-3 py-2 text-body-xs font-semibold lg:text-body-sm">
+                <Image src="/assets/21x/icons/check-sm.svg" alt="" width={14} height={14} className="shrink-0" />
+                {answer}
+              </p>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
