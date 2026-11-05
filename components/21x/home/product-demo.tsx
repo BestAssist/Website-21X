@@ -544,6 +544,192 @@ function PipelineCard({ demo }: { demo: Demo }) {
   );
 }
 
+/* ---------- Phones: the desktop demo, simplified and set at a readable size ---------- */
+
+/** Size of the desktop dashboard on phones, and the window it pans through. */
+const PHONE_DASH_SCALE = 1.1;
+const PHONE_DASH_W = 797;
+const PHONE_DASH_H = 470;
+const PHONE_WINDOW_H = 360;
+
+/**
+ * Phones: the real desktop dashboard, a little larger than on desktop, in a window that pans slowly
+ * across it, left to right and top to bottom, so the whole dashboard is shown in turn.
+ */
+function PhoneDashboard({ demo, tab, running }: { demo: Demo; tab: number; running: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) =>
+      setPan({
+        x: Math.min(0, entry.contentRect.width - PHONE_DASH_W * PHONE_DASH_SCALE),
+        y: Math.min(0, PHONE_WINDOW_H - PHONE_DASH_H * PHONE_DASH_SCALE),
+      }),
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className="relative overflow-hidden rounded-[26px] bg-white/55 shadow-[0_30px_60px_-30px_rgba(29,36,56,0.35)] ring-1 ring-[#e6e8ee]"
+      style={{ height: PHONE_WINDOW_H }}
+    >
+      <div
+        className="dash-pan absolute top-0 left-0"
+        style={{ ["--pan-x" as string]: `${pan.x}px`, ["--pan-y" as string]: `${pan.y}px`, animationPlayState: running ? "running" : "paused" }}
+      >
+        <div className="origin-top-left" style={{ width: PHONE_DASH_W, height: PHONE_DASH_H, transform: `scale(${PHONE_DASH_SCALE})` }}>
+          {/* The dashboard keeps its desktop position inside the stage; shift it back to the corner. */}
+          <div className="relative" style={{ left: -186, top: -41, width: 186 + PHONE_DASH_W, height: 41 + PHONE_DASH_H }}>
+            <Dashboard demo={demo} tab={tab} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The lead card as on desktop: lead details, then the latest message, the typing dots or the outcome. */
+function PhoneLeadCard({ demo }: { demo: Demo }) {
+  const { scenario, step, typing, done } = demo;
+  const message = step > 0 ? scenario.messages[step - 1] : null;
+  const first = scenario.lead.name.split(" ")[0];
+  return (
+    <FloatingCard className="relative">
+      <div key={scenario.lead.name} className="demo-fade-in px-3 pt-3 pb-10">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[14px] leading-5 text-[#101828]">
+              <span className="font-semibold">{scenario.lead.name}</span>{" "}
+              <span className="text-[12px] text-[#667085]">{step === 0 ? "Just now" : `${step}m ago`}</span>
+            </p>
+            <p className="mt-0.5 text-[12px] text-[#475467]">{scenario.lead.phone}</p>
+          </div>
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#ececee] text-[11px] text-[#1d2438]">
+            {scenario.lead.initials}
+          </span>
+        </div>
+        <span className="my-2.5 block h-px bg-[#e6e8ee]" />
+        <div className="flex items-center justify-between gap-2 text-[12px] text-[#475467]">
+          <p className="flex items-center gap-1.5">
+            <Icon d={ICON.calendar} className="size-3" />
+            Today · {scenario.channel === "Voice" ? "Live call" : scenario.channel}
+          </p>
+          <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10.5px] max-[359px]:hidden", TAG_TONE[scenario.lead.tone])}>
+            {scenario.lead.assistant}
+          </span>
+        </div>
+        <p className="mt-1.5 text-[12px] text-[#475467]">
+          Enrolled via · <span className="text-[#101828]">{scenario.lead.source}</span>
+        </p>
+        <span className="my-2.5 block h-px bg-[#e6e8ee]" />
+
+        <div className="flex h-[78px] flex-col">
+          {done ? (
+            <>
+              <p className="demo-fade-in flex items-center gap-1.5 text-[13px] font-semibold text-[#00733a]">
+                <Icon d={ICON.check} className="size-4" />
+                {scenario.outcome.title}
+              </p>
+              <p className="demo-fade-in mt-1 text-[13px] leading-[18px] text-[#475467]">{scenario.outcome.detail}</p>
+            </>
+          ) : typing ? (
+            <>
+              <p className="demo-fade-in text-[11px] font-semibold text-[#009b49]">21X AI agent is typing</p>
+              <span className="mt-2 flex gap-1" aria-hidden>
+                {[0, 1, 2].map((dot) => (
+                  <span key={dot} className="demo-typing size-1.5 rounded-full bg-[#98a2b3]" style={{ animationDelay: `${dot * 0.18}s` }} />
+                ))}
+              </span>
+            </>
+          ) : message ? (
+            <div key={step} className="demo-fade-in">
+              <p className="text-[11px] font-semibold" style={{ color: message.from === "ai" ? "#009b49" : "#667085" }}>
+                {message.from === "ai" ? "21X AI agent" : first}
+              </p>
+              <p className="mt-0.5 line-clamp-3 text-[13px] leading-[18px] text-[#475467]">{message.text}</p>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </FloatingCard>
+  );
+}
+
+/** Stage names with soft hyphens, so long words break cleanly under the narrow phone bars. */
+const PHONE_STAGE_LABELS: Record<string, string> = {
+  Contacted: "Con­tacted",
+  Application: "Appli­cation",
+  Searching: "Search­ing",
+  Underwriting: "Under­writing",
+};
+
+/** The pipeline card as on desktop: purple bars that keep rising and settling, stage names below. */
+function PhonePipelineCard({ demo }: { demo: Demo }) {
+  return (
+    <FloatingCard className="relative">
+      <div className="px-3 pt-2.5 pb-2.5">
+        <p className="flex justify-between text-[11px] font-semibold text-[#101828]">
+          Pipeline overview <span className="font-medium underline">View all</span>
+        </p>
+        <div className="mt-2.5 grid h-[112px] grid-cols-7 items-end bg-[repeating-linear-gradient(180deg,transparent_0,transparent_15px,#f1f2f5_15px,#f1f2f5_16px)]">
+          {PRODUCT_DEMO.pipeline.map((stage, index) => (
+            <span
+              key={stage.name}
+              className={cn(
+                "bar-flow mx-auto w-[20px] rounded-[5px] transition-[height,box-shadow] duration-[1600ms] ease-[cubic-bezier(0.22,1,0.36,1)]",
+                demo.lifted === index && "shadow-[0_0_0_3px_rgba(124,58,237,0.22)]",
+              )}
+              style={{
+                height: demo.pipeline[index] * 0.8,
+                backgroundColor: stage.color,
+                animationDuration: `${3.4 + ((index * 0.9) % 2.8)}s`,
+                animationDelay: `${-index * 0.7}s`,
+              }}
+            />
+          ))}
+        </div>
+        <div className="mt-1.5 grid grid-cols-7">
+          {PRODUCT_DEMO.pipeline.map((stage) => (
+            <span key={stage.name} className="px-px text-center text-[7px] leading-[9px] hyphens-manual text-[#1d2438] min-[360px]:text-[8px] min-[360px]:leading-[10px]">
+              {PHONE_STAGE_LABELS[stage.name] ?? stage.name}
+            </span>
+          ))}
+        </div>
+      </div>
+    </FloatingCard>
+  );
+}
+
+/**
+ * Phones: the panning dashboard, the lead card over its lower part and the pipeline card over the lead card,
+ * a little to the right. Each block breathes slowly like the story cards, each at its own time.
+ */
+function PhoneDemo({ demo, tab, running }: { demo: Demo; tab: number; running: boolean }) {
+  return (
+    <div className="relative md:hidden">
+      <div className="card-wave" style={{ animationDelay: "0s", animationDuration: "9s" }}>
+        <PhoneDashboard demo={demo} tab={tab} running={running} />
+      </div>
+      <div className="relative z-10 -mt-[150px] mr-9 -ml-1">
+        <div className="card-wave" style={{ animationDelay: "-3s", animationDuration: "9s" }}>
+          <PhoneLeadCard demo={demo} />
+        </div>
+      </div>
+      <div className="relative z-20 -mt-[72px] -mr-1 ml-5 min-[360px]:ml-11">
+        <div className="card-wave" style={{ animationDelay: "-6s", animationDuration: "9s" }}>
+          <PhonePipelineCard demo={demo} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
  * "Meet 21X" live demo in the layout of the design: the dashboard in the middle, the lead card with an
  * example conversation floating on the left and the pipeline chart on the right. Each conversation's
@@ -618,21 +804,20 @@ export default function ProductDemo() {
         </div>
       </div>
 
-      <div
-        ref={stageRef}
-        id="demo-stage"
-        role="tabpanel"
-        aria-labelledby={`demo-tab-${tab}`}
-        className="relative aspect-[1168/497] w-full"
-      >
-        <div className="absolute top-0 left-0 origin-top-left" style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}>
-          <div className="absolute inset-0 overflow-hidden">
-            <Dashboard demo={demo} tab={tab} />
-            <div className="absolute inset-x-0 bottom-0 h-[150px] bg-gradient-to-b from-transparent to-[var(--background-color-secondary)]" aria-hidden />
+      <div id="demo-stage" role="tabpanel" aria-labelledby={`demo-tab-${tab}`} className="w-full">
+        {/* Tablet and desktop: the full dashboard at its design size, scaled to fit. */}
+        <div ref={stageRef} className="relative hidden aspect-[1168/497] w-full md:block">
+          <div className="absolute top-0 left-0 origin-top-left" style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale})` }}>
+            <div className="absolute inset-0 overflow-hidden">
+              <Dashboard demo={demo} tab={tab} />
+              <div className="absolute inset-x-0 bottom-0 h-[150px] bg-gradient-to-b from-transparent to-[var(--background-color-secondary)]" aria-hidden />
+            </div>
+            <LeadCard demo={demo} />
+            <PipelineCard demo={demo} />
           </div>
-          <LeadCard demo={demo} />
-          <PipelineCard demo={demo} />
         </div>
+        {/* Phones: the dashboard would be too small to read, so the same demo shows as two readable cards. */}
+        <PhoneDemo demo={demo} tab={tab} running={running} />
       </div>
     </div>
   );
