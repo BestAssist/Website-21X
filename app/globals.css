@@ -1113,20 +1113,22 @@
   transition-duration: 1.6s, 1.8s;
 }
 
-/* Security seals: turn around the vertical axis like a coin, with a pause between turns */
+/* Security seals: when the card is hovered, the seal turns once around its vertical axis like a coin */
 @keyframes coin-turn {
-  0% {
+  from {
     transform: rotateY(0deg);
   }
-  55%,
-  100% {
+  to {
     transform: rotateY(360deg);
   }
 }
 
 .coin-turn {
   transform-style: preserve-3d;
-  animation: coin-turn 6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.group:hover .coin-turn {
+  animation: coin-turn 1.2s cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 .coin-face {
