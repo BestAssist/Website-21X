@@ -88,8 +88,11 @@ export const INDUSTRIES_SECTION = {
 };
 
 export type StoryCard = {
-  still: string;
-  animation: string;
+  /** Two-line title and caption on the card; the conversation in between is drawn live. */
+  title: readonly [string, string];
+  body: readonly [string, string];
+  /** Card color, from deep purple to the 21X green. */
+  color: string;
   /** Screen reader description of the animated scene. */
   description: string;
   painPoint: string;
@@ -104,29 +107,33 @@ export const STORY_SECTION = {
 
 export const STORY_CARDS: readonly StoryCard[] = [
   {
-    still: `${ASSETS}/story-cards/21x-01-instant-response.png`,
-    animation: `${ASSETS}/story-cards/21x-01-instant-response.gif`,
+    title: ["Be there.", "Right away."],
+    body: ["A quick answer keeps", "the conversation warm."],
+    color: "#3B2470",
     description:
       "Be there. Right away. James calls in the morning and the 21X AI answers live: “Hi James. Happy to help.”",
     painPoint: "No more leads waiting hours for a first reply.",
   },
   {
-    still: `${ASSETS}/story-cards/21x-02-connected-channels.png`,
-    animation: `${ASSETS}/story-cards/21x-02-connected-channels.gif`,
+    title: ["Every channel.", "One conversation."],
+    body: ["Customers switch channels.", "Their story stays with them."],
+    color: "#1E3A8A",
     description:
       "Every channel. One conversation. James moves from voice to text to email, and his story stays with him.",
     painPoint: "No more customers repeating themselves on every channel.",
   },
   {
-    still: `${ASSETS}/story-cards/21x-03-warm-handoff.png`,
-    animation: `${ASSETS}/story-cards/21x-03-warm-handoff.gif`,
+    title: ["A warm handoff.", "The full story."],
+    body: ["Your team has the context.", "Customers feel understood."],
+    color: "#115E67",
     description:
       "A warm handoff. The full story. James is transferred live to Alex, a loan officer who joins with full context.",
     painPoint: "No more cold transfers without context.",
   },
   {
-    still: `${ASSETS}/story-cards/21x-04-easy-booking.png`,
-    animation: `${ASSETS}/story-cards/21x-04-easy-booking.gif`,
+    title: ["The next step.", "Made easy."],
+    body: ["From a conversation", "to a confirmed appointment."],
+    color: "#007A43",
     description:
       "The next step. Made easy. James picks 9:30 AM and gets a calendar invite by email: you're booked.",
     painPoint: "No more back-and-forth to book a time.",
