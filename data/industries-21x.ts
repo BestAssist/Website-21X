@@ -162,6 +162,96 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
     },
     cta: { subtitle: "Find out how 21X can turn more fan conversations into ticket sales, renewals and partnerships." },
   },
+  {
+    slug: "mortgage",
+    name: "Mortgage & Home",
+    short: "Mortgage",
+    icon: `${ICONS}/home.svg`,
+    menuText: "Convert more leads and connect borrowers with the right people.",
+    hero: {
+      lines: ["Turn every inquiry", "into a closed loan"],
+      subtitle:
+        "Answer borrowers and homeowners the moment they ask, book loan officers and home services, and follow up by voice, SMS and email, day and night.",
+      video: video("mortgage"),
+      scenes: [
+        { channel: "SMS", ask: "Can I lower my monthly payment?", answer: "Refinance options sent" },
+        { channel: "Voice", ask: "Can I talk to a loan officer today?", answer: "Advisor call · Today, 3 PM" },
+        { channel: "RCS", ask: "Can we view this home on Saturday?", answer: "Viewing booked · Saturday 10 AM" },
+        { channel: "SMS", ask: "Can someone fix my AC this week?", answer: "Technician booked · Thursday 9 AM" },
+      ],
+      closing: ["Every homeowner.", "A clear next step."],
+    },
+    customers: {
+      title: "Lenders and home-service brands grow with",
+      logos: ["Rocket", "UWM", "Lower", "eMortgage Capital", "HomeGenius", "Follow Up Boss", "eXp Realty", "Sierra Interactive", "ValleyDreamTeam"],
+    },
+    useCases: {
+      title: "Built for every step to the keys",
+      subtitle: "From the first rate question to the last service call, 21X answers every borrower and homeowner and books the next step.",
+      tabs: [
+        {
+          label: "Buyers",
+          items: [
+            { title: "Instant answers on rates and payments", text: "Borrowers get options and next steps the moment they ask, by text or voice, at any hour." },
+            { title: "Booked calls with loan officers", text: "21X qualifies each inquiry and books a call on the officer's calendar, so no lead waits." },
+            { title: "Follow-ups that keep loans moving", text: "Timely reminders for documents, appraisals and closing dates keep every file on track." },
+          ],
+          card: { channel: "SMS", ask: "Can I lower my monthly payment?", answer: "Refinance options sent" },
+        },
+        {
+          label: "Refinance",
+          items: [
+            { title: "Rate-drop alerts that start conversations", text: "When rates move, 21X reaches out with options and answers questions on the spot." },
+            { title: "Savings explained clearly", text: "Homeowners see what a new rate means for their payment before they talk to anyone." },
+            { title: "A call when they're ready", text: "21X books the loan officer the moment the homeowner wants to go ahead." },
+          ],
+          card: { channel: "Voice", ask: "Is now a good time to refinance?", answer: "Options sent · Call booked" },
+        },
+        {
+          label: "Servicing",
+          items: [
+            { title: "Payment questions answered", text: "Borrowers check balances, due dates and escrow without waiting on hold." },
+            { title: "Documents collected on time", text: "Reminders and quick answers keep every file complete before closing." },
+            { title: "Escalations to the right person", text: "When a borrower needs a person, 21X hands off with the full context." },
+          ],
+          card: { channel: "SMS", ask: "When is my next payment due?", answer: "Due Nov 1 · Autopay on" },
+        },
+        {
+          label: "Home services",
+          items: [
+            { title: "Service requests booked fast", text: "Homeowners book repairs and inspections by text or voice, day or night." },
+            { title: "Technicians confirmed with a reminder", text: "21X confirms the visit and sends a reminder the day before." },
+            { title: "Follow-ups after every visit", text: "A quick check-in after the job brings reviews and repeat bookings." },
+          ],
+          card: { channel: "SMS", ask: "Can someone fix my AC this week?", answer: "Technician booked · Thursday 9 AM" },
+        },
+      ],
+      photos: [photo("mortgage", 1, "A family hugging by tall sunlit windows in a white room"), photo("mortgage", 2, "A couple walking into their bright, empty new home")],
+    },
+    story: {
+      style: "road",
+      title: "From the first question to the keys",
+      subtitle: "A home-buying story: every question answered, every next step booked, all the way to moving day.",
+      person: "Jordan",
+      moments: [
+        { label: "First question", channel: "SMS", ask: "Can I lower my monthly payment?", answer: "3 refinance options sent" },
+        { label: "Pre-approval", channel: "Voice", ask: "Can I talk to a loan officer today?", answer: "Advisor call · Today, 3 PM" },
+        { label: "The viewing", channel: "RCS", ask: "Can we see the house on Saturday?", answer: "Viewing booked · Sat 10 AM" },
+        { label: "Moving in", channel: "SMS", ask: "Can someone check the AC before we move in?", answer: "Technician booked · Thu 9 AM" },
+      ],
+    },
+    results: { title: "Results in mortgage & home", first: "Mortgage" },
+    conversations: {
+      title: "Hear 21X in real borrower conversations",
+      subtitle: conversationsSubtitle("borrowers and homeowners"),
+      items: [
+        { channel: "Voice", title: "Refinance check-in", text: "21X calls homeowners when rates move, explains their options and books a call with a loan officer." },
+        { channel: "SMS", title: "Home viewing request", text: "A buyer texts about a listing. 21X shares open times, books the viewing and sends a reminder." },
+        { channel: "Email", title: "Document follow-up", text: "21X reminds borrowers about missing documents and answers their questions until the file is complete." },
+      ],
+    },
+    cta: { subtitle: "Find out how 21X can turn more borrower and homeowner conversations into booked calls, closed loans and repeat business." },
+  },
 ];
 
 export function getIndustryPage(slug: string) {
