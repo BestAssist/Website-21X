@@ -4,6 +4,7 @@ import SiteHeader from "@/components/21x/site-header";
 import SiteFooter from "@/components/21x/site-footer";
 import IndustryHeroSection from "@/components/industries/industry-hero-section";
 import IndustryHero from "@/components/21x/industry/industry-hero";
+import IndustryLogos from "@/components/21x/industry/industry-logos";
 import { getIndustryBySlug, INDUSTRIES } from "@/data/industries";
 import { getIndustryPage } from "@/data/industries-21x";
 
@@ -46,6 +47,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
     <main className="design-21x max-w-full overflow-x-clip">
       <SiteHeader />
       <IndustryHero industry={page} />
+      <IndustryLogos industry={page} />
       <SiteFooter />
     </main>
   );
