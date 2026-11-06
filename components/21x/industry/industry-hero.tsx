@@ -10,7 +10,7 @@ export default function IndustryHero({ industry }: { industry: IndustryPage }) {
       fog="industry"
       trackWidget
       content={{
-        eyebrow: { icon: industry.icon, label: industry.name },
+        eyebrow: { label: industry.short ?? industry.name },
         lines: hero.lines,
         subtitle: hero.subtitle,
         primaryCta: HERO.primaryCta,

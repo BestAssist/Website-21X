@@ -144,17 +144,21 @@ export const STORY_CARDS: readonly StoryCard[] = [
 export type KeyNumber = {
   value: string;
   label: string;
-  /** Bar heights of the mini chart (the last bar is green); omitted for the trophy. */
-  bars?: readonly number[];
+  /** Bar heights of the mini chart (the last bar is green). */
+  bars: readonly number[];
 };
 
-export const RESULTS_SECTION = { title: "The results speak for themselves" };
+export const RESULTS_SECTION = {
+  title: "The results speak for themselves",
+  /** Shown under the title on the homepage and the industry pages. */
+  award: { by: "Twilio", title: "Top Conversational AI Platform 2026" },
+};
 
 export const KEY_NUMBERS: readonly KeyNumber[] = [
-  { value: "21x", label: "more conversations resolved by AI", bars: [16, 22, 30, 40] },
-  { value: "50%", label: "reduction in administration labor", bars: [40, 30, 22, 14] },
-  { value: "24/7", label: "always-on customer engagement", bars: [30, 30, 30, 30] },
-  { value: "10 years", label: "of voice, SMS and email conversations" },
+  { value: "$1B+", label: "revenue generated for enterprises", bars: [16, 22, 30, 40] },
+  { value: "500M+", label: "AI conversations", bars: [10, 18, 28, 40] },
+  { value: "<1 sec", label: "speed to lead", bars: [40, 30, 22, 14] },
+  { value: "10 years", label: "of AI voice calls, SMS, RCS and email conversations", bars: [30, 30, 30, 30] },
 ];
 
 export type CustomerStory = {
@@ -182,14 +186,14 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
   },
   {
     industry: "Mortgage",
-    value: "2.5x",
-    result: "more transfers than a human-led call center",
+    value: "22%",
+    result: "transfer to application rate",
     quote:
-      "“Our loan officers start the day with booked calls instead of a list of leads to chase.”",
-    initials: "MC",
+      "“Our transfer-to-application rate with 21x Structurely speaks volumes about the quality of conversations our AI agents are having. They’re meaningful engagements with high-quality borrowers that translate into real applications and measurable business outcomes.”",
+    initials: "R",
     avatarColor: "#f0ebfd",
-    name: "Maria Chen",
-    role: "VP of Sales · Harbor Point Mortgage",
+    name: "Rachel",
+    role: "Lower.com",
   },
   {
     industry: "Aviation",

@@ -66,12 +66,13 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
     <main className="design-21x max-w-full overflow-x-clip">
       <SiteHeader />
       <IndustryHero industry={page} />
+      {/* Key numbers right under the hero, above the customer logos; real conversations follow the use cases. */}
+      <ResultsSection title={page.results.title} firstIndustry={page.results.first} />
       <IndustryLogos industry={page} />
       <UseCasesSection industry={page} />
-      <IndustryStory industry={page} />
-      <ResultsSection title={page.results.title} firstIndustry={page.results.first} />
       <ConversationsSection industry={page} />
-      <ComplianceSection />
+      <IndustryStory industry={page} />
+      <ComplianceSection joined={false} />
       <ClosingCtaSection
         title={
           <>

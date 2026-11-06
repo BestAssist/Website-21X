@@ -1,16 +1,10 @@
 import Image from "next/image";
 import { CUSTOMER_STORIES, KEY_NUMBERS, RESULTS_SECTION, type KeyNumber } from "@/data/home-21x";
+import { Reveal } from "../reveal";
 import { CARD_HOVER, Section, SectionHeader } from "../ui";
 import { cn } from "@/lib/utils";
 
 function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
-  if (!bars) {
-    return (
-      <div className="flex h-10 items-end">
-        <Image src="/assets/21x/icons/trophy-lg.svg" alt="" width={32} height={32} />
-      </div>
-    );
-  }
   return (
     <div aria-hidden className="flex h-10 items-end gap-1">
       {bars.map((height, index) => (
@@ -24,6 +18,26 @@ function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
   );
 }
 
+/** The award under the section title. */
+function Award() {
+  const { award } = RESULTS_SECTION;
+  return (
+    <Reveal className="flex justify-center">
+      <p
+        className="rv rv-up border-brand-200 bg-primary text-body-sm text-primary flex items-center gap-2.5 rounded-full border py-2 pr-4 pl-2.5 text-center md:text-body-md"
+        style={{ ["--rv-delay" as string]: "0.2s" }}
+      >
+        <span className="bg-brand-50 flex size-8 shrink-0 items-center justify-center rounded-full">
+          <Image src="/assets/21x/icons/trophy-lg.svg" alt="" width={20} height={20} />
+        </span>
+        <span>
+          <span className="font-semibold">{award.by}</span> · {award.title}
+        </span>
+      </p>
+    </Reveal>
+  );
+}
+
 /** The homepage results; industry pages pass their own title and put their own customer story first. */
 export default function ResultsSection({ title = RESULTS_SECTION.title, firstIndustry = null }: { title?: string; firstIndustry?: string | null }) {
   const stories = firstIndustry
@@ -31,7 +45,10 @@ export default function ResultsSection({ title = RESULTS_SECTION.title, firstInd
     : CUSTOMER_STORIES;
   return (
     <Section id="customer-stories" tone="gray" innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14">
-      <SectionHeader title={title} className="md:[&_h2]:text-h3" />
+      <div className="flex flex-col items-center gap-5 md:gap-6">
+        <SectionHeader title={title} className="md:[&_h2]:text-h3" />
+        <Award />
+      </div>
 
       <div className="flex flex-col gap-6">
         <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">

@@ -3,9 +3,10 @@ import { COMPLIANCE_SECTION } from "@/data/home-21x";
 import { cn } from "@/lib/utils";
 import { CARD_HOVER, Section, TITLE_SECTION } from "../ui";
 
-export default function ComplianceSection() {
+/** On the homepage it follows a white section and joins it (no top padding); after the industry story it keeps its own. */
+export default function ComplianceSection({ joined = true }: { joined?: boolean }) {
   return (
-    <Section id="security" className="pt-0! md:pt-0! lg:pt-0!" innerClassName="flex flex-col gap-10 lg:gap-12">
+    <Section id="security" className={cn(joined && "pt-0! md:pt-0! lg:pt-0!")} innerClassName="flex flex-col gap-10 lg:gap-12">
       <h2 className={cn(TITLE_SECTION, "text-primary text-center")}>{COMPLIANCE_SECTION.title}</h2>
       <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {COMPLIANCE_SECTION.badges.map((badge) => (

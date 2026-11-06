@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 import { useAiChatWidgetStore } from "@/stores/ai-chat-widget-store";
-import { BUTTON_HOVER, ButtonLink, CONTAINER, GUTTER } from "./ui";
+import { BUTTON_HOVER, ButtonLink, CONTAINER, GUTTER, Mark21X } from "./ui";
 
 export type HeroVideo = {
   desktop: string;
@@ -17,8 +17,8 @@ export type HeroVideo = {
 export type HeroScene = { industry: string; channel: string; ask: string; answer: string };
 
 export type VideoHeroContent = {
-  /** Industry pages show their icon and name above the headline. */
-  eyebrow?: { icon: string; label: string };
+  /** Industry pages show "21X" and their name above the headline, such as "21X SPORTS". */
+  eyebrow?: { label: string };
   /** Each line enters on its own. */
   lines: readonly ReactNode[];
   subtitle: string;
@@ -409,9 +409,9 @@ export function VideoHero({
         <div className={cn("absolute inset-x-0 top-16 md:top-8 lg:top-[clamp(48px,7vw,104px)]", GUTTER)}>
           <div className={cn(CONTAINER, "flex flex-col items-start gap-4 lg:gap-6")}>
             {content.eyebrow ? (
-              <p className="hero-fade text-primary flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 py-1 pr-3 pl-2 text-body-xs font-semibold backdrop-blur-[6px] lg:text-body-sm">
-                <Image src={content.eyebrow.icon} alt="" width={16} height={16} />
-                {content.eyebrow.label}
+              <p className="hero-fade text-primary flex items-center gap-1.5 rounded-full border border-white/80 bg-white/70 px-3 py-1 text-body-xs font-semibold backdrop-blur-[6px] lg:text-body-sm">
+                <Mark21X />
+                <span className="tracking-[0.06em] uppercase">{content.eyebrow.label}</span>
               </p>
             ) : null}
             <h1 className="text-primary text-[24px] leading-[32px] font-semibold tracking-[-0.02em] md:text-[32px] md:leading-[40px] lg:text-[40px] lg:leading-[50px]">

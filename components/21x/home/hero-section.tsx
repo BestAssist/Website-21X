@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { HERO } from "@/data/home-21x";
 import { Mark21X } from "../ui";
 import { VideoHero } from "../video-hero";
@@ -11,9 +12,9 @@ export default function HeroSection() {
         ...HERO,
         lines: [
           ...HERO.lines,
-          <>
+          <Fragment key="powered">
             Powered by <Mark21X /> AI
-          </>,
+          </Fragment>,
         ],
         closing: [HERO.closing[0], HERO.closing[1]],
         closingSeconds: 2,

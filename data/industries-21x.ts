@@ -30,6 +30,8 @@ export type UseCaseTab = {
 export type IndustryPage = {
   slug: string;
   name: string;
+  /** The name in the hero badge ("21X MORTGAGE"), when it is shorter than the full name. */
+  short?: string;
   icon: string;
   /** Short line for the Industries menu. */
   menuText: string;
