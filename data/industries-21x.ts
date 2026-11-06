@@ -165,41 +165,41 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
   {
     slug: "mortgage",
     name: "Mortgage & Home",
-    short: "Mortgage",
+    short: "Home",
     icon: `${ICONS}/home.svg`,
     menuText: "Convert more leads and connect borrowers with the right people.",
     hero: {
       lines: ["Turn every inquiry", "into a closed loan"],
       subtitle:
-        "Answer borrowers and homeowners the moment they ask, book loan officers and home services, and follow up by voice, SMS and email, day and night.",
+        "Answer borrowers and buyers the moment they ask, book loan officers and agents, and follow up by voice, SMS and email, day and night.",
       video: video("mortgage"),
       scenes: [
         { channel: "SMS", ask: "Can I lower my monthly payment?", answer: "Refinance options sent" },
         { channel: "Voice", ask: "Can I talk to a loan officer today?", answer: "Advisor call · Today, 3 PM" },
         { channel: "RCS", ask: "Can we view this home on Saturday?", answer: "Viewing booked · Saturday 10 AM" },
-        { channel: "SMS", ask: "Can someone fix my AC this week?", answer: "Technician booked · Thursday 9 AM" },
+        { channel: "SMS", ask: "Can the appraiser come this week?", answer: "Appraisal booked · Thursday 9 AM" },
       ],
       closing: ["Every homeowner.", "A clear next step."],
     },
     customers: {
-      title: "Lenders and home-service brands grow with",
+      title: "Lenders and agents grow with",
       logos: ["Rocket", "UWM", "Lower", "eMortgage Capital", "HomeGenius", "Follow Up Boss", "eXp Realty", "Sierra Interactive", "ValleyDreamTeam"],
     },
     useCases: {
-      title: "Built for every step to the keys",
-      subtitle: "From the first rate question to the last service call, 21X answers every borrower and homeowner and books the next step.",
+      title: "Built for every step to closing",
+      subtitle: "From the first rate question to closing day, 21X answers every borrower, buyer and agent and books the next step.",
       tabs: [
         {
-          label: "Buyers",
+          label: "Lending",
           items: [
-            { title: "Instant answers on rates and payments", text: "Borrowers get options and next steps the moment they ask, by text or voice, at any hour." },
+            { title: "Instant answers on every loan inquiry", text: "Borrowers get rates, programs and next steps the moment they ask, by text or voice, at any hour." },
             { title: "Booked calls with loan officers", text: "21X qualifies each inquiry and books a call on the officer's calendar, so no lead waits." },
-            { title: "Follow-ups that keep loans moving", text: "Timely reminders for documents, appraisals and closing dates keep every file on track." },
+            { title: "Applications that keep moving", text: "Reminders for documents, appraisals and closing dates keep every file on track." },
           ],
-          card: { channel: "SMS", ask: "Can I lower my monthly payment?", answer: "Refinance options sent" },
+          card: { channel: "SMS", ask: "Can I get pre-approved this week?", answer: "Pre-approval call · Today, 4 PM" },
         },
         {
-          label: "Refinance",
+          label: "Refinancing",
           items: [
             { title: "Rate-drop alerts that start conversations", text: "When rates move, 21X reaches out with options and answers questions on the spot." },
             { title: "Savings explained clearly", text: "Homeowners see what a new rate means for their payment before they talk to anyone." },
@@ -208,41 +208,32 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
           card: { channel: "Voice", ask: "Is now a good time to refinance?", answer: "Options sent · Call booked" },
         },
         {
-          label: "Servicing",
+          label: "Buying",
           items: [
-            { title: "Payment questions answered", text: "Borrowers check balances, due dates and escrow without waiting on hold." },
-            { title: "Documents collected on time", text: "Reminders and quick answers keep every file complete before closing." },
-            { title: "Escalations to the right person", text: "When a borrower needs a person, 21X hands off with the full context." },
+            { title: "Listings answered in seconds", text: "Buyers get the price, open-house times and next steps the moment they ask about a home." },
+            { title: "Viewings booked with agents", text: "21X books the showing on the agent's calendar and sends a reminder the day before." },
+            { title: "From offer to closing, on track", text: "Updates on offers, inspections and closing dates reach buyers before they have to ask." },
           ],
-          card: { channel: "SMS", ask: "When is my next payment due?", answer: "Due Nov 1 · Autopay on" },
-        },
-        {
-          label: "Home services",
-          items: [
-            { title: "Service requests booked fast", text: "Homeowners book repairs and inspections by text or voice, day or night." },
-            { title: "Technicians confirmed with a reminder", text: "21X confirms the visit and sends a reminder the day before." },
-            { title: "Follow-ups after every visit", text: "A quick check-in after the job brings reviews and repeat bookings." },
-          ],
-          card: { channel: "SMS", ask: "Can someone fix my AC this week?", answer: "Technician booked · Thursday 9 AM" },
+          card: { channel: "RCS", ask: "Can we view this home on Saturday?", answer: "Viewing booked · Saturday 10 AM" },
         },
       ],
       photos: [photo("mortgage", 1, "A family hugging by tall sunlit windows in a white room"), photo("mortgage", 2, "A couple walking into their bright, empty new home")],
     },
     story: {
       style: "road",
-      title: "From the first question to the keys",
-      subtitle: "A home-buying story: every question answered, every next step booked, all the way to moving day.",
+      title: "From the first question to closing",
+      subtitle: "A refinance story: every question answered, every next step booked, all the way to closing day.",
       person: "Jordan",
       moments: [
         { label: "First question", channel: "SMS", ask: "Can I lower my monthly payment?", answer: "3 refinance options sent" },
-        { label: "Pre-approval", channel: "Voice", ask: "Can I talk to a loan officer today?", answer: "Advisor call · Today, 3 PM" },
-        { label: "The viewing", channel: "RCS", ask: "Can we see the house on Saturday?", answer: "Viewing booked · Sat 10 AM" },
-        { label: "Moving in", channel: "SMS", ask: "Can someone check the AC before we move in?", answer: "Technician booked · Thu 9 AM" },
+        { label: "Rate review", channel: "Voice", ask: "Can I talk to a loan officer today?", answer: "Advisor call · Today, 3 PM" },
+        { label: "Appraisal", channel: "RCS", ask: "Can the appraiser come this week?", answer: "Appraisal booked · Thu 10 AM" },
+        { label: "Closing date", channel: "SMS", ask: "Can we sign the papers on Friday?", answer: "Signing booked · Fri 11 AM" },
       ],
     },
-    results: { title: "Results in mortgage & home", first: "Mortgage" },
+    results: { title: "Results in mortgage & real estate", first: "Mortgage" },
     conversations: {
-      title: "Hear 21X in real borrower conversations",
+      title: "Hear 21X in real conversations",
       subtitle: conversationsSubtitle("borrowers and homeowners"),
       items: [
         { channel: "Voice", title: "Refinance check-in", text: "21X calls homeowners when rates move, explains their options and books a call with a loan officer." },
@@ -263,7 +254,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
         "Quote trips, arrange ground services and keep every passenger informed, with AI that answers and follows up by voice, SMS and email.",
       video: video("aviation"),
       scenes: [
-        { channel: "Voice", ask: "I need a jet to Aspen on Friday.", answer: "Charter quote sent" },
+        { channel: "SMS", ask: "I need a jet to Aspen on Friday.", answer: "Charter quote sent" },
         { channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "Ground services confirmed" },
         { channel: "Voice", ask: "Is there a car waiting when we land?", answer: "Car booked · Arrival 2:40 PM" },
         { channel: "SMS", ask: "Can we add one more passenger?", answer: "Manifest updated" },

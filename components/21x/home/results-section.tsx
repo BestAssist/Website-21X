@@ -18,7 +18,7 @@ function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
   );
 }
 
-/** The award under the section title. */
+/** The Twilio award: above the section title on industry pages, under it on the homepage. */
 function Award() {
   const { award } = RESULTS_SECTION;
   return (
@@ -38,16 +38,25 @@ function Award() {
   );
 }
 
-/** The homepage results; industry pages pass their own title and put their own customer story first. */
-export default function ResultsSection({ title = RESULTS_SECTION.title, firstIndustry = null }: { title?: string; firstIndustry?: string | null }) {
+/** The homepage results; industry pages pass their own title, put their own customer story first and show the award on top. */
+export default function ResultsSection({
+  title = RESULTS_SECTION.title,
+  firstIndustry = null,
+  awardOnTop = false,
+}: {
+  title?: string;
+  firstIndustry?: string | null;
+  awardOnTop?: boolean;
+}) {
   const stories = firstIndustry
     ? [...CUSTOMER_STORIES].sort((a, b) => Number(b.industry === firstIndustry) - Number(a.industry === firstIndustry))
     : CUSTOMER_STORIES;
   return (
     <Section id="customer-stories" tone="gray" innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14">
       <div className="flex flex-col items-center gap-5 md:gap-6">
+        {awardOnTop && <Award />}
         <SectionHeader title={title} className="md:[&_h2]:text-h3" />
-        <Award />
+        {!awardOnTop && <Award />}
       </div>
 
       <div className="flex flex-col gap-6">

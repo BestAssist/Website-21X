@@ -26,19 +26,19 @@ function Milestone({ index }: { index: number }) {
   );
 }
 
-function KeysBadge({ className }: { className?: string }) {
+function ClosingBadge({ className }: { className?: string }) {
   return (
     <span className={cn("bg-brand-solid text-body-sm flex w-fit items-center gap-2 rounded-full px-4 py-2 font-semibold whitespace-nowrap text-white", className)}>
       <svg viewBox="0 0 20 20" fill="none" aria-hidden className="size-4">
-        <path d="M7 13a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7ZM10.5 9.5H17M14.5 9.5V12M17 9.5v2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M10 17.5a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15ZM6.8 10.2l2.2 2.2 4.2-4.6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      Keys in hand
+      Closing
     </span>
   );
 }
 
 /**
- * Mortgage & Home: the road to the keys. On desktop the dotted road draws itself across the section, the milestones
+ * Mortgage & Home: the road to closing. On desktop the dotted road draws itself across the section, the milestones
  * pop onto it and the moments rise in above and below; then a green point runs the road and each milestone and card
  * lights up as it arrives. Tablet and phone stack the moments in a grid of equal cards that grow in turn.
  */
@@ -102,7 +102,7 @@ export default function MortgageStory({ industry }: { industry: IndustryPage }) 
           );
         })}
         <div className="rv rv-pop absolute" style={{ left: `calc(${STOPS[3] * 100}% + 38px)`, top: roadY(STOPS[3] * ROAD.width) - 20, ["--rv-delay" as string]: "1.6s" }}>
-          <KeysBadge />
+          <ClosingBadge />
         </div>
       </Reveal>
 
@@ -114,7 +114,7 @@ export default function MortgageStory({ industry }: { industry: IndustryPage }) 
             </div>
           ))}
         </div>
-        <KeysBadge className="rv rv-pop" />
+        <ClosingBadge className="rv rv-pop" />
       </Reveal>
     </StorySection>
   );

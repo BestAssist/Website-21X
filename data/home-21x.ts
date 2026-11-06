@@ -197,8 +197,8 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
   },
   {
     industry: "Aviation",
-    value: "67%",
-    result: "higher revenue from answered calls",
+    value: "5.3X",
+    result: "ROI on charter bookings",
     quote:
       "“Every charter request gets an answer, day or night. Our team steps in when the trip is ready to book.”",
     initials: "DR",

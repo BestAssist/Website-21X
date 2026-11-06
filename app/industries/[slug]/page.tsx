@@ -67,7 +67,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <SiteHeader />
       <IndustryHero industry={page} />
       {/* Key numbers right under the hero, above the customer logos; real conversations follow the use cases. */}
-      <ResultsSection title={page.results.title} firstIndustry={page.results.first} />
+      <ResultsSection title={page.results.title} firstIndustry={page.results.first} awardOnTop />
       <IndustryLogos industry={page} />
       <UseCasesSection industry={page} />
       <ConversationsSection industry={page} />
