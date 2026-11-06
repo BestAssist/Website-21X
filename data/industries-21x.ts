@@ -252,6 +252,93 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
     },
     cta: { subtitle: "Find out how 21X can turn more borrower and homeowner conversations into booked calls, closed loans and repeat business." },
   },
+  {
+    slug: "aviation",
+    name: "Aviation",
+    icon: `${ICONS}/plane.svg`,
+    menuText: "Answer every charter request and coordinate ground services.",
+    hero: {
+      lines: ["Answer every charter request,", "day or night"],
+      subtitle:
+        "Quote trips, arrange ground services and keep every passenger informed, with AI that answers and follows up by voice, SMS and email.",
+      video: video("aviation"),
+      scenes: [
+        { channel: "Voice", ask: "I need a jet to Aspen on Friday.", answer: "Charter quote sent" },
+        { channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "Ground services confirmed" },
+        { channel: "Voice", ask: "Is there a car waiting when we land?", answer: "Car booked · Arrival 2:40 PM" },
+        { channel: "SMS", ask: "Can we add one more passenger?", answer: "Manifest updated" },
+      ],
+      closing: ["Every flight.", "A clear next step."],
+    },
+    customers: { title: "Charter operators and FBOs grow with", logos: ["AVFlight", "Avfuel", "Premier Jets"] },
+    useCases: {
+      title: "Built for every leg of the trip",
+      subtitle: "From the first charter request to the car waiting at landing, 21X answers every client and handles the details.",
+      tabs: [
+        {
+          label: "Charter",
+          items: [
+            { title: "Instant charter quotes", text: "Clients get aircraft options and a quote the moment they ask, day or night." },
+            { title: "Ground services, arranged", text: "Fuel, catering and cars are confirmed with the FBO before the client has to ask twice." },
+            { title: "Every passenger kept informed", text: "Manifest changes, timing updates and arrival details go out by text or voice automatically." },
+          ],
+          card: { channel: "Voice", ask: "I need a jet to Aspen on Friday.", answer: "Charter quote sent" },
+        },
+        {
+          label: "FBO services",
+          items: [
+            { title: "Arrivals planned ahead", text: "Fuel, hangar space and crew cars are booked before the aircraft lands." },
+            { title: "Requests answered day and night", text: "Pilots and dispatchers get answers on services and fees at any hour." },
+            { title: "Front desk freed up", text: "21X handles routine calls so the team can focus on the people in the lobby." },
+          ],
+          card: { channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "Ground services confirmed" },
+        },
+        {
+          label: "Aircraft owners",
+          items: [
+            { title: "Trips booked in one conversation", text: "Owners request flights by text or voice and 21X confirms crew and aircraft." },
+            { title: "Owner updates without the chase", text: "Hours, costs and schedules are shared the moment owners ask." },
+            { title: "A person when it matters", text: "21X hands off to the owner's account manager with full context." },
+          ],
+          card: { channel: "Voice", ask: "Is there a car waiting when we land?", answer: "Car booked · Arrival 2:40 PM" },
+        },
+        {
+          label: "Maintenance",
+          items: [
+            { title: "Service visits scheduled", text: "21X books inspections and repairs around the flying schedule." },
+            { title: "Parts and status updates", text: "Owners and crews get status updates without calling the shop." },
+            { title: "Reminders before due dates", text: "Upcoming inspections are flagged early so the aircraft stays available." },
+          ],
+          card: { channel: "SMS", ask: "When is the next inspection due?", answer: "Inspection booked · Mon 7 AM" },
+        },
+      ],
+      photos: [photo("aviation", 1, "A couple on a phone call inside a private jet cabin"), photo("aviation", 2, "A traveler at the terminal glass with private jets behind")],
+    },
+    story: {
+      style: "passes",
+      title: "Every request, wheels up on time",
+      subtitle: "A charter story from the first call to landing, with every detail handled before it's asked twice.",
+      person: "Daniel",
+      route: ["09:02", "09:20", "13:10", "13:45"],
+      moments: [
+        { label: "Request", detail: "FRI 08:00", channel: "Voice", ask: "I need a jet to Aspen on Friday.", answer: "Charter quote sent · 2 options" },
+        { label: "Ground services", detail: "READY 08:00", channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "Confirmed with the FBO" },
+        { label: "Arrival", detail: "LAND 13:10", channel: "Voice", ask: "Is there a car waiting when we land?", answer: "Car booked · 2:40 PM" },
+        { label: "Change", detail: "PAX 5 → 6", channel: "SMS", ask: "Can we add one more passenger?", answer: "Manifest updated" },
+      ],
+    },
+    results: { title: "Results in aviation", first: "Aviation" },
+    conversations: {
+      title: "Hear 21X in real charter conversations",
+      subtitle: conversationsSubtitle("clients and passengers"),
+      items: [
+        { channel: "Voice", title: "Charter request", text: "A client calls for a jet on Friday. 21X checks aircraft, sends a quote and confirms the trip." },
+        { channel: "SMS", title: "Ground services", text: "21X confirms fuel, catering and a car with the FBO and texts the client when everything is set." },
+        { channel: "Voice", title: "Passenger change", text: "A late extra passenger is added, the manifest is updated and everyone gets the new details." },
+      ],
+    },
+    cta: { subtitle: "Find out how 21X can turn more client conversations into booked charters, smooth trips and repeat flyers." },
+  },
 ];
 
 export function getIndustryPage(slug: string) {
