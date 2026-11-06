@@ -29,6 +29,11 @@
   clip-path: inset(0 0 0 0);
 }
 
+/* Aviation: boarding passes slide in from the side like a pass being handed over. */
+.rv-board {
+  transform: translateX(-48px) scale(0.98);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .uc-in {
     animation: none !important;
