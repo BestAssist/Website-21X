@@ -34,7 +34,8 @@ export default function AiChatWidget() {
   const isHomeHeroInView = useAiChatWidgetStore((state) => state.isHomeHeroInView);
   const closeWidget = useAiChatWidgetStore((state) => state.closeWidget);
 
-  const isHome = pathname === "/";
+  // The homepage and the industry pages open on a full-screen video hero: the widget waits until it is passed.
+  const isHome = pathname === "/" || pathname.startsWith("/industries/");
   const footerInView = useFooterInView(isHome);
 
   const isNewsPage = pathname === "/news" || pathname.startsWith("/news/");
