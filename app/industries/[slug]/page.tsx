@@ -6,6 +6,7 @@ import IndustryHeroSection from "@/components/industries/industry-hero-section";
 import IndustryHero from "@/components/21x/industry/industry-hero";
 import IndustryLogos from "@/components/21x/industry/industry-logos";
 import UseCasesSection from "@/components/21x/industry/use-cases-section";
+import IndustryStory from "@/components/21x/industry/story";
 import { getIndustryBySlug, INDUSTRIES } from "@/data/industries";
 import { getIndustryPage } from "@/data/industries-21x";
 import "@/components/21x/industry/industry.css";
@@ -51,6 +52,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <IndustryHero industry={page} />
       <IndustryLogos industry={page} />
       <UseCasesSection industry={page} />
+      <IndustryStory industry={page} />
       <SiteFooter />
     </main>
   );

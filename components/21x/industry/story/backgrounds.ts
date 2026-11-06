@@ -1,0 +1,13 @@
+/** Drawn story backgrounds per industry, with the base color shown while they load. */
+type StoryBackground = { desktop: string; tablet: string; mobile: string; color: string };
+
+const drawn = (slug: string, color: string): StoryBackground => ({
+  desktop: `/assets/21x/industries/${slug}/story-desktop.svg`,
+  tablet: `/assets/21x/industries/${slug}/story-tablet.svg`,
+  mobile: `/assets/21x/industries/${slug}/story-mobile.svg`,
+  color,
+});
+
+export const STORY_BACKGROUNDS: Record<string, StoryBackground> = {
+  sports: drawn("sports", "bg-[#0c3d2b]"),
+};
