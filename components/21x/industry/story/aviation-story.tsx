@@ -1,6 +1,7 @@
 import type { IndustryPage } from "@/data/industries-21x";
 import { Reveal } from "../../reveal";
 import { StoryChat } from "../chat";
+import { FlightRoute } from "./flight-route";
 import { StorySection } from "./story-section";
 
 /**
@@ -11,6 +12,9 @@ export default function AviationStory({ industry }: { industry: IndustryPage }) 
   const { story } = industry;
   return (
     <StorySection slug={industry.slug} title={story.title} subtitle={story.subtitle} className="lg:py-32">
+      <Reveal className="rv rv-up">
+        <FlightRoute times={story.route ?? []} labels={story.moments.map((moment) => moment.label)} />
+      </Reveal>
       <Reveal className="grid gap-6 lg:grid-cols-2">
         {story.moments.map((moment, index) => (
           <article
