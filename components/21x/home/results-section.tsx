@@ -24,10 +24,14 @@ function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
   );
 }
 
-export default function ResultsSection() {
+/** The homepage results; industry pages pass their own title and put their own customer story first. */
+export default function ResultsSection({ title = RESULTS_SECTION.title, firstIndustry = null }: { title?: string; firstIndustry?: string | null }) {
+  const stories = firstIndustry
+    ? [...CUSTOMER_STORIES].sort((a, b) => Number(b.industry === firstIndustry) - Number(a.industry === firstIndustry))
+    : CUSTOMER_STORIES;
   return (
     <Section id="customer-stories" tone="gray" innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14">
-      <SectionHeader title={RESULTS_SECTION.title} className="md:[&_h2]:text-h3" />
+      <SectionHeader title={title} className="md:[&_h2]:text-h3" />
 
       <div className="flex flex-col gap-6">
         <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">
@@ -41,7 +45,7 @@ export default function ResultsSection() {
         </ul>
 
         <ul className="grid gap-6 lg:grid-cols-3">
-          {CUSTOMER_STORIES.map((story) => (
+          {stories.map((story) => (
             <li
               key={story.industry}
               className={cn("bg-primary border-primary hover:border-brand-200 flex flex-col gap-4 rounded-3xl border p-7 lg:min-h-[363px]", CARD_HOVER)}

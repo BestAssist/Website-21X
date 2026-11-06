@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Fragment } from "react";
 import SiteHeader from "@/components/21x/site-header";
 import SiteFooter from "@/components/21x/site-footer";
+import { Mark21X } from "@/components/21x/ui";
 import IndustryHeroSection from "@/components/industries/industry-hero-section";
 import IndustryHero from "@/components/21x/industry/industry-hero";
 import IndustryLogos from "@/components/21x/industry/industry-logos";
 import UseCasesSection from "@/components/21x/industry/use-cases-section";
 import IndustryStory from "@/components/21x/industry/story";
+import ResultsSection from "@/components/21x/home/results-section";
+import ComplianceSection from "@/components/21x/home/compliance-section";
+import ClosingCtaSection from "@/components/21x/home/cta-section";
 import { getIndustryBySlug, INDUSTRIES } from "@/data/industries";
 import { getIndustryPage } from "@/data/industries-21x";
 import "@/components/21x/industry/industry.css";
@@ -28,6 +33,16 @@ export async function generateMetadata({ params }: IndustryPageProps): Promise<M
   const industry = getIndustryBySlug(slug);
   if (!industry) return {};
   return { title: `${industry.name} | 21X`, description: industry.summary };
+}
+
+/** Shows every "21X" in a line of copy as the green 21X mark. */
+function withMark(text: string) {
+  return text.split("21X").map((part, index) => (
+    <Fragment key={index}>
+      {index > 0 ? <Mark21X className="text-[1.1em]" /> : null}
+      {part}
+    </Fragment>
+  ));
 }
 
 /** One page per industry, built from the homepage template; industries not built yet keep the earlier simple hero. */
@@ -53,6 +68,16 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <IndustryLogos industry={page} />
       <UseCasesSection industry={page} />
       <IndustryStory industry={page} />
+      <ResultsSection title={page.results.title} firstIndustry={page.results.first} />
+      <ComplianceSection />
+      <ClosingCtaSection
+        title={
+          <>
+            See what <Mark21X className="text-[1.1em] tracking-[-0.02em]" /> can do for your team
+          </>
+        }
+        subtitle={withMark(page.cta.subtitle)}
+      />
       <SiteFooter />
     </main>
   );
