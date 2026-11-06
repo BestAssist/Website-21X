@@ -1,10 +1,12 @@
 import type { ComponentType } from "react";
 import type { IndustryPage, StoryStyle } from "@/data/industries-21x";
+import MortgageStory from "./mortgage-story";
 import SportsStory from "./sports-story";
 
 /** Each industry tells its customer story in its own design instead of repeating the homepage story cards. */
 const STORIES: Partial<Record<StoryStyle, ComponentType<{ industry: IndustryPage }>>> = {
   tickets: SportsStory,
+  road: MortgageStory,
 };
 
 export default function IndustryStory({ industry }: { industry: IndustryPage }) {
