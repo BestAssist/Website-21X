@@ -11,4 +11,5 @@ const drawn = (slug: string, color: string): StoryBackground => ({
 export const STORY_BACKGROUNDS: Record<string, StoryBackground> = {
   sports: drawn("sports", "bg-[#0c3d2b]"),
   mortgage: drawn("mortgage", "bg-[#072a35]"),
+  aviation: drawn("aviation", "bg-[#132245]"),
 };
