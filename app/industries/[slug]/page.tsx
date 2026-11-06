@@ -12,6 +12,7 @@ import IndustryStory from "@/components/21x/industry/story";
 import ResultsSection from "@/components/21x/home/results-section";
 import ComplianceSection from "@/components/21x/home/compliance-section";
 import ClosingCtaSection from "@/components/21x/home/cta-section";
+import ConversationsSection from "@/components/21x/industry/conversations-section";
 import { getIndustryBySlug, INDUSTRIES } from "@/data/industries";
 import { getIndustryPage } from "@/data/industries-21x";
 import "@/components/21x/industry/industry.css";
@@ -69,6 +70,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <UseCasesSection industry={page} />
       <IndustryStory industry={page} />
       <ResultsSection title={page.results.title} firstIndustry={page.results.first} />
+      <ConversationsSection industry={page} />
       <ComplianceSection />
       <ClosingCtaSection
         title={
