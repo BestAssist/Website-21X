@@ -5,8 +5,10 @@ import SiteFooter from "@/components/21x/site-footer";
 import IndustryHeroSection from "@/components/industries/industry-hero-section";
 import IndustryHero from "@/components/21x/industry/industry-hero";
 import IndustryLogos from "@/components/21x/industry/industry-logos";
+import UseCasesSection from "@/components/21x/industry/use-cases-section";
 import { getIndustryBySlug, INDUSTRIES } from "@/data/industries";
 import { getIndustryPage } from "@/data/industries-21x";
+import "@/components/21x/industry/industry.css";
 
 type IndustryPageProps = {
   params: Promise<{ slug: string }>;
@@ -48,6 +50,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <SiteHeader />
       <IndustryHero industry={page} />
       <IndustryLogos industry={page} />
+      <UseCasesSection industry={page} />
       <SiteFooter />
     </main>
   );

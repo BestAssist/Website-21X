@@ -1,0 +1,20 @@
+/* Industry pages: story entrances and the motion in each story design. */
+
+/* Use cases: when a segment tab changes, its three cards come in again one after another. */
+@keyframes uc-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.uc-in[data-in],
+[data-in="true"] .uc-in {
+  animation: uc-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uc-in {
+    animation: none !important;
+  }
+}
