@@ -23,6 +23,8 @@ export type StoryStyle = "tickets" | "road" | "passes" | "tags" | "moments" | "n
 
 export type UseCaseTab = {
   label: string;
+  /** Shorter label for phones, so all four tabs fit on one line. */
+  short?: string;
   items: readonly { title: string; text: string }[];
   card: Exchange;
 };
@@ -101,6 +103,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       tabs: [
         {
           label: "Ticketing",
+          short: "Tickets",
           items: [
             { title: "Instant answers on seats and prices", text: "Fans get seat options, prices and parking the moment they ask, by text or voice, at any hour." },
             { title: "Holds and checkout links", text: "21X holds the best seats and sends a secure checkout link, so a question turns into a sale." },
@@ -110,6 +113,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
         },
         {
           label: "Season members",
+          short: "Members",
           items: [
             { title: "Renewals before the deadline", text: "21X reminds members, answers seat and payment questions and confirms the renewal in one conversation." },
             { title: "Payment plans in a message", text: "Members choose a plan by text, and 21X sets it up and sends the confirmation." },
@@ -119,6 +123,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
         },
         {
           label: "Premium & hospitality",
+          short: "Premium",
           items: [
             { title: "Suite and club inquiries answered", text: "Groups get options, capacity and pricing right away, day or night." },
             { title: "Proposals with a call booked", text: "21X sends the proposal and books a call with the premium team." },
@@ -128,6 +133,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
         },
         {
           label: "Sponsorship",
+          short: "Sponsors",
           items: [
             { title: "Partner leads qualified", text: "Brands that reach out get a fast answer and a call with the partnerships team." },
             { title: "Activation details on time", text: "21X keeps partners updated on dates, assets and on-site needs." },
@@ -277,6 +283,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
         },
         {
           label: "FBO services",
+          short: "FBO",
           items: [
             { title: "Arrivals planned ahead", text: "Fuel, hangar space and crew cars are booked before the aircraft lands." },
             { title: "Requests answered day and night", text: "Pilots and dispatchers get answers on services and fees at any hour." },
@@ -286,6 +293,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
         },
         {
           label: "Aircraft owners",
+          short: "Owners",
           items: [
             { title: "Trips booked in one conversation", text: "Owners request flights by text or voice and 21X confirms crew and aircraft." },
             { title: "Owner updates without the chase", text: "Hours, costs and schedules are shared the moment owners ask." },

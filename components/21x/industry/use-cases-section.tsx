@@ -18,7 +18,7 @@ const USE_CASE_ICONS = [
 /**
  * Segment tabs with three use cases each, beside a live conversation over two photos.
  * Photo 1 is in front on the first two tabs; photo 2 crossfades to the front on the others.
- * On phones the tabs swipe sideways and the active one slides into view.
+ * On phones the tabs use short labels in smaller pills so all four sit on one line.
  */
 export default function UseCasesSection({ industry }: { industry: IndustryPage }) {
   const { useCases } = industry;
@@ -42,7 +42,7 @@ export default function UseCasesSection({ industry }: { industry: IndustryPage }
         ref={tabsRef}
         role="tablist"
         aria-label={`${industry.name} segments`}
-        className="-mx-8 flex gap-2 overflow-x-auto px-8 [mask-image:linear-gradient(90deg,transparent,#000_24px,#000_calc(100%-24px),transparent)] [scrollbar-width:none] md:mx-0 md:justify-center md:px-0 md:[mask-image:none] [&::-webkit-scrollbar]:hidden"
+        className="flex justify-center-safe gap-1.5 overflow-x-auto max-[379px]:gap-1 [scrollbar-width:none] md:gap-2 [&::-webkit-scrollbar]:hidden"
       >
         {useCases.tabs.map((item, index) => (
           <button
@@ -52,11 +52,12 @@ export default function UseCasesSection({ industry }: { industry: IndustryPage }
             aria-selected={index === active}
             onClick={() => setActive(index)}
             className={cn(
-              "text-body-sm shrink-0 cursor-pointer rounded-full px-4 py-2 font-semibold whitespace-nowrap transition-colors duration-300",
+              "shrink-0 cursor-pointer rounded-full px-3 py-1.5 text-xs font-semibold max-[379px]:px-2.5 max-[379px]:text-[11px] whitespace-nowrap md:px-4 md:py-2 md:text-body-sm transition-colors duration-300",
               index === active ? "bg-navy text-white" : "bg-primary text-secondary border-primary hover:text-primary border",
             )}
           >
-            {item.label}
+            <span className="md:hidden">{item.short ?? item.label}</span>
+            <span className="hidden md:inline">{item.label}</span>
           </button>
         ))}
       </div>
