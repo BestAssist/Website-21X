@@ -147,11 +147,11 @@ function HeroConversation({
 }) {
   if (stage === "wait") return null;
   const card = cn(
-    "w-[min(300px,calc(100vw-48px))] rounded-[17px] bg-[#cdf3ff]/36 p-[5px] shadow-[0_6px_20px_-8px_rgba(29,36,56,0.12)] backdrop-blur-xl backdrop-saturate-150 md:w-[280px] lg:w-[300px]",
+    "w-[min(300px,calc(100vw-48px))] rounded-[17px] bg-[#e4f8ff]/50 p-[5px] shadow-[0_6px_20px_-8px_rgba(29,36,56,0.12)] backdrop-blur-xl backdrop-saturate-150 md:w-[280px] lg:w-[300px]",
     stage === "leave" ? "hero-chat-leave" : "hero-chat",
   );
   // Two layers instead of a border: the outer, more see-through layer shows as a soft rim around the inner panel.
-  const panel = "rounded-xl bg-[#eafaff]/46 p-[9px] lg:p-[11px]";
+  const panel = "rounded-xl bg-[#f4fcff]/60 p-[9px] lg:p-[11px]";
 
   if (scene === scenes.length) {
     return (
@@ -177,9 +177,9 @@ function HeroConversation({
             <span className="bg-brand-solid size-1.5 rounded-full" />
             {industry}
           </span>
-          <span className="text-secondary rounded-full bg-[#f0fbff]/80 px-2 py-px text-[11px] leading-4 font-medium">{channel}</span>
+          <span className="text-secondary rounded-full bg-[#f8fdff]/86 px-2 py-px text-[11px] leading-4 font-medium">{channel}</span>
         </p>
-        <p className="text-primary mt-2.5 w-fit max-w-[92%] rounded-2xl rounded-tl-md bg-[#f8fdff]/86 px-3 py-2 text-body-xs lg:text-body-sm">
+        <p className="text-primary mt-2.5 w-fit max-w-[92%] rounded-2xl rounded-tl-md bg-[#fcfeff]/90 px-3 py-2 text-body-xs lg:text-body-sm">
           {ask}
         </p>
         <div className="mt-2 flex min-h-[54px] flex-col items-end justify-end gap-1 lg:min-h-[58px]">
