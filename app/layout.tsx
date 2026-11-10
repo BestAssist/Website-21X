@@ -25,10 +25,21 @@ const figmaHandBold = localFont({
   variable: "--font-figma-hand-bold",
 });
 
+const SHARE_IMAGE = {
+  url: "/assets/21x/og/21x-share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "21X: every conversation, every channel",
+};
+
 export const metadata: Metadata = {
-  title: "Structurely",
+  metadataBase: new URL("https://www.21xai.com"),
+  title: "21X | Every conversation. Every channel. Powered by 21X AI.",
   description:
-    "Structurely — an AI platform that moves the right leads forward.",
+    "The enterprise AI-agent platform that turns customer conversations across voice, SMS/RCS, and email into revenue.",
+  // Link previews (Slack, LinkedIn, iMessage, X): every page shares the 21X image unless it sets its own.
+  openGraph: { type: "website", siteName: "21X", images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image", images: [SHARE_IMAGE.url] },
   // Must be a URL instance. Next treats it as a base and resolves the
   // current pathname onto it. A string absolute URL would pin every route
   // to the homepage.
@@ -41,7 +52,9 @@ export const metadata: Metadata = {
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 

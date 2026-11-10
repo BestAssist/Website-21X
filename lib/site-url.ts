@@ -5,6 +5,7 @@ const DEFAULT_SITE_URL = "https://www.structurely.com";
 const ALLOWED_HOSTS = [
   "www.structurely.com",
   "www.21xai.com",
+  "21xai.com",
   "staging.structurely.com",
 ] as const;
 

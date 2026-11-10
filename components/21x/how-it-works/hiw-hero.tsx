@@ -168,8 +168,19 @@ export default function HiwHero({
           <div className="hiw-crms">
             <p className="hiw-crms-title">{PRODUCT_CRMS.title}</p>
             <ul>
-              {PRODUCT_CRMS.names.map((name) => (
-                <li key={name}>{name}</li>
+              {PRODUCT_CRMS.logos.map((logo) => (
+                <li key={logo.name} title={logo.name}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- small brand marks at fixed sizes */}
+                  <img
+                    src={logo.src}
+                    alt={logo.name}
+                    width={Math.round(
+                      (logo.width / logo.height) * logo.display,
+                    )}
+                    height={logo.display}
+                    loading="lazy"
+                  />
+                </li>
               ))}
             </ul>
             <p className="hiw-crms-more">{PRODUCT_CRMS.more}</p>

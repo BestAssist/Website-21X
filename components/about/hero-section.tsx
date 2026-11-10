@@ -32,12 +32,12 @@ function AboutHeroSection({ content }: { content?: AboutHeroContent | null }) {
     <section id="about-hero" className="relative z-0">
       <div className="px-global">
         <div className="max-w-global md:py-section-md mx-auto flex flex-col items-center gap-3.5 border-x border-[#E5E7EB] py-[40px] text-center md:gap-4">
-          <h2
+          <h1
             data-reveal="words"
             className="max-w-[11.08em] text-center text-[32px] leading-[44px] font-medium tracking-[-0.04em] md:text-[48px] md:leading-[54px] md:tracking-[-0.03em]"
           >
             <Text21X text={headline} />
-          </h2>
+          </h1>
           <p className="max-w-[27.6em] text-center text-[16px] leading-[26px] tracking-[-0.01em] md:text-[18px] md:leading-[28px]">
             {intro}
           </p>

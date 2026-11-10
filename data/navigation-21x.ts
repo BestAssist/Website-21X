@@ -7,6 +7,7 @@ export type NavGroup = { label: string; href?: string; links?: readonly NavLink[
 /** The Product overview first; the planned product pages go to the homepage offers until they exist. */
 const PRODUCT_LINKS: readonly NavLink[] = [
   { label: "Product overview", href: "/product" },
+  { label: "Pricing", href: "/pricing" },
   { label: "21X Platform", href: "/#build" },
   { label: "21X Developer Platform", href: "/#build" },
   { label: "Voice AI", href: "/#product" },
@@ -18,9 +19,6 @@ const INDUSTRY_LINKS: readonly NavLink[] = [
   { label: "Sports", href: getIndustryHref("sports") },
   { label: "Mortgage & Home", href: getIndustryHref("mortgage") },
   { label: "Aviation", href: getIndustryHref("aviation") },
-  { label: "Retail", href: getIndustryHref("retail") },
-  { label: "Insurance", href: getIndustryHref("insurance") },
-  { label: "Universities", href: getIndustryHref("universities") },
 ];
 
 const COMPANY_LINKS: readonly NavLink[] = [
@@ -33,6 +31,7 @@ export const HEADER_NAV: readonly NavGroup[] = [
   // Product is the former How it Works page (Khalid, 11/09); its sub pages (Agent Builder, Sonar,
   // Ignite, Power-Connect, API) are planned and join a menu here once they exist.
   { label: "Product", href: "/product" },
+  { label: "Pricing", href: "/pricing" },
   { label: "Industries", links: INDUSTRY_LINKS },
   { label: "Customers", href: "/#customer-stories" },
   { label: "Company", links: COMPANY_LINKS },
@@ -58,11 +57,8 @@ export const FOOTER = {
         { label: "Mortgage", href: getIndustryHref("mortgage") },
         { label: "Aviation", href: getIndustryHref("aviation") },
         { label: "Sports", href: getIndustryHref("sports") },
-        { label: "Retail", href: getIndustryHref("retail") },
-        { label: "Life Insurance", href: getIndustryHref("insurance") },
         { label: "Real Estate", href: getIndustryHref("mortgage") },
         { label: "Home Services", href: getIndustryHref("mortgage") },
-        { label: "Universities", href: getIndustryHref("universities") },
       ],
     },
     {

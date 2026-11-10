@@ -31,17 +31,69 @@ export const PRODUCT_HERO = {
   ],
 } as const;
 
-/** The CRMs 21X connects to today (from the current site's CRM section), shown under the hero flow. */
+/**
+ * The CRMs 21X works with, as logos, from Khalid's "Compatible CRMs" (11/09), shown under the hero
+ * flow. Heights are the logo's display height in px, so each mark reads at a similar size.
+ */
 export const PRODUCT_CRMS = {
   title: "Works with the CRM you already use",
-  names: [
-    "Salesforce",
-    "HubSpot",
-    "Follow Up Boss",
-    "BoomTown",
-    "Bonzo",
-    "AccuLynx",
-    "MarketSharp",
+  logos: [
+    {
+      name: "Salesforce",
+      src: "/assets/21x/crm/salesforce.png",
+      width: 92,
+      height: 64,
+      display: 34,
+    },
+    {
+      name: "HubSpot",
+      src: "/assets/21x/crm/hubspot.png",
+      width: 110,
+      height: 32,
+      display: 22,
+    },
+    {
+      name: "Follow Up Boss",
+      src: "/assets/21x/crm/follow-up-boss.png",
+      width: 115,
+      height: 40,
+      display: 24,
+    },
+    {
+      name: "BoomTown",
+      src: "/assets/21x/crm/boomtown.png",
+      width: 104,
+      height: 25,
+      display: 18,
+    },
+    {
+      name: "Bonzo",
+      src: "/assets/21x/crm/bonzo.png",
+      width: 111,
+      height: 36,
+      display: 22,
+    },
+    {
+      name: "LP",
+      src: "/assets/21x/crm/lp.png",
+      width: 64,
+      height: 64,
+      display: 30,
+    },
+    {
+      name: "AccuLynx",
+      src: "/assets/21x/crm/acculynx.svg",
+      width: 104,
+      height: 20,
+      display: 14,
+    },
+    {
+      name: "MarketSharp",
+      src: "/assets/21x/crm/marketsharp.png",
+      width: 109,
+      height: 26,
+      display: 18,
+    },
   ],
   more: "and any other CRM through webhooks and APIs",
 } as const;

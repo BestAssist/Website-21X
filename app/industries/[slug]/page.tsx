@@ -24,7 +24,8 @@ type IndustryPageProps = {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return INDUSTRIES.map(({ slug }) => ({ slug }));
+  // Only industries with their full page; the others stay unserved until they are built.
+  return INDUSTRIES.filter(({ slug }) => getIndustryPage(slug)).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: IndustryPageProps): Promise<Metadata> {

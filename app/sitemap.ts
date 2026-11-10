@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getIndustryHref, INDUSTRIES } from "@/data/industries";
+import { getIndustryPage } from "@/data/industries-21x";
 import { getNewsPosts } from "@/data/news-data";
 import { buildNewsArticleHref } from "@/lib/news-article-url";
 import { getRequestSiteUrl } from "@/lib/site-url";
@@ -61,7 +62,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const industryEntries: MetadataRoute.Sitemap = INDUSTRIES.map(({ slug }) => ({
+  // Only industries with their full page (on-hold ones stay out until they are built).
+  const industryEntries: MetadataRoute.Sitemap = INDUSTRIES.filter(({ slug }) =>
+    getIndustryPage(slug),
+  ).map(({ slug }) => ({
     url: `${siteUrl}${getIndustryHref(slug)}`,
     lastModified: now,
     changeFrequency: "weekly",

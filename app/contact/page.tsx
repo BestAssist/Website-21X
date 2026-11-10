@@ -14,8 +14,9 @@ const DEFAULT_METADATA = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getContactPageSeo();
+  const title = seo?.title || DEFAULT_METADATA.title;
   return {
-    title: seo?.title || DEFAULT_METADATA.title,
+    title: /21X/i.test(title) ? title : `${title} | 21X`,
     description: seo?.description || DEFAULT_METADATA.description,
   };
 }
@@ -25,7 +26,11 @@ export default async function ContactPage() {
 
   return (
     <ReskinLayout closingCta>
-      <ReskinHero left={RESKIN_SCENES.left} split={{ top: "25rem" }} dark="navy">
+      <ReskinHero
+        left={RESKIN_SCENES.left}
+        split={{ top: "25rem" }}
+        dark="navy"
+      >
         <ContactSection content={page?.contact ?? undefined} />
       </ReskinHero>
       <div className="design-21x rk-flush">
