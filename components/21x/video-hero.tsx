@@ -7,8 +7,12 @@ import { useAiChatWidgetStore } from "@/stores/ai-chat-widget-store";
 import { BUTTON_HOVER, ButtonLink, CONTAINER, GUTTER, Mark21X } from "./ui";
 
 export type HeroVideo = {
+  /** H.264 loops at full size (2520 x 1080 and 1080 x 1920), playable everywhere. */
   desktop: string;
   mobile: string;
+  /** The same loops in HEVC: about 40% smaller at the same sharpness, played where supported (Safari, iPhone, Mac, most Windows PCs). */
+  desktopHevc?: string;
+  mobileHevc?: string;
   posterDesktop: string;
   posterMobile: string;
   /** The full 21X video with sound (16:9), played by "Watch the video"; without it the loop is played. */
@@ -35,6 +39,8 @@ export type VideoHeroContent = {
 };
 
 const MOBILE_QUERY = "(max-width: 767px)";
+/** HEVC Main profile, level 5 (covers the 2520 x 1080 and 1080 x 1920 loops). */
+const HEVC_TYPE = 'video/mp4; codecs="hvc1.1.6.L150.90"';
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 /**
@@ -44,7 +50,7 @@ const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
  */
 function useHeroVideo(video: HeroVideo) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [source, setSource] = useState<{ src: string; poster: string } | null>(null);
+  const [source, setSource] = useState<{ src: string; hevc?: string; poster: string } | null>(null);
 
   useEffect(() => {
     const mobile = window.matchMedia(MOBILE_QUERY);
@@ -54,8 +60,8 @@ function useHeroVideo(video: HeroVideo) {
         reduced.matches
           ? null
           : mobile.matches
-            ? { src: video.mobile, poster: video.posterMobile }
-            : { src: video.desktop, poster: video.posterDesktop },
+            ? { src: video.mobile, hevc: video.mobileHevc, poster: video.posterMobile }
+            : { src: video.desktop, hevc: video.desktopHevc, poster: video.posterDesktop },
       );
     update();
     mobile.addEventListener("change", update);
@@ -382,7 +388,6 @@ export function VideoHero({
           <video
             key={source.src}
             ref={videoRef}
-            src={source.src}
             poster={source.poster}
             muted
             loop
@@ -391,7 +396,11 @@ export function VideoHero({
             preload="metadata"
             aria-hidden
             className="absolute inset-0 size-full object-cover object-center md:object-[80%_50%]"
-          />
+          >
+            {/* The browser takes the first source it can play: HEVC where supported, otherwise H.264. */}
+            {source.hevc ? <source src={source.hevc} type={HEVC_TYPE} /> : null}
+            <source src={source.src} type="video/mp4" />
+          </video>
         ) : null}
 
         <div

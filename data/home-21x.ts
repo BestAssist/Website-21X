@@ -23,6 +23,8 @@ export const HERO = {
   video: {
     desktop: "/videos/21x-hero-desktop.mp4",
     mobile: "/videos/21x-hero-mobile.mp4",
+    desktopHevc: "/videos/21x-hero-desktop-hevc.mp4",
+    mobileHevc: "/videos/21x-hero-mobile-hevc.mp4",
     posterDesktop: `${ASSETS}/hero/hero-poster-desktop.jpg`,
     posterMobile: `${ASSETS}/hero/hero-poster-mobile.jpg`,
     /** The full 21X video with sound, opened by "Watch the video". */

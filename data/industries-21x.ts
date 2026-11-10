@@ -40,7 +40,7 @@ export type IndustryPage = {
   hero: {
     lines: readonly [string, string];
     subtitle: string;
-    video: { desktop: string; mobile: string; posterDesktop: string; posterMobile: string };
+    video: { desktop: string; mobile: string; desktopHevc: string; mobileHevc: string; posterDesktop: string; posterMobile: string };
     /** One live card per 4 s scene of the 20 s loop; the last scene shows the closing line. */
     scenes: readonly Exchange[];
     closing: readonly [string, string];
@@ -64,6 +64,8 @@ export type Photo = { src: string; alt: string; position?: string };
 const video = (slug: string) => ({
   desktop: `/videos/21x-industry-${slug}-desktop.mp4`,
   mobile: `/videos/21x-industry-${slug}-mobile.mp4`,
+  desktopHevc: `/videos/21x-industry-${slug}-desktop-hevc.mp4`,
+  mobileHevc: `/videos/21x-industry-${slug}-mobile-hevc.mp4`,
   posterDesktop: `${ASSETS}/industries/${slug}/poster-desktop.jpg`,
   posterMobile: `${ASSETS}/industries/${slug}/poster-mobile.jpg`,
 });
