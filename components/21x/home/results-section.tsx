@@ -63,6 +63,9 @@ export default function ResultsSection({
   firstIndustry?: string | null;
   awardOnTop?: boolean;
 }) {
+  // Industry pages (the only ones with the award on top) show their results only once their own
+  // stats are ready.
+  if (awardOnTop && !RESULTS_SECTION.onIndustryPages) return null;
   // An industry with its own story (Universities) leads with it in place of the story it replaces;
   // otherwise the industry's story from the shared three moves to the front.
   const own = INDUSTRY_ONLY_STORIES.find(

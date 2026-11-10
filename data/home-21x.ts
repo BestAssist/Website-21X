@@ -212,6 +212,11 @@ export const RESULTS_SECTION = {
   title: "The results speak for themselves",
   /** Shown under the title on the homepage and the industry pages. */
   award: { by: "Twilio", title: "Top Conversational AI Platform 2026" },
+  /**
+   * The results section on the industry pages (key numbers and customer stories). Off until each
+   * industry has its own stats (Khalid, 11/10: phase 2); set to true to bring it back as it was.
+   */
+  onIndustryPages: false,
 };
 
 export const KEY_NUMBERS: readonly KeyNumber[] = [
