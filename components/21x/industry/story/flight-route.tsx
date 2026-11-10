@@ -4,8 +4,28 @@ import { useEffect, useRef } from "react";
 
 const PLANE = "M14.8 16 13.3 9.2l2.9-2.9c1.3-1.3 1.7-2.9 1.3-3.8-.8-.4-2.5 0-3.8 1.3l-2.9 2.9L4 5.2c-.4-.1-.8.1-.9.4l-.3.4c-.2.4-.1.8.3 1.1L7.5 10l-1.7 2.5H3.3l-.8.8L5 15l1.7 2.5.8-.8v-2.5l2.5-1.7 2.9 4.4c.3.3.7.4 1.1.3l.4-.2c.3-.2.5-.6.4-1Z";
 const STOPS = [0.02, 0.35, 0.65, 0.98];
-/** One flight from the first waypoint to the last, then the plane fades and starts again. */
+/** One flight along the whole line (easing in and out at the ends), then a short pause hidden before it starts again. */
 const FLIGHT_MS = 14000;
+const GAP_MS = 900;
+const CYCLE_MS = FLIGHT_MS + GAP_MS;
+const FADE_MS = 500;
+/** How wide the swell is around the moment the plane passes a waypoint. */
+const SWELL_MS = 900;
+
+const ease = (u: number) => 0.5 - Math.cos(Math.PI * u) / 2;
+/** When, in the cycle, the plane passes each waypoint. */
+const PASS_MS = STOPS.map((stop) => (Math.acos(1 - 2 * stop) / Math.PI) * FLIGHT_MS);
+
+/** Where the plane is at a moment of the cycle, and how close it is to each waypoint (0 far, 1 passing it). */
+function timeline(ms: number) {
+  const u = Math.min(ms / FLIGHT_MS, 1);
+  const near = PASS_MS.map((pass) => {
+    const away = Math.min(Math.abs(ms - pass), CYCLE_MS - Math.abs(ms - pass));
+    return Math.exp(-((away / SWELL_MS) ** 2));
+  });
+  const opacity = ms > FLIGHT_MS ? 0 : Math.min(1, ms / FADE_MS, (FLIGHT_MS - ms) / FADE_MS);
+  return { t: ease(u), near, opacity };
+}
 
 /** The arc for one screen size: a quadratic curve across the width with the four waypoints along it. */
 function geometry(W: number, H: number) {
@@ -25,26 +45,40 @@ const NOSE = 45;
 
 function Route({ W, H, times, labels, className }: { W: number; H: number; times: readonly string[]; labels: readonly string[]; className: string }) {
   const { path, at, heading } = geometry(W, H);
+  const boxRef = useRef<HTMLDivElement>(null);
   const planeRef = useRef<SVGGElement>(null);
+  const dotRefs = useRef<(SVGCircleElement | null)[]>([]);
+  const haloRefs = useRef<(SVGCircleElement | null)[]>([]);
 
   useEffect(() => {
+    const box = boxRef.current;
     const plane = planeRef.current;
-    if (!plane) return;
-    const place = (t: number, opacity: number) => {
+    if (!box || !plane) return;
+    /** The boarding passes that belong to the waypoints, in the same order. */
+    const passes = () => [...(box.closest("[data-flight]")?.querySelectorAll<HTMLElement>("[data-pass]") ?? [])];
+    const draw = (t: number, near: number[], opacity: number, moveCards: boolean) => {
       const [x, y] = at(t);
       plane.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(heading(t) + NOSE).toFixed(1)})`);
       plane.style.opacity = String(opacity);
+      near.forEach((value, index) => {
+        dotRefs.current[index]?.setAttribute("r", (6 + 4 * value).toFixed(2));
+        haloRefs.current[index]?.setAttribute("r", (6 + 12 * value).toFixed(2));
+        haloRefs.current[index]?.setAttribute("fill-opacity", (0.3 * value).toFixed(3));
+      });
+      if (moveCards) passes().forEach((pass, index) => pass.style.setProperty("--near", (near[index] ?? 0).toFixed(3)));
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      place(0.5, 1);
+      draw(0.5, STOPS.map(() => 0), 1, false);
       return;
     }
     let frame = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const p = ((now - start) % FLIGHT_MS) / FLIGHT_MS;
-      const t = STOPS[0] + (STOPS[3] - STOPS[0]) * (0.5 - Math.cos(Math.PI * p) / 2);
-      place(t, Math.min(1, p * 12, (1 - p) * 12));
+      // Three routes are drawn (desktop, tablet, phone); only the one on screen moves the passes.
+      if (box.offsetWidth > 0) {
+        const { t, near, opacity } = timeline((now - start) % CYCLE_MS);
+        draw(t, near, opacity, true);
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -52,16 +86,21 @@ function Route({ W, H, times, labels, className }: { W: number; H: number; times
   }, [at, heading]);
 
   return (
-    <div className={className} style={{ aspectRatio: `${W} / ${H}` }}>
+    <div ref={boxRef} className={className} style={{ aspectRatio: `${W} / ${H}` }}>
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 size-full overflow-visible" aria-hidden>
         <path d={path} fill="none" stroke="#ffffff" strokeOpacity="0.7" strokeWidth="3" strokeDasharray="0.1 9" strokeLinecap="round" />
-        {STOPS.map((t) => {
+        {STOPS.map((t, index) => {
           const [x, y] = at(t);
-          return <circle key={t} cx={x} cy={y} r="6" fill="#4ade80" />;
+          return (
+            <g key={t}>
+              <circle ref={(node) => void (haloRefs.current[index] = node)} cx={x} cy={y} r="6" fill="#4ade80" fillOpacity="0" />
+              <circle ref={(node) => void (dotRefs.current[index] = node)} cx={x} cy={y} r="6" fill="#4ade80" />
+            </g>
+          );
         })}
         <g ref={planeRef} style={{ opacity: 0 }}>
-          <g transform="translate(-10 -10)">
-            <path d={PLANE} fill="#0e172d" stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
+          <g transform="scale(1.6) translate(-10 -10)">
+            <path d={PLANE} fill="#0e172d" stroke="#ffffff" strokeWidth="1.3" strokeLinejoin="round" />
           </g>
         </g>
       </svg>

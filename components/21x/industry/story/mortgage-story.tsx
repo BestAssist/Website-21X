@@ -2,6 +2,7 @@ import type { IndustryPage } from "@/data/industries-21x";
 import { cn } from "@/lib/utils";
 import { Reveal } from "../../reveal";
 import { StoryChat } from "../chat";
+import { NightSky } from "./night-sky";
 import { ROAD, ROAD_PATH, STOPS, roadY } from "./road";
 import { RoadRunner } from "./road-runner";
 import { StorySection } from "./story-section";
@@ -62,7 +63,7 @@ export default function MortgageStory({ industry }: { industry: IndustryPage }) 
   };
 
   return (
-    <StorySection slug={industry.slug} title={story.title} subtitle={story.subtitle}>
+    <StorySection slug={industry.slug} title={story.title} subtitle={story.subtitle} backdrop={<NightSky />}>
       <Reveal className="relative mx-auto hidden w-full lg:block" style={{ height: ROAD.height }}>
         <svg viewBox={`0 0 ${ROAD.width} ${ROAD.height}`} className="road-draw absolute inset-0 size-full" aria-hidden>
           <path d={ROAD_PATH} fill="none" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="2.5" strokeDasharray="0.1 9" strokeLinecap="round" />

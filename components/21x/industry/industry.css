@@ -34,8 +34,62 @@
   transform: translateX(-48px) scale(0.98);
 }
 
+/* Sports: the floodlights breathe and a soft band of light drifts across the pitch. */
+@keyframes flood {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.flood {
+  animation: flood 6s ease-in-out infinite;
+}
+
+@keyframes pitch-sweep {
+  to {
+    transform: translateX(135%);
+  }
+}
+
+.pitch-sweep {
+  transform-box: view-box;
+  animation: pitch-sweep 16s linear infinite;
+}
+
+/* Mortgage: a star fades up and out, then the page moves it to a new random spot in the sky. */
+@keyframes sky-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sky-twinkle {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sky-twinkle 4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .uc-in {
+  .sky-twinkle {
+    opacity: 0.6;
+    transform: none;
+  }
+
+  .uc-in,
+  .flood,
+  .pitch-sweep,
+  .sky-twinkle {
     animation: none !important;
   }
 

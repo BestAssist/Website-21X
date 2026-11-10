@@ -1,18 +1,23 @@
 import type { IndustryPage } from "@/data/industries-21x";
 import { Reveal } from "../../reveal";
 import { StoryChat } from "../chat";
+import { SportsPitch } from "./sports-pitch";
 import { StorySection } from "./story-section";
 
-/** Sports: four ticket stubs across game week on a floodlit pitch; each stub tears in, one after another. */
+/**
+ * Sports: four ticket stubs across game week on a floodlit pitch drawn at the section's size. Each stub tears in, one
+ * after another; then the ball is passed from stub to stub and each one lifts as it receives it.
+ */
 export default function SportsStory({ industry }: { industry: IndustryPage }) {
   const { story } = industry;
   return (
-    <StorySection slug={industry.slug} title={story.title} subtitle={story.subtitle}>
+    <StorySection slug={industry.slug} title={story.title} subtitle={story.subtitle} backdrop={<SportsPitch />}>
       <Reveal className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {story.moments.map((moment, index) => (
           <article
             key={moment.label}
-            className="rv rv-tear flex flex-col overflow-hidden rounded-[18px] bg-white shadow-[0_24px_48px_-20px_rgba(0,0,0,0.5)]"
+            data-stub
+            className="rv rv-tear flex flex-col overflow-hidden rounded-[18px] bg-white shadow-[0_24px_48px_-20px_rgba(0,0,0,0.5)] [scale:calc(1+var(--near,0)*0.03)] [translate:0_calc(var(--near,0)*-8px)] [[data-in=true]_&]:origin-center"
             style={{ ["--rv-delay" as string]: `${index * 0.18}s` }}
           >
             <div className="flex flex-col gap-1 bg-[#f2fbf6] px-5 pt-5 pb-4">
