@@ -54,7 +54,7 @@ function WhyItMattersSection({
 
       <div className="border-b border-[#E5E7EB]">
         <div className="px-global">
-          <div className="max-w-global mx-auto flex flex-col divide-y divide-[#E5E7EB] border-x border-[#E5E7EB] bg-white md:flex-row md:divide-x md:divide-y-0">
+          <div className="rk-grid rk-editorial max-w-global mx-auto flex flex-col divide-y divide-[#E5E7EB] border-x border-[#E5E7EB] bg-white md:flex-row md:divide-x md:divide-y-0">
             {bullets.map((fact, i) => (
               <div
                 key={`${i}-${fact}`}

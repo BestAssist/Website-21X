@@ -9,6 +9,28 @@ import type { RichHeadingPart } from "@/sanity/home-types";
  * Whitespace is preserved exactly — Sanity values like `"Convert leads into "`
  * include their trailing space intentionally so consecutive runs read naturally.
  */
+/**
+ * Wraps each "21X" in `<span className="rk-21x">`, so the 21X styles can show the name in green
+ * (see components/21x/reskin.css); elsewhere the span has no style.
+ */
+export function Text21X({ text }: { text: string }) {
+  const pieces = text.split(/(21X)/);
+  if (pieces.length === 1) return <>{text}</>;
+  return (
+    <>
+      {pieces.map((piece, index) =>
+        piece === "21X" ? (
+          <span key={index} className="rk-21x">
+            21X
+          </span>
+        ) : (
+          piece
+        ),
+      )}
+    </>
+  );
+}
+
 export function RichHeading({
   parts,
 }: {
@@ -19,9 +41,11 @@ export function RichHeading({
     <>
       {runs.map((part, index) => {
         const inner = part.highlight ? (
-          <span className="text-[#009a44]">{part.text}</span>
+          <span className="text-[#009a44]">
+            <Text21X text={part.text} />
+          </span>
         ) : (
-          part.text
+          <Text21X text={part.text} />
         );
         return (
           <React.Fragment key={`${index}-${part.text}`}>

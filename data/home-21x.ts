@@ -28,7 +28,10 @@ export const HERO = {
     posterDesktop: `${ASSETS}/hero/hero-poster-desktop.jpg`,
     posterMobile: `${ASSETS}/hero/hero-poster-mobile.jpg`,
     /** The full 21X video with sound, opened by "Watch the video". */
-    film: { src: "/videos/21x-film.mp4", poster: `${ASSETS}/hero/film-poster.jpg` },
+    film: {
+      src: "/videos/21x-film.mp4",
+      poster: `${ASSETS}/hero/film-poster.jpg`,
+    },
   },
   /**
    * The 30 s loop opens on 21X (the AI chip and the city, 0:00–0:04), then one 4 s scene per industry, and closes
@@ -37,12 +40,42 @@ export const HERO = {
    */
   introSeconds: 4,
   scenes: [
-    { industry: "Sports", channel: "SMS", ask: "What are my season ticket options?", answer: "Seats held · Section 112" },
-    { industry: "Mortgage & Home", channel: "SMS", ask: "Can I talk through my options?", answer: "Advisor call · Today, 3 PM" },
-    { industry: "Aviation", channel: "SMS", ask: "Help me plan my next trip", answer: "Trip details sent to an advisor" },
-    { industry: "Retail", channel: "SMS", ask: "Is this in my size?", answer: "Held for pickup today" },
-    { industry: "Insurance", channel: "Voice", ask: "Can I add my new car to my policy?", answer: "Policy updated · Confirmation sent" },
-    { industry: "Universities", channel: "Email", ask: "When is the application deadline?", answer: "Campus tour booked · Friday" },
+    {
+      industry: "Sports",
+      channel: "SMS",
+      ask: "What are my season ticket options?",
+      answer: "Seats held · Section 112",
+    },
+    {
+      industry: "Mortgage & Home",
+      channel: "SMS",
+      ask: "Can I talk through my options?",
+      answer: "Advisor call · Today, 3 PM",
+    },
+    {
+      industry: "Aviation",
+      channel: "SMS",
+      ask: "Help me plan my next trip",
+      answer: "Trip details sent to an advisor",
+    },
+    {
+      industry: "Retail",
+      channel: "SMS",
+      ask: "Is this in my size?",
+      answer: "Held for pickup today",
+    },
+    {
+      industry: "Insurance",
+      channel: "Voice",
+      ask: "Can I add my new car to my policy?",
+      answer: "Policy updated · Confirmation sent",
+    },
+    {
+      industry: "Universities",
+      channel: "Email",
+      ask: "When is the application deadline?",
+      answer: "Campus tour booked · Friday",
+    },
   ],
   /** Shown over the 21X opening and closing (the globe, 0:28–0:30, then the chip and the city, 0:00–0:04). */
   closing: ["Every customer.", "A clear next step."],
@@ -58,17 +91,42 @@ export type CustomerLogo = {
 
 export const CUSTOMER_LOGOS: readonly CustomerLogo[] = [
   { name: "Rocket", src: "rocket.png", width: 151, height: 28 },
-  { name: "Mutual of Omaha", src: "mutual-of-omaha.png", width: 78, height: 54 },
+  {
+    name: "Mutual of Omaha",
+    src: "mutual-of-omaha.png",
+    width: 78,
+    height: 54,
+  },
   { name: "UWM", src: "uwm.png", width: 99, height: 42 },
   { name: "Lower", src: "lower.png", width: 114, height: 37 },
   { name: "Ethos", src: "ethos.png", width: 150, height: 28 },
   { name: "AVFlight", src: "avflight.png", width: 151, height: 28 },
-  { name: "eMortgage Capital", src: "emortgage-capital.png", width: 136, height: 31 },
-  { name: "Sierra Interactive", src: "sierra-interactive.png", width: 160, height: 19 },
+  {
+    name: "eMortgage Capital",
+    src: "emortgage-capital.png",
+    width: 136,
+    height: 31,
+  },
+  {
+    name: "Sierra Interactive",
+    src: "sierra-interactive.png",
+    width: 160,
+    height: 19,
+  },
   { name: "QuinStreet", src: "quinstreet.png", width: 143, height: 29 },
-  { name: "ValleyDreamTeam", src: "valleydreamteam.png", width: 88, height: 48 },
+  {
+    name: "ValleyDreamTeam",
+    src: "valleydreamteam.png",
+    width: 88,
+    height: 48,
+  },
   { name: "Follow Up Boss", src: "follow-up-boss.svg", width: 103, height: 41 },
-  { name: "Detroit Pistons", src: "detroit-pistons.svg", width: 56, height: 56 },
+  {
+    name: "Detroit Pistons",
+    src: "detroit-pistons.svg",
+    width: 56,
+    height: 56,
+  },
   { name: "GameAbove", src: "gameabove.svg", width: 152, height: 26 },
   { name: "eXp Realty", src: "exp-realty.png", width: 90, height: 47 },
   { name: "HomeGenius", src: "homegenius.svg", width: 162, height: 30 },
@@ -157,10 +215,18 @@ export const RESULTS_SECTION = {
 };
 
 export const KEY_NUMBERS: readonly KeyNumber[] = [
-  { value: "$1B+", label: "revenue generated for enterprises", bars: [16, 22, 30, 40] },
+  {
+    value: "$1B+",
+    label: "revenue generated for enterprises",
+    bars: [16, 22, 30, 40],
+  },
   { value: "500M+", label: "AI conversations", bars: [10, 18, 28, 40] },
   { value: "<1 sec", label: "speed to lead", bars: [40, 30, 22, 14] },
-  { value: "10 years", label: "of AI voice calls, SMS, RCS and email conversations", bars: [30, 30, 30, 30] },
+  {
+    value: "10 years",
+    label: "of AI voice calls, SMS, RCS and email conversations",
+    bars: [30, 30, 30, 30],
+  },
 ];
 
 export type CustomerStory = {
@@ -210,15 +276,51 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
   },
 ];
 
+/**
+ * Stories shown only on their own industry page: there the story leads the row and takes the
+ * place of the story named in `replaces`, so the row keeps three cards.
+ */
+export const INDUSTRY_ONLY_STORIES: readonly (CustomerStory & {
+  replaces: string;
+})[] = [
+  {
+    industry: "Universities",
+    value: "100%",
+    result:
+      "of inbound enrollment inquiries answered via phone, SMS, email or chat",
+    quote:
+      "“It’s great having students and third parties help with enrollment, but most calls and inquiries are missed. Calls, texts, and emails are not responded to quickly or not responded to at all. This completely changes how students interact with our university.”",
+    initials: "M",
+    avatarColor: "#e3f6eb",
+    name: "Mike",
+    role: "Oakland University",
+    replaces: "Mortgage",
+  },
+];
+
 export const PRODUCT_SECTION = {
   subtitle:
     "The conversational AI API platform built for voice, SMS, RCS, web, and email.",
   /** Each tab shows its own live view of the demo below. */
-  tabs: ["AI portal", "Performance & reporting", "CRM integration", "Conversation tracking"],
+  tabs: [
+    "AI portal",
+    "Performance & reporting",
+    "CRM integration",
+    "Conversation tracking",
+  ],
   captions: [
-    { title: "See every conversation", text: "Calls, texts and emails in one timeline." },
-    { title: "Track real outcomes", text: "Appointments, transfers and revenue by channel." },
-    { title: "Step in any time", text: "Your team can take over a conversation in one click." },
+    {
+      title: "See every conversation",
+      text: "Calls, texts and emails in one timeline.",
+    },
+    {
+      title: "Track real outcomes",
+      text: "Appointments, transfers and revenue by channel.",
+    },
+    {
+      title: "Step in any time",
+      text: "Your team can take over a conversation in one click.",
+    },
   ],
 };
 
@@ -228,11 +330,22 @@ export type DemoScenario = {
   industry: string;
   channel: DemoChannel;
   /** Shown on the floating lead card, as in the design. */
-  lead: { name: string; initials: string; phone: string; source: string; assistant: string; tone: "purple" | "blue" | "green" };
+  lead: {
+    name: string;
+    initials: string;
+    phone: string;
+    source: string;
+    assistant: string;
+    tone: "purple" | "blue" | "green";
+  };
   /** The example conversation, shown message by message on the lead card. */
   messages: readonly { from: "ai" | "lead"; text: string }[];
   /** What the conversation turns into, added to the dashboard when it ends. */
-  outcome: { kind: "appointment" | "transfer" | "qualified"; title: string; detail: string };
+  outcome: {
+    kind: "appointment" | "transfer" | "qualified";
+    title: string;
+    detail: string;
+  };
 };
 
 export type DemoActivity = {
@@ -252,48 +365,139 @@ export const PRODUCT_DEMO = {
     {
       industry: "Mortgage",
       channel: "SMS",
-      lead: { name: "James Miller", initials: "JM", phone: "(555) 123-4567", source: "Follow Up Boss", assistant: "Mortgage Assistant", tone: "purple" },
+      lead: {
+        name: "James Miller",
+        initials: "JM",
+        phone: "(555) 123-4567",
+        source: "Follow Up Boss",
+        assistant: "Mortgage Assistant",
+        tone: "purple",
+      },
       messages: [
-        { from: "ai", text: "Hi James, it's Ava from Harbor Point Mortgage. You asked about refinancing. Is now a good time?" },
+        {
+          from: "ai",
+          text: "Hi James, it's Ava from Harbor Point Mortgage. You asked about refinancing. Is now a good time?",
+        },
         { from: "lead", text: "Yes! Have rates dropped?" },
-        { from: "ai", text: "They have. You could lower your monthly payment. Want to talk it through with a loan officer?" },
-        { from: "lead", text: "Tuesday at 2pm works for the consultation. I'll have my W2s ready by then." },
-        { from: "ai", text: "You're booked for Tuesday at 2:00 PM with Mike Ross. I've sent the invite." },
+        {
+          from: "ai",
+          text: "They have. You could lower your monthly payment. Want to talk it through with a loan officer?",
+        },
+        {
+          from: "lead",
+          text: "Tuesday at 2pm works for the consultation. I'll have my W2s ready by then.",
+        },
+        {
+          from: "ai",
+          text: "You're booked for Tuesday at 2:00 PM with Mike Ross. I've sent the invite.",
+        },
       ],
-      outcome: { kind: "appointment", title: "Requested appointment.", detail: "Tuesday at 2pm consultation scheduled" },
+      outcome: {
+        kind: "appointment",
+        title: "Requested appointment.",
+        detail: "Tuesday at 2pm consultation scheduled",
+      },
     },
     {
       industry: "Sports",
       channel: "RCS",
-      lead: { name: "Sofia Park", initials: "SP", phone: "(555) 284-1190", source: "Ticketing list", assistant: "Ticketing Assistant", tone: "blue" },
+      lead: {
+        name: "Sofia Park",
+        initials: "SP",
+        phone: "(555) 284-1190",
+        source: "Ticketing list",
+        assistant: "Ticketing Assistant",
+        tone: "blue",
+      },
       messages: [
-        { from: "ai", text: "Hi Sofia! Two seats together just opened in Section 112 for Sunday's home game. Want me to hold them?" },
+        {
+          from: "ai",
+          text: "Hi Sofia! Two seats together just opened in Section 112 for Sunday's home game. Want me to hold them?",
+        },
         { from: "lead", text: "How much are they?" },
         { from: "ai", text: "$89 each, and parking is included this week." },
         { from: "lead", text: "Let's do it!" },
-        { from: "ai", text: "Done! Your tickets are in your wallet. Enjoy the game, Sofia." },
+        {
+          from: "ai",
+          text: "Done! Your tickets are in your wallet. Enjoy the game, Sofia.",
+        },
       ],
-      outcome: { kind: "qualified", title: "Tickets purchased.", detail: "2 seats in Section 112 synced to the CRM" },
+      outcome: {
+        kind: "qualified",
+        title: "Tickets purchased.",
+        detail: "2 seats in Section 112 synced to the CRM",
+      },
     },
     {
       industry: "Aviation",
       channel: "Voice",
-      lead: { name: "Daniel Kim", initials: "DK", phone: "(555) 806-3321", source: "Website call", assistant: "Charter Assistant", tone: "green" },
+      lead: {
+        name: "Daniel Kim",
+        initials: "DK",
+        phone: "(555) 806-3321",
+        source: "Website call",
+        assistant: "Charter Assistant",
+        tone: "green",
+      },
       messages: [
-        { from: "lead", text: "I need a jet from Teterboro to Miami on Friday morning, six passengers." },
-        { from: "ai", text: "I can help with that. A midsize jet is available at 9:00 AM. Any pets or extra luggage?" },
+        {
+          from: "lead",
+          text: "I need a jet from Teterboro to Miami on Friday morning, six passengers.",
+        },
+        {
+          from: "ai",
+          text: "I can help with that. A midsize jet is available at 9:00 AM. Any pets or extra luggage?",
+        },
         { from: "lead", text: "Just two sets of golf clubs." },
-        { from: "ai", text: "Noted. I'm connecting you with a charter specialist to confirm your quote now." },
+        {
+          from: "ai",
+          text: "Noted. I'm connecting you with a charter specialist to confirm your quote now.",
+        },
       ],
-      outcome: { kind: "transfer", title: "Live transfer success.", detail: "Transfer answered by Mike Ross" },
+      outcome: {
+        kind: "transfer",
+        title: "Live transfer success.",
+        detail: "Transfer answered by Mike Ross",
+      },
     },
   ],
-  stats: { enrolled: 12, answered: 34, calls: 47, transfers: 6, appointments: 3, qualified: 5 },
+  stats: {
+    enrolled: 12,
+    answered: 34,
+    calls: 47,
+    transfers: 6,
+    appointments: 3,
+    qualified: 5,
+  },
   activity: [
-    { name: "Robert Johnson", status: "Live transfer success.", tone: "blue", text: "Transfer answered by Mike Ross", ago: "44m ago" },
-    { name: "James Morgan", status: "Lead qualified", tone: "green", text: "by Follow Up Boss, assigned to Mike Ross", ago: "44m ago" },
-    { name: "Howard Hamlin", status: "Live transfer failed.", tone: "red", text: "No agent available, transfer missed", ago: "44m ago" },
-    { name: "Martin Lewandowsky", status: "Requested appointment.", tone: "amber", text: "Tuesday at 2pm consultation scheduled", ago: "44m ago" },
+    {
+      name: "Robert Johnson",
+      status: "Live transfer success.",
+      tone: "blue",
+      text: "Transfer answered by Mike Ross",
+      ago: "44m ago",
+    },
+    {
+      name: "James Morgan",
+      status: "Lead qualified",
+      tone: "green",
+      text: "by Follow Up Boss, assigned to Mike Ross",
+      ago: "44m ago",
+    },
+    {
+      name: "Howard Hamlin",
+      status: "Live transfer failed.",
+      tone: "red",
+      text: "No agent available, transfer missed",
+      ago: "44m ago",
+    },
+    {
+      name: "Martin Lewandowsky",
+      status: "Requested appointment.",
+      tone: "amber",
+      text: "Tuesday at 2pm consultation scheduled",
+      ago: "44m ago",
+    },
   ],
   /** Pipeline overview card: stage names and starting bar heights (px at design size), from the design. */
   pipeline: [
@@ -356,10 +560,30 @@ export const OFFERINGS: readonly Offering[] = [
 export const COMPLIANCE_SECTION = {
   title: "Enterprise-grade security and compliance",
   badges: [
-    { name: "SOC 2 Type II", text: "Independently audited security controls", seal: "soc2-aicpa.png", sealAlt: "AICPA SOC 2 seal" },
-    { name: "GDPR", text: "EU data protection and privacy", seal: "gdpr.png", sealAlt: "GDPR seal" },
-    { name: "EU AI Act", text: "Responsible, transparent AI", seal: "eu-ai-act.png", sealAlt: "EU AI Act seal" },
-    { name: "PCI DSS", text: "Secure payment card handling", seal: "pci-dss.png", sealAlt: "PCI DSS seal" },
+    {
+      name: "SOC 2 Type II",
+      text: "Independently audited security controls",
+      seal: "soc2-aicpa.png",
+      sealAlt: "AICPA SOC 2 seal",
+    },
+    {
+      name: "GDPR",
+      text: "EU data protection and privacy",
+      seal: "gdpr.png",
+      sealAlt: "GDPR seal",
+    },
+    {
+      name: "EU AI Act",
+      text: "Responsible, transparent AI",
+      seal: "eu-ai-act.png",
+      sealAlt: "EU AI Act seal",
+    },
+    {
+      name: "PCI DSS",
+      text: "Secure payment card handling",
+      seal: "pci-dss.png",
+      sealAlt: "PCI DSS seal",
+    },
   ].map((badge) => ({ ...badge, seal: `${ASSETS}/compliance/${badge.seal}` })),
 };
 

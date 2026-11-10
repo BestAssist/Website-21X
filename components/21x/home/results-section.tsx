@@ -1,5 +1,11 @@
 import Image from "next/image";
-import { CUSTOMER_STORIES, KEY_NUMBERS, RESULTS_SECTION, type KeyNumber } from "@/data/home-21x";
+import {
+  CUSTOMER_STORIES,
+  INDUSTRY_ONLY_STORIES,
+  KEY_NUMBERS,
+  RESULTS_SECTION,
+  type KeyNumber,
+} from "@/data/home-21x";
 import { Reveal } from "../reveal";
 import { CARD_HOVER, Section, SectionHeader } from "../ui";
 import { cn } from "@/lib/utils";
@@ -10,7 +16,11 @@ function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
       {bars.map((height, index) => (
         <span
           key={index}
-          className={index === bars.length - 1 ? "bg-brand-solid w-3 rounded-t-[3px]" : "bg-navy-soft w-3 rounded-t-[3px]"}
+          className={
+            index === bars.length - 1
+              ? "bg-brand-solid w-3 rounded-t-[3px]"
+              : "bg-navy-soft w-3 rounded-t-[3px]"
+          }
           style={{ height }}
         />
       ))}
@@ -24,11 +34,16 @@ function Award() {
   return (
     <Reveal className="flex justify-center">
       <p
-        className="rv rv-up border-brand-200 bg-primary text-body-sm text-primary flex items-center gap-2.5 rounded-full border py-2 pr-4 pl-2.5 text-center md:text-body-md"
+        className="rv rv-up border-brand-200 bg-primary text-body-sm text-primary md:text-body-md flex items-center gap-2.5 rounded-full border py-2 pr-4 pl-2.5 text-center"
         style={{ ["--rv-delay" as string]: "0.2s" }}
       >
         <span className="bg-brand-50 flex size-8 shrink-0 items-center justify-center rounded-full">
-          <Image src="/assets/21x/icons/trophy-lg.svg" alt="" width={20} height={20} />
+          <Image
+            src="/assets/21x/icons/trophy-lg.svg"
+            alt=""
+            width={20}
+            height={20}
+          />
         </span>
         <span>
           <span className="font-semibold">{award.by}</span> · {award.title}
@@ -48,11 +63,29 @@ export default function ResultsSection({
   firstIndustry?: string | null;
   awardOnTop?: boolean;
 }) {
-  const stories = firstIndustry
-    ? [...CUSTOMER_STORIES].sort((a, b) => Number(b.industry === firstIndustry) - Number(a.industry === firstIndustry))
-    : CUSTOMER_STORIES;
+  // An industry with its own story (Universities) leads with it in place of the story it replaces;
+  // otherwise the industry's story from the shared three moves to the front.
+  const own = INDUSTRY_ONLY_STORIES.find(
+    (story) => story.industry === firstIndustry,
+  );
+  const stories = own
+    ? [
+        own,
+        ...CUSTOMER_STORIES.filter((story) => story.industry !== own.replaces),
+      ]
+    : firstIndustry
+      ? [...CUSTOMER_STORIES].sort(
+          (a, b) =>
+            Number(b.industry === firstIndustry) -
+            Number(a.industry === firstIndustry),
+        )
+      : CUSTOMER_STORIES;
   return (
-    <Section id="customer-stories" tone="gray" innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14">
+    <Section
+      id="customer-stories"
+      tone="gray"
+      innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14"
+    >
       <div className="flex flex-col items-center gap-5 md:gap-6">
         {awardOnTop && <Award />}
         <SectionHeader title={title} className="md:[&_h2]:text-h3" />
@@ -62,9 +95,17 @@ export default function ResultsSection({
       <div className="flex flex-col gap-6">
         <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">
           {KEY_NUMBERS.map((stat) => (
-            <li key={stat.value} className={cn("border-primary bg-secondary hover:bg-primary flex flex-col gap-2 rounded-2xl border px-4 py-6 md:px-7 md:py-8", CARD_HOVER)}>
+            <li
+              key={stat.value}
+              className={cn(
+                "border-primary bg-secondary hover:bg-primary flex flex-col gap-2 rounded-2xl border px-4 py-6 md:px-7 md:py-8",
+                CARD_HOVER,
+              )}
+            >
               <MiniVisual bars={stat.bars} />
-              <p className="text-h4 lg:text-h3 text-primary whitespace-nowrap">{stat.value}</p>
+              <p className="text-h4 lg:text-h3 text-primary whitespace-nowrap">
+                {stat.value}
+              </p>
               <p className="text-body-md text-secondary">{stat.label}</p>
             </li>
           ))}
@@ -74,15 +115,22 @@ export default function ResultsSection({
           {stories.map((story) => (
             <li
               key={story.industry}
-              className={cn("bg-primary border-primary hover:border-brand-200 flex flex-col gap-4 rounded-3xl border p-7 lg:min-h-[363px]", CARD_HOVER)}
+              className={cn(
+                "bg-primary border-primary hover:border-brand-200 flex flex-col gap-4 rounded-3xl border p-7 lg:min-h-[363px]",
+                CARD_HOVER,
+              )}
             >
-              <p className="text-body-sm text-brand font-semibold">{story.industry}</p>
+              <p className="text-body-sm text-brand font-semibold">
+                {story.industry}
+              </p>
               <div className="flex flex-col gap-1">
                 <p className="text-h3 text-primary">{story.value}</p>
                 <p className="text-body-md text-secondary">{story.result}</p>
               </div>
               <hr className="border-primary" />
-              <blockquote className="text-body-lg text-primary flex-1">{story.quote}</blockquote>
+              <blockquote className="text-body-lg text-primary flex-1">
+                {story.quote}
+              </blockquote>
               <div className="flex items-center gap-3">
                 <span
                   className="text-body-sm text-primary flex size-10 shrink-0 items-center justify-center rounded-full font-semibold"
@@ -91,7 +139,9 @@ export default function ResultsSection({
                   {story.initials}
                 </span>
                 <div className="flex flex-col gap-0.5">
-                  <p className="text-body-sm text-primary font-semibold">{story.name}</p>
+                  <p className="text-body-sm text-primary font-semibold">
+                    {story.name}
+                  </p>
                   <p className="text-body-xs text-tertiary">{story.role}</p>
                 </div>
               </div>

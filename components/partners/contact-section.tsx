@@ -175,11 +175,11 @@ export default function ContactSection(props: ContactSectionProps) {
   return (
     <section id="partners-contact" className="relative z-0">
       <div className="px-global">
-        <div className="max-w-global mx-auto border-x border-b border-[#E5E7EB]">
-          <div className="flex flex-col items-center gap-8 px-6 py-8 md:px-24 md:py-16">
+        <div className="rk-split max-w-global mx-auto border-x border-b border-[#E5E7EB]">
+          <div className="rk-split-head flex flex-col items-center gap-8 px-6 py-8 md:px-24 md:py-16">
             <div className="flex w-full max-w-[46.375em] flex-col items-center gap-4">
               {c.badge ? (
-                <div className="rounded-lg bg-white px-4 py-2 text-[12px] leading-[16px] font-medium text-[#646464] shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]">
+                <div data-badge className="rounded-lg bg-white px-4 py-2 text-[12px] leading-[16px] font-medium text-[#646464] shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]">
                   {c.badge}
                 </div>
               ) : null}
@@ -189,8 +189,8 @@ export default function ContactSection(props: ContactSectionProps) {
             </div>
           </div>
 
-          <div className="relative border-t border-[#E5E7EB] bg-[#FAFAFA]">
-            <div className="flex divide-y divide-[#E5E7EB] max-md:flex-col md:divide-x md:divide-y-0">
+          <div className="rk-split-steps relative border-t border-[#E5E7EB] bg-[#FAFAFA]">
+            <div className="rk-grid flex divide-y divide-[#E5E7EB] max-md:flex-col md:divide-x md:divide-y-0">
               <div className="flex flex-1 flex-col items-center justify-center gap-6 bg-white px-8 py-8 pb-10 md:pb-8">
                 <div className="flex items-center gap-2 rounded-[10px] bg-white px-3 py-2 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]">
                   {FORM_ICON}
@@ -205,7 +205,7 @@ export default function ContactSection(props: ContactSectionProps) {
                 </div>
               </div>
 
-              <div className="relative border-0!">
+              <div className="rk-step-arrow relative border-0!">
                 <div className="absolute top-1/2 left-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 scale-80 flex-col items-center gap-0 border-0! md:scale-100">
                   <div className="flex items-center gap-2 rounded-[10px] bg-white px-3 py-2 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]">
                     {CHEVRON_ICON}
@@ -228,7 +228,7 @@ export default function ContactSection(props: ContactSectionProps) {
             </div>
           </div>
 
-          <div className="relative flex flex-col items-center border-t border-[#E5E7EB] px-5 py-10 pt-2 md:px-12 md:pt-6">
+          <div className="rk-split-form relative flex flex-col items-center border-t border-[#E5E7EB] px-5 py-10 pt-2 md:px-12 md:pt-6">
             <svg
               className="absolute top-0 left-0"
               height="132"

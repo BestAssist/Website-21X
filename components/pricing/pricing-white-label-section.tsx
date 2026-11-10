@@ -90,7 +90,7 @@ export default function PricingWhiteLabelSection({
     <section id="pricing-white-label" className="relative z-0">
       <div className="px-global">
         <div className="max-w-global mx-auto border-x border-[#E5E7EB]">
-          <div className="grid grid-cols-1 divide-[#E5E7EB] md:grid-cols-2 md:flex-row md:divide-x md:divide-y md:divide-y-0">
+          <div className="rk-grid grid grid-cols-1 divide-[#E5E7EB] md:grid-cols-2 md:flex-row md:divide-x md:divide-y md:divide-y-0">
             <div className="flex flex-1 flex-col gap-5 border-b bg-white p-5 py-8 md:border-b-0 md:p-12">
               <div className="flex flex-col gap-4">
                 <h2 className="text-[32px] leading-[1.125] font-medium tracking-[-1.44px] text-[#202020]">

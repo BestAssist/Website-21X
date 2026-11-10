@@ -77,7 +77,7 @@ function MultiChannelSection({
                 </span>
               </div>
 
-              <div className="border-border grid w-full grid-cols-2 border-y md:grid-cols-4">
+              <div className="rk-grid rk-compact border-border grid w-full grid-cols-2 border-y md:grid-cols-4">
                 {channels.map((channel, index) => {
                   const desktopCols = 4;
                   const mobileCols = 2;
@@ -124,7 +124,7 @@ function MultiChannelSection({
                 })}
               </div>
             </div>
-            <p className="text-foreground w-full bg-white py-6 text-center text-[14px] leading-[20px] tracking-[-0.01em]">
+            <p className="rk-strip text-foreground w-full bg-white py-6 text-center text-[14px] leading-[20px] tracking-[-0.01em]">
               {footerLine.map((part, i) => (
                 <span
                   key={`${i}-${part.text}`}

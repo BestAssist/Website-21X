@@ -1,3 +1,4 @@
+import { Text21X } from "@/components/_ui/rich-heading";
 import type { AboutHeroContent } from "@/sanity/about-types";
 
 export const DEFAULT_ABOUT_HERO_CONTENT: AboutHeroContent = {
@@ -35,7 +36,7 @@ function AboutHeroSection({ content }: { content?: AboutHeroContent | null }) {
             data-reveal="words"
             className="max-w-[11.08em] text-center text-[32px] leading-[44px] font-medium tracking-[-0.04em] md:text-[48px] md:leading-[54px] md:tracking-[-0.03em]"
           >
-            {headline}
+            <Text21X text={headline} />
           </h2>
           <p className="max-w-[27.6em] text-center text-[16px] leading-[26px] tracking-[-0.01em] md:text-[18px] md:leading-[28px]">
             {intro}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import PricingPageClient from "@/components/pricing/pricing-page-client";
-import Header from "@/components/_common/header";
-import FooterSection from "@/components/_common/footer-section";
+import { ReskinFooter, ReskinHeader } from "@/components/21x/reskin-layout";
 import { getPricingPage, getPricingPageSeo } from "@/sanity/pricing";
 
 const DEFAULT_METADATA = {
@@ -20,14 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function PricingPage() {
   const data = await getPricingPage();
-  // Header / Footer are async server components and can't be rendered inside
-  // the `"use client"` PricingPageClient directly. Pre-render them here and
-  // pass them down as slots.
+  // The 21X header and footer are rendered here and passed down as slots, so the
+  // `"use client"` PricingPageClient can keep owning the billing toggle.
   return (
     <PricingPageClient
       data={data}
-      header={<Header />}
-      footer={<FooterSection />}
+      header={<ReskinHeader />}
+      footer={<ReskinFooter />}
     />
   );
 }

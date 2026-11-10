@@ -1,7 +1,7 @@
-import CtaSection from "@/components/_common/cta-section";
-import FooterSection from "@/components/_common/footer-section";
-import Header from "@/components/_common/header";
-import TrustedLogosSection from "@/components/overview/trusted-logos-section";
+import ReskinLayout from "@/components/21x/reskin-layout";
+import ReskinHero from "@/components/21x/reskin-hero";
+import { RESKIN_SCENES } from "@/components/21x/reskin-scenes";
+import CustomersSection from "@/components/21x/home/customers-section";
 import ContactSection from "@/components/contact/contact-section";
 import type { Metadata } from "next";
 import { getContactPage, getContactPageSeo } from "@/sanity/contact";
@@ -24,15 +24,13 @@ export default async function ContactPage() {
   const page = await getContactPage();
 
   return (
-    <main className="max-w-full overflow-x-clip">
-      <Header />
-      <ContactSection content={page?.contact ?? undefined} />
-      <TrustedLogosSection content={page?.trustedLogos ?? undefined} />
-      <div className="px-global">
-        <div className="max-w-global mx-auto h-px bg-[#E5E7EB]"></div>
+    <ReskinLayout closingCta>
+      <ReskinHero left={RESKIN_SCENES.left} split={{ top: "25rem" }} dark="navy">
+        <ContactSection content={page?.contact ?? undefined} />
+      </ReskinHero>
+      <div className="design-21x rk-flush">
+        <CustomersSection />
       </div>
-      <CtaSection />
-      <FooterSection />
-    </main>
+    </ReskinLayout>
   );
 }

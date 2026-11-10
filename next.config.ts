@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/blog", destination: "/news", permanent: true },
+      // How it Works is now the Product page (Khalid, 11/09).
+      { source: "/how-it-works", destination: "/product", permanent: true },
       {
         source: "/blog/:slug",
         destination: "/news/general/:slug",

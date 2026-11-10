@@ -8,10 +8,19 @@ import { CONTAINER, GUTTER } from "./ui";
 const LINK = "hover:text-primary transition-colors";
 
 export default function SiteFooter() {
+  // Clipped, so the content rising in never makes the page longer than the footer (no white strip below it).
   return (
-    <footer className={cn("bg-footer pt-16 pb-8 md:pt-[72px] lg:pt-24", GUTTER)}>
+    <footer
+      className={cn(
+        "bg-footer overflow-clip pt-16 pb-8 md:pt-[72px] lg:pt-24",
+        GUTTER,
+      )}
+    >
       {/* The footer rises in from the bottom each time a visitor scrolls down to it. */}
-      <Reveal threshold={0.1} className={cn(CONTAINER, "rv rv-rise flex flex-col gap-10 lg:gap-16")}>
+      <Reveal
+        threshold={0.1}
+        className={cn(CONTAINER, "rv rv-rise flex flex-col gap-10 lg:gap-16")}
+      >
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-[120px]">
           <div className="flex flex-col justify-between gap-8">
             <div className="flex flex-col gap-5">
@@ -44,7 +53,9 @@ export default function SiteFooter() {
           <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:flex lg:justify-between">
             {FOOTER.columns.map((column) => (
               <div key={column.title} className="flex flex-col gap-3">
-                <p className="text-body-sm text-primary font-semibold">{column.title}</p>
+                <p className="text-body-sm text-primary font-semibold">
+                  {column.title}
+                </p>
                 <ul className="text-body-sm text-secondary flex flex-col gap-3">
                   {column.links.map((link) => (
                     <li key={link.label}>

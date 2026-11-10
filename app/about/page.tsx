@@ -1,4 +1,6 @@
-import Header from "@/components/_common/header";
+import ReskinLayout from "@/components/21x/reskin-layout";
+import ReskinHero from "@/components/21x/reskin-hero";
+import { RESKIN_SCENES } from "@/components/21x/reskin-scenes";
 import AboutHeroSection from "@/components/about/hero-section";
 import AboutProblemSection from "@/components/about/problem-section";
 import WhyItMattersSection from "@/components/about/why-it-matters-section";
@@ -7,7 +9,6 @@ import WhatWeBelieveSection from "@/components/about/what-we-believe-section";
 import StructuredSystemSection from "@/components/about/structured-system-section";
 import ByTheNumbersSection from "@/components/about/by-the-numbers-section";
 import type { Metadata } from "next";
-import FooterSection from "@/components/_common/footer-section";
 import { getAboutPage, getAboutPageSeo } from "@/sanity/about";
 
 const DEFAULT_METADATA = {
@@ -28,16 +29,18 @@ export default async function About() {
   const page = await getAboutPage();
 
   return (
-    <main className="min-h-screen max-w-full overflow-x-clip">
-      <Header />
-      <AboutHeroSection content={page?.hero ?? undefined} />
+    <ReskinLayout>
+      <ReskinHero left={RESKIN_SCENES.left} right={RESKIN_SCENES.right}>
+        <AboutHeroSection content={page?.hero ?? undefined} />
+      </ReskinHero>
       <WhoWeAreSection content={page?.whoWeAre ?? undefined} />
       <WhatWeBelieveSection content={page?.whatWeBelieve ?? undefined} />
       <AboutProblemSection content={page?.problem ?? undefined} />
-      <StructuredSystemSection content={page?.structuredSystem ?? undefined} />
+      <div className="rk-dark rk-dark-night">
+        <StructuredSystemSection content={page?.structuredSystem ?? undefined} />
+      </div>
       <ByTheNumbersSection content={page?.byTheNumbers ?? undefined} />
       <WhyItMattersSection content={page?.whyItMatters ?? undefined} />
-      <FooterSection />
-    </main>
+    </ReskinLayout>
   );
 }

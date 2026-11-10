@@ -232,7 +232,7 @@ function ChevronDivider() {
   return (
     <div className="flex flex-col items-center justify-center gap-px self-stretch">
       <div className="w-px flex-1 bg-[#E5E7EB]" />
-      <div className="flex items-center gap-2 rounded-[6px] bg-white p-1 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]">
+      <div className="rk-chevron-right flex items-center gap-2 overflow-hidden rounded-[6px] bg-white p-1 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]">
         <svg
           width="16"
           height="16"
@@ -301,7 +301,7 @@ export default function PricingOnboardingSection({
   return (
     <section id="pricing-onboarding" className="relative z-0">
       <div className="px-global">
-        <div className="max-w-global mx-auto flex flex-col border-x border-[#E5E7EB]">
+        <div className="rk-stairs max-w-global mx-auto flex flex-col border-x border-[#E5E7EB]">
           <div className="flex flex-col lg:flex-row">
             <div className="flex flex-1 flex-col justify-center gap-4 p-8 px-[16px] md:p-12 md:px-[48px] md:py-[87px]">
               {badge ? (
@@ -348,10 +348,10 @@ export default function PricingOnboardingSection({
           {featureRows.map((row, rowIndex) => (
             <div
               key={`${rowIndex}-${row.left.title}`}
-              className="flex items-stretch border-t border-[#E5E7EB]"
+              className="rk-row flex items-stretch border-t border-[#E5E7EB]"
             >
-              <div className="flex flex-1 flex-col divide-y divide-[#E5E7EB] md:flex-row md:divide-y-0">
-                <div className="flex-1">
+              <div className="flex flex-1 flex-col gap-4 divide-y divide-[#E5E7EB] md:flex-row md:gap-0 md:divide-y-0">
+                <div className="rk-card flex-1">
                   <FeatureCard
                     title={row.left.title}
                     description={row.left.description}
@@ -361,7 +361,7 @@ export default function PricingOnboardingSection({
                 <span className="hidden md:flex">
                   <ChevronDivider />
                 </span>
-                <div className="flex-1">
+                <div className="rk-card flex-1">
                   <FeatureCard
                     title={row.right.title}
                     description={row.right.description}

@@ -97,7 +97,7 @@ function SignalCard({
   iconHeight: number;
 }) {
   return (
-    <div className="flex items-center gap-2 rounded-[10px] bg-white px-3 py-2 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]">
+    <div className="rk-signal flex items-center gap-2 rounded-[10px] bg-white px-3 py-2 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]">
       <Image
         src={iconUrl}
         alt={iconAlt}
@@ -183,7 +183,7 @@ function IntelligentQualificationSection({
             <div className="w-screen">
               <Separator />
             </div>
-            <div className="w-full border-[#E5E7EB] bg-[#FAFAFA]">
+            <div className="rk-signals w-full border-[#E5E7EB] bg-[#FAFAFA]">
               <div className="hidden md:flex md:flex-wrap md:justify-center md:gap-6 md:px-6 md:py-6">
                 <SignalRow items={signals} />
               </div>
@@ -214,7 +214,7 @@ function IntelligentQualificationSection({
 
             <div className="flex w-full items-center">
               <div className="h-px flex-1 bg-[#E5E7EB]" />
-              <div className="flex h-[24px] w-[28.8px] items-center justify-center rounded-[6px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)] md:h-[40px] md:w-[48px] md:rounded-[10px] md:p-2">
+              <div className="rk-chevron flex h-[24px] w-[28.8px] items-center justify-center rounded-[6px] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)] md:h-[40px] md:w-[48px] md:rounded-[10px] md:p-2">
                 {chevron?.url ? (
                   <Image
                     src={chevron.url}
@@ -237,7 +237,7 @@ function IntelligentQualificationSection({
               </p>
             </div>
 
-            <div className="grid w-full grid-cols-1 sm:grid-cols-2">
+            <div className="rk-grid rk-actions grid w-full grid-cols-1 sm:grid-cols-2">
               {routingOptions.map((option, index) => (
                 <div
                   key={`${index}-${option.text}`}

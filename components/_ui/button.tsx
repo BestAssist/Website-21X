@@ -109,6 +109,7 @@ export default function Button({
   return (
     <button
       ref={buttonRef}
+      data-button={variant ?? "primary"}
       className={cn(
         buttonVariants({ variant, size }),
         iconOnly && "w-10 h-10 p-0 justify-center",

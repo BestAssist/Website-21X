@@ -7,7 +7,7 @@ const CARD_SHADOW =
 function ChevronBadge() {
   return (
     <div
-      className={`flex items-center gap-2 overflow-hidden rounded-md bg-white p-1 ${CARD_SHADOW}`}
+      className={`rk-chevron-right flex items-center gap-2 overflow-hidden rounded-md bg-white p-1 ${CARD_SHADOW}`}
     >
       <svg
         width="16"
@@ -31,7 +31,7 @@ function ChevronBadge() {
 function ChevronDownBadge() {
   return (
     <div
-      className={`flex h-[24px] w-[24px] items-center justify-center gap-2 overflow-hidden rounded-[6px] bg-white ${CARD_SHADOW}`}
+      className={`rk-chevron flex h-[24px] w-[24px] items-center justify-center gap-2 overflow-hidden rounded-[6px] bg-white ${CARD_SHADOW}`}
     >
       <svg
         width="16"
@@ -90,7 +90,7 @@ export function IconStepsRow({
   return (
     <div
       className={cn(
-        "flex w-full flex-col items-stretch divide-y divide-[#E5E7EB] md:flex-row md:divide-y-0",
+        "icon-steps-row flex w-full flex-col items-stretch divide-y divide-[#E5E7EB] md:flex-row md:divide-y-0",
         className,
       )}
     >

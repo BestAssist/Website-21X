@@ -4,8 +4,9 @@ import { SITE_LINKS } from "@/data/home-21x";
 export type NavLink = { label: string; href: string };
 export type NavGroup = { label: string; href?: string; links?: readonly NavLink[] };
 
-/** Product pages are planned; until they exist these go to the homepage offers. */
+/** The Product overview first; the planned product pages go to the homepage offers until they exist. */
 const PRODUCT_LINKS: readonly NavLink[] = [
+  { label: "Product overview", href: "/product" },
   { label: "21X Platform", href: "/#build" },
   { label: "21X Developer Platform", href: "/#build" },
   { label: "Voice AI", href: "/#product" },
@@ -29,7 +30,9 @@ const COMPANY_LINKS: readonly NavLink[] = [
 ];
 
 export const HEADER_NAV: readonly NavGroup[] = [
-  { label: "Product", links: PRODUCT_LINKS },
+  // Product is the former How it Works page (Khalid, 11/09); its sub pages (Agent Builder, Sonar,
+  // Ignite, Power-Connect, API) are planned and join a menu here once they exist.
+  { label: "Product", href: "/product" },
   { label: "Industries", links: INDUSTRY_LINKS },
   { label: "Customers", href: "/#customer-stories" },
   { label: "Company", links: COMPANY_LINKS },
@@ -62,7 +65,10 @@ export const FOOTER = {
         { label: "Universities", href: getIndustryHref("universities") },
       ],
     },
-    { title: "Customers", links: [{ label: "Customer stories", href: "/#customer-stories" }] },
+    {
+      title: "Customers",
+      links: [{ label: "Customer stories", href: "/#customer-stories" }],
+    },
     {
       title: "Company",
       links: [

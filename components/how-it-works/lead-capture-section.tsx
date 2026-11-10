@@ -92,7 +92,7 @@ function LeadCaptureSection({
         className="max-w-global relative z-0 mx-auto flex flex-col items-center border-x"
       >
         <div className="w-full border-b border-[var(--border)]">
-          <div className="grid grid-cols-2 md:flex md:flex-row">
+          <div className="rk-grid grid grid-cols-2 md:flex md:flex-row">
             {inlineSources.map((source, index) => {
               const totalItems = inlineSources.length;
               const mobileCols = 2;
@@ -148,7 +148,7 @@ function LeadCaptureSection({
             ) : null}
           </div>
           {lastSource ? (
-            <div className="flex w-full flex-col items-center justify-center gap-6 border-t border-[var(--border)] px-8 py-8 md:hidden">
+            <div className="rk-card mt-4 flex w-full flex-col items-center justify-center gap-6 border-t border-[var(--border)] px-8 py-8 md:hidden">
               {lastSource.icon?.url ? (
                 <Image
                   src={lastSource.icon.url}

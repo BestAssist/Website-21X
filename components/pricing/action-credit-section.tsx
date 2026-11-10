@@ -148,6 +148,7 @@ export default function ActionCreditSection({
       <div className="px-global">
         <div className="max-w-global mx-auto border-x border-t border-b border-[#E5E7EB]">
           <IconStepsRow
+            className="rk-meters"
             items={rows.map((row, i) => {
               const Icon = ICON_COMPONENTS[row.iconKey] ?? SmsIcon;
               return {
@@ -164,7 +165,7 @@ export default function ActionCreditSection({
 
       {footerNote ? (
         <div className="px-global">
-          <div className="max-w-global mx-auto border-x border-[#E5E7EB] bg-white px-6 py-6 md:px-24">
+          <div className="rk-strip max-w-global mx-auto border-x border-[#E5E7EB] bg-white px-6 py-6 md:px-24">
             <p className="mx-auto max-w-[40.143em] text-center text-[14px] font-medium leading-5 tracking-[-0.01em] text-[#646464]">
               {footerNote}
             </p>

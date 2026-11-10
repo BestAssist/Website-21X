@@ -101,7 +101,7 @@ function StructuredSystemSection({
               </span>
             </div>
 
-            <div className="relative flex w-full flex-col items-center justify-center gap-4 bg-[#FAFAFA] px-6 py-6 before:absolute before:top-0 before:left-1/2 before:h-px before:w-screen before:-translate-x-1/2 before:bg-[#E5E7EB] md:flex-row md:flex-wrap md:gap-6">
+            <div className="rk-chips relative flex w-full flex-col items-center justify-center gap-4 bg-[#FAFAFA] px-6 py-6 before:absolute before:top-0 before:left-1/2 before:h-px before:w-screen before:-translate-x-1/2 before:bg-[#E5E7EB] md:flex-row md:flex-wrap md:gap-6">
               {items.map((item, i) => {
                 const icon =
                   item.icon ??
@@ -111,7 +111,7 @@ function StructuredSystemSection({
                 return (
                   <div
                     key={`${i}-${item.label}`}
-                    className="flex w-fit items-center gap-2 rounded-[10px] bg-white px-3 py-2 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]"
+                    className="rk-chip flex w-fit items-center gap-2 rounded-[10px] bg-white px-3 py-2 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]"
                   >
                     <Image
                       src={icon.url}
@@ -129,7 +129,7 @@ function StructuredSystemSection({
 
             <div className="relative flex w-full items-center">
               <div className="absolute left-1/2 h-px w-screen -translate-x-1/2 bg-[#E5E7EB]" />
-              <div className="relative mx-auto flex h-[24px] w-[28.8px] items-center justify-center rounded-[6px] bg-white p-1.5 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)] md:h-[40px] md:w-[48px] md:rounded-[10px] md:p-2">
+              <div className="rk-chevron relative mx-auto flex h-[24px] w-[28.8px] items-center justify-center rounded-[6px] bg-white p-1.5 shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)] md:h-[40px] md:w-[48px] md:rounded-[10px] md:p-2">
                 <svg
                   width="24"
                   height="24"

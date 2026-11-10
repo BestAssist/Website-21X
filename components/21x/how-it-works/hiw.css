@@ -1,0 +1,1357 @@
+/*
+ * How it Works in the V11 layout (components/21x/how-it-works), inside the 21X styles of the older
+ * pages (.reskin-21x). Copy comes from Sanity; the layouts, icons and motion are the V11 design.
+ */
+
+/* ---------- Section headers and step labels ---------- */
+
+.reskin-21x .hiw-header {
+  display: flex;
+  max-width: 46rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  text-align: center;
+}
+
+.reskin-21x .hiw-title {
+  font-size: 1.875rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-title {
+    font-size: 2.75rem;
+  }
+}
+
+.reskin-21x .hiw-subtitle {
+  max-width: 40rem;
+  color: var(--color-gray-600);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.reskin-21x .hiw-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-white);
+  box-shadow:
+    inset 0 0 0 1px var(--color-gray-200),
+    0 1px 2px rgb(29 36 56 / 0.05);
+  padding: 0.3125rem 0.875rem 0.3125rem 0.375rem;
+  color: var(--color-navy-700);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.reskin-21x .hiw-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.625rem;
+  height: 1.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand-25);
+  color: var(--color-brand-600);
+  font-size: 0.75rem;
+}
+
+.reskin-21x .rk-dark .hiw-step {
+  background-color: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+.reskin-21x .rk-dark .hiw-step,
+.reskin-21x .rk-dark .hiw-step span {
+  color: rgb(255 255 255 / 0.9);
+}
+
+.reskin-21x .rk-dark .hiw-step .hiw-step-num {
+  background-color: rgb(0 155 73 / 0.25);
+  color: var(--color-brand-200);
+}
+
+/* Icon tiles: slate on light gray, green when their card is hovered. */
+.reskin-21x .hiw-tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  background-color: var(--color-gray-50);
+  box-shadow: inset 0 0 0 1px var(--color-gray-200);
+  color: var(--color-navy-700);
+  transition:
+    color 0.5s ease,
+    background-color 0.5s ease,
+    box-shadow 0.5s ease,
+    rotate 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reskin-21x :is(.rk-grid > *, .rk-signal):hover .hiw-tile {
+  background-color: var(--color-brand-25);
+  box-shadow: inset 0 0 0 1px var(--color-brand-100);
+  color: var(--color-brand-600);
+  rotate: -6deg;
+  scale: 1.08;
+}
+
+/* ---------- Hero: the lead flow ---------- */
+
+.reskin-21x .hiw-hero {
+  padding-block: 3.5rem 4rem;
+}
+
+.reskin-21x .hiw-hero-title {
+  max-width: 15em;
+  font-size: 2rem;
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+  .reskin-21x .hiw-hero-title {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-hero-title {
+    font-size: 3.5rem;
+  }
+}
+
+.reskin-21x .hiw-hero-line {
+  max-width: 38rem;
+  color: var(--color-gray-600);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+
+.reskin-21x .hiw-flowmap {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 72rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding: 3.5rem 1.25rem 2rem;
+}
+
+.reskin-21x .hiw-flowmap.rk-card:hover {
+  translate: none;
+  scale: none;
+}
+
+.reskin-21x .hiw-flowmap-label {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+}
+
+.reskin-21x .hiw-flowmap-lines {
+  display: none;
+}
+
+.reskin-21x .hiw-flow-col {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.reskin-21x .hiw-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--color-white);
+  box-shadow:
+    inset 0 0 0 1px var(--color-gray-200),
+    0 4px 12px -6px rgb(29 36 56 / 0.18);
+  padding: 0.375rem 1rem 0.375rem 0.375rem;
+  color: var(--color-navy-800);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.reskin-21x .hiw-node-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background-color: var(--color-gray-50);
+  box-shadow: inset 0 0 0 1px var(--color-gray-200);
+  color: var(--color-navy-700);
+}
+
+.reskin-21x .hiw-node-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.reskin-21x .hiw-node-out .hiw-node-icon {
+  background-color: var(--color-brand-25);
+  box-shadow: inset 0 0 0 1px var(--color-brand-100);
+  color: var(--color-brand-600);
+}
+
+.reskin-21x .hiw-core {
+  position: relative;
+  display: flex;
+  width: 6.5rem;
+  height: 6.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--color-brand-400),
+    var(--color-brand-600)
+  );
+  box-shadow: 0 20px 40px -16px rgb(0 155 73 / 0.6);
+  color: var(--color-white);
+}
+
+.reskin-21x .hiw-core-mark {
+  font-size: 1.625rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.reskin-21x .hiw-core-sub {
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+}
+
+.reskin-21x .hiw-core-ring {
+  position: absolute;
+  inset: -0.5rem;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1px rgb(0 155 73 / 0.35);
+  animation: hiw-ring 3s ease-out infinite;
+}
+
+.reskin-21x .hiw-core-ring-2 {
+  animation-delay: 1.5s;
+}
+
+.reskin-21x .hiw-flow-caption {
+  margin-top: 1rem;
+  color: var(--color-gray-500);
+  font-size: 0.9375rem;
+}
+
+.reskin-21x .hiw-line {
+  fill: none;
+  stroke: var(--color-gray-300);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+/* A light runs along each line (a CSS motion path), already part-way along when the page opens. */
+.reskin-21x .hiw-pulse {
+  fill: var(--color-brand-400);
+  filter: drop-shadow(0 0 4px rgb(0 155 73 / 0.8));
+  offset-rotate: 0deg;
+  animation: hiw-move 2.6s linear infinite;
+}
+
+@supports not (offset-path: path("M0 0")) {
+  .reskin-21x .hiw-pulse {
+    display: none;
+  }
+}
+
+.reskin-21x .hiw-pulse-out {
+  fill: var(--color-brand-500);
+}
+
+/* From desktop, the flow lays out as a drawing: sources on the left, the core, outcomes on the right. */
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-flowmap {
+    display: grid;
+    grid-template-columns: 30% 40% 30%;
+    align-items: stretch;
+    gap: 0;
+    padding: 3.75rem 0 1.75rem;
+  }
+
+  .reskin-21x .hiw-flowmap-lines {
+    position: absolute;
+    top: 3.75rem;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 360px;
+    overflow: visible;
+  }
+
+  .reskin-21x .hiw-flow-col {
+    position: relative;
+    display: grid;
+    height: 360px;
+    align-items: center;
+  }
+
+  .reskin-21x .hiw-flow-sources {
+    grid-template-rows: repeat(5, 70px);
+    padding-block: 5px;
+    justify-items: end;
+    padding-right: 0.5rem;
+  }
+
+  .reskin-21x .hiw-flow-outcomes {
+    grid-template-rows: repeat(4, 84px);
+    padding-block: 12px;
+    justify-items: start;
+    padding-left: 0.5rem;
+  }
+
+  .reskin-21x .hiw-core {
+    align-self: center;
+    justify-self: center;
+    width: 7rem;
+    height: 7rem;
+  }
+
+  .reskin-21x .hiw-flowmap-label {
+    top: 1.25rem;
+    left: 1.5rem;
+  }
+}
+
+/* ---------- 02 Converse ---------- */
+
+.reskin-21x .hiw-channels {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-channels {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.reskin-21x .hiw-channel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.reskin-21x .hiw-channel-name {
+  color: var(--color-navy-800);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-engine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.reskin-21x .hiw-engine-label {
+  margin-right: 0.25rem;
+  color: var(--color-gray-500);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.reskin-21x .hiw-engine-chip {
+  border-radius: 9999px;
+  background-color: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-gray-200);
+  padding: 0.25rem 0.75rem;
+  color: var(--color-navy-800);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 03 Decide (dark navy) ---------- */
+
+.reskin-21x .hiw-decide {
+  display: grid;
+  width: 100%;
+  gap: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-decide {
+    grid-template-columns: 0.9fr 1.1fr 1.4fr;
+    align-items: center;
+  }
+}
+
+.reskin-21x .hiw-signals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.reskin-21x .rk-dark .hiw-signal {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  background-color: rgb(255 255 255 / 0.06);
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.reskin-21x .rk-dark .hiw-tile-dark {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background-color: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  color: rgb(255 255 255 / 0.85);
+}
+
+.reskin-21x .rk-dark .hiw-live {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  border-radius: 1.25rem;
+  background-color: var(--color-white);
+  box-shadow: 0 40px 80px -32px rgb(0 0 0 / 0.6);
+  padding: 1.25rem;
+  rotate: -1.5deg;
+}
+
+.reskin-21x .rk-dark .hiw-live :is(p, span) {
+  color: var(--color-navy-800);
+}
+
+.reskin-21x .rk-dark .hiw-live .hiw-live-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-gray-500);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.reskin-21x .rk-dark .hiw-live .hiw-live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand-500);
+  box-shadow: 0 0 0 0 rgb(0 155 73 / 0.5);
+  animation: hiw-dot 1.8s ease-out infinite;
+}
+
+.reskin-21x .rk-dark .hiw-live .hiw-live-msg {
+  width: fit-content;
+  max-width: 92%;
+  border-radius: 1rem 1rem 1rem 0.375rem;
+  background-color: var(--color-gray-100);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.reskin-21x .rk-dark .hiw-live .hiw-live-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.reskin-21x .rk-dark .hiw-live .hiw-live-tags span {
+  border-radius: 9999px;
+  background-color: rgb(56 189 248 / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(56 189 248 / 0.35);
+  padding: 0.125rem 0.625rem;
+  color: #0369a1;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.reskin-21x .rk-dark .hiw-live .hiw-live-next {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: flex-end;
+  border-radius: 9999px;
+  background-color: var(--color-brand-25);
+  box-shadow: inset 0 0 0 1px var(--color-brand-200);
+  padding: 0.5rem 0.875rem;
+  color: var(--color-brand-700);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.reskin-21x .rk-dark .hiw-live .hiw-live-next svg {
+  color: var(--color-brand-600);
+}
+
+.reskin-21x .rk-dark .hiw-routing-intro {
+  margin-bottom: 0.875rem;
+  color: rgb(255 255 255 / 0.8);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.reskin-21x .hiw-actions {
+  display: grid;
+  gap: 0.625rem;
+}
+
+@media (min-width: 40rem) {
+  .reskin-21x .hiw-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.reskin-21x .rk-dark .hiw-actions > li {
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.875rem;
+  background-color: rgb(255 255 255 / 0.06);
+  padding: 0.75rem 1rem 0.75rem 2.25rem;
+  color: rgb(255 255 255 / 0.88);
+  font-size: 0.875rem;
+}
+
+.reskin-21x .rk-dark .hiw-actions > li::before {
+  left: 0.9rem;
+}
+
+/* ---------- 04 Act and sync ---------- */
+
+.reskin-21x .hiw-act {
+  display: grid;
+  width: 100%;
+  max-width: 64rem;
+  gap: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-act {
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+  }
+}
+
+/* The flow kept top to bottom at every width. */
+.rk-flow.rk-flow-vertical {
+  padding: 2rem;
+}
+
+.rk-flow.rk-flow-vertical .rk-flow-list {
+  height: auto;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rk-flow.rk-flow-vertical .rk-flow-list::before {
+  left: 1rem;
+  right: auto;
+  top: 1rem;
+  bottom: 1rem;
+  width: 2px;
+  height: auto;
+  margin: 0 0 0 -1px;
+}
+
+.rk-flow.rk-flow-vertical .rk-flow-step {
+  flex: none;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.rk-flow.rk-flow-vertical .rk-flow-label {
+  position: static;
+  translate: none;
+}
+
+.rk-flow.rk-flow-vertical .rk-flow-step::after {
+  display: none;
+}
+
+.rk-flow.rk-flow-vertical .rk-flow-step:not(:last-child)::before {
+  left: calc(1rem - 1px);
+  top: 50%;
+  width: 2px;
+  height: calc(100% + 1.25rem);
+  margin-top: 0;
+  background: linear-gradient(
+      180deg,
+      transparent,
+      rgb(94 201 140 / 0.5) 30%,
+      rgb(220 252 231) 50%,
+      rgb(94 201 140 / 0.5) 70%,
+      transparent
+    )
+    0 -30% / 100% 30% no-repeat;
+  animation-name: rk-flow-pass-y;
+}
+
+.reskin-21x .hiw-record {
+  padding: 1.5rem;
+}
+
+.reskin-21x .hiw-record-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  color: var(--color-navy-800);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-record-synced {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand-25);
+  padding: 0.25rem 0.625rem;
+  color: var(--color-brand-700);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-record-synced svg {
+  animation: hiw-spin 3s linear infinite;
+}
+
+.reskin-21x .hiw-record-row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--color-gray-100);
+  padding-block: 0.625rem;
+}
+
+.reskin-21x .hiw-record-row dt {
+  color: var(--color-gray-500);
+  font-size: 0.8125rem;
+}
+
+.reskin-21x .hiw-record-row dd {
+  color: var(--color-navy-800);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.reskin-21x .hiw-record-row .hiw-record-status {
+  width: fit-content;
+  border-radius: 9999px;
+  background-color: var(--color-brand-25);
+  box-shadow: inset 0 0 0 1px var(--color-brand-200);
+  padding: 0.0625rem 0.625rem;
+  color: var(--color-brand-700);
+  font-weight: 600;
+}
+
+/* ---------- Guardrails ---------- */
+
+.reskin-21x .hiw-guardrails {
+  display: grid;
+  width: 100%;
+  max-width: 64rem;
+}
+
+@media (min-width: 40rem) {
+  .reskin-21x .hiw-guardrails {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-guardrails {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.reskin-21x .hiw-guardrail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  color: var(--color-navy-800);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-gray-200);
+  padding: 0.5rem 1rem;
+  color: var(--color-navy-800);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ---------- Build on 21X ---------- */
+
+.reskin-21x .hiw-build {
+  display: grid;
+  width: 100%;
+  gap: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-build {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.reskin-21x .hiw-panel {
+  border-radius: 1.5rem;
+  padding: 2rem;
+}
+
+.reskin-21x .hiw-checklist {
+  display: flex;
+  flex-direction: column;
+}
+
+.reskin-21x .hiw-checklist li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--color-gray-100);
+  padding-block: 0.75rem;
+  color: var(--color-navy-800);
+  font-size: 1rem;
+}
+
+.reskin-21x .hiw-checklist li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.reskin-21x .hiw-check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand-25);
+  color: var(--color-brand-600);
+}
+
+.reskin-21x .hiw-panel-closing {
+  margin-top: 1.25rem;
+  color: var(--color-navy-800);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-panel-dark {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--color-navy-800);
+}
+
+.reskin-21x .hiw-panel-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      60% 60% at 100% 0%,
+      rgb(56 189 248 / 0.18),
+      transparent 70%
+    ),
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 20px
+      20px;
+}
+
+.reskin-21x .hiw-panel-dark .hiw-panel-title {
+  color: var(--color-white);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.reskin-21x .hiw-panel-dark .hiw-panel-line {
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 1rem;
+}
+
+.reskin-21x .hiw-apis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+}
+
+.reskin-21x .hiw-apis li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.875rem;
+  background-color: rgb(255 255 255 / 0.06);
+  padding: 0.75rem 1rem;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition:
+    border-color 0.4s ease,
+    background-color 0.4s ease,
+    translate 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reskin-21x .hiw-apis li svg {
+  color: var(--color-brand-300);
+}
+
+.reskin-21x .hiw-apis li:hover {
+  border-color: rgb(94 201 140 / 0.55);
+  background-color: rgb(255 255 255 / 0.1);
+  translate: 0 -2px;
+}
+
+.reskin-21x .hiw-panel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-white);
+  padding: 0.625rem 1.125rem;
+  color: var(--color-navy-800);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    translate 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reskin-21x .hiw-panel-cta:hover {
+  background-color: var(--color-brand-500);
+  color: var(--color-white);
+  translate: 0 -2px;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes hiw-move {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes hiw-ring {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.45;
+  }
+}
+
+@keyframes hiw-dot {
+  0% {
+    box-shadow: 0 0 0 0 rgb(0 155 73 / 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgb(0 155 73 / 0);
+  }
+}
+
+@keyframes hiw-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-21x :is(.hiw-core-ring, .hiw-live-dot, .hiw-record-synced svg) {
+    animation: none;
+  }
+
+  .reskin-21x .hiw-pulse {
+    display: none;
+  }
+}
+
+/* ---------- V12 additions (Product page) ---------- */
+
+/* A plain label above a title (no step number). */
+.reskin-21x .hiw-step-plain {
+  padding-left: 0.875rem;
+}
+
+.reskin-21x .hiw-step-plain::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand-500);
+}
+
+/* Hero numbers under the buttons. */
+.reskin-21x .hiw-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 1.5rem;
+}
+
+.reskin-21x .hiw-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.reskin-21x .hiw-stats dt {
+  color: var(--color-navy-800);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.reskin-21x .hiw-stats dd {
+  color: var(--color-gray-500);
+  font-size: 0.9375rem;
+}
+
+/* Column labels over the flow (desktop). */
+.reskin-21x .hiw-flow-label {
+  display: none;
+  color: var(--color-gray-500);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-flow-label {
+    position: absolute;
+    top: 1.5rem;
+    display: block;
+  }
+
+  .reskin-21x .hiw-flow-label-in {
+    left: 1.75rem;
+  }
+
+  .reskin-21x .hiw-flow-label-out {
+    right: 1.75rem;
+  }
+}
+
+/* The CRMs 21X works with, under the flow. */
+.reskin-21x .hiw-crms {
+  display: flex;
+  max-width: 64rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.reskin-21x .hiw-crms-title {
+  color: var(--color-navy-800);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-crms ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.reskin-21x .hiw-crms li {
+  border-radius: 9999px;
+  background-color: var(--color-white);
+  box-shadow:
+    inset 0 0 0 1px var(--color-gray-200),
+    0 4px 12px -8px rgb(29 36 56 / 0.2);
+  padding: 0.5rem 1rem;
+  color: var(--color-navy-800);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition:
+    translate 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.4s ease;
+}
+
+.reskin-21x .hiw-crms li:hover {
+  translate: 0 -2px;
+  box-shadow:
+    inset 0 0 0 1px var(--color-brand-200),
+    0 10px 20px -10px rgb(29 36 56 / 0.25);
+}
+
+.reskin-21x .hiw-crms-more {
+  color: var(--color-gray-500);
+  font-size: 0.875rem;
+}
+
+/* The four steps. */
+.reskin-21x .hiw-steps {
+  display: grid;
+  width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .reskin-21x .hiw-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.reskin-21x .hiw-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.reskin-21x .hiw-step-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.reskin-21x .hiw-step-card-num {
+  color: var(--color-navy-100);
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.reskin-21x .hiw-step-card-title {
+  color: var(--color-navy-800);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-step-card-text {
+  color: var(--color-gray-600);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+/* 01 Capture: copy beside the live inbox. */
+.reskin-21x .hiw-capture {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .hiw-capture {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 4rem;
+  }
+}
+
+.reskin-21x .hiw-capture-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.reskin-21x .hiw-capture-copy .hiw-subtitle {
+  text-align: left;
+}
+
+.reskin-21x .hiw-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.reskin-21x .hiw-points li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-navy-800);
+  font-size: 1rem;
+}
+
+.reskin-21x .hiw-inbox {
+  padding: 1.25rem;
+}
+
+.reskin-21x .hiw-inbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.reskin-21x .hiw-inbox-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-navy-800);
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand-500);
+  animation: hiw-dot 1.8s ease-out infinite;
+}
+
+.reskin-21x .hiw-inbox-note {
+  border-radius: 9999px;
+  background-color: var(--color-brand-25);
+  padding: 0.25rem 0.625rem;
+  color: var(--color-brand-700);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-inbox li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  border-top: 1px solid var(--color-gray-100);
+  padding-block: 0.75rem;
+  animation: hiw-row-in 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.2s);
+}
+
+.reskin-21x .hiw-inbox .hiw-tile {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.reskin-21x .hiw-inbox-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.reskin-21x .hiw-inbox-source {
+  color: var(--color-navy-800);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-inbox-detail {
+  color: var(--color-gray-500);
+  font-size: 0.8125rem;
+}
+
+.reskin-21x .hiw-inbox-status {
+  border-radius: 9999px;
+  background-color: var(--color-brand-25);
+  box-shadow: inset 0 0 0 1px var(--color-brand-100);
+  padding: 0.25rem 0.625rem;
+  color: var(--color-brand-700);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* The row that just came in glows softly, one row after another. */
+@keyframes hiw-row-in {
+  0%,
+  22%,
+  100% {
+    background-color: transparent;
+  }
+  6%,
+  14% {
+    background-color: var(--color-brand-25);
+  }
+}
+
+/* 02 Converse: channel lines. */
+.reskin-21x .hiw-channel-text {
+  color: var(--color-gray-600);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* 03 Decide: column labels, signal details, the live card's label and rows. */
+.reskin-21x .hiw-col-label {
+  margin-bottom: 0.875rem;
+  color: rgb(255 255 255 / 0.6);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reskin-21x .rk-dark .hiw-col-label {
+  color: rgb(255 255 255 / 0.6);
+}
+
+.reskin-21x .rk-dark .hiw-signal .hiw-signal-name {
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.reskin-21x .rk-dark .hiw-signal .hiw-signal-detail {
+  color: rgb(255 255 255 / 0.65);
+  font-size: 0.8125rem;
+}
+
+.reskin-21x .rk-dark .hiw-live .hiw-live-label {
+  color: var(--color-gray-500);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reskin-21x .rk-dark .hiw-live .hiw-live-next {
+  align-self: flex-start;
+}
+
+.reskin-21x .rk-dark .hiw-live-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--color-gray-100);
+  padding-top: 0.5rem;
+}
+
+.reskin-21x .rk-dark .hiw-live-rows dt {
+  color: var(--color-gray-500);
+  font-size: 0.8125rem;
+}
+
+.reskin-21x .rk-dark .hiw-live-rows dd {
+  color: var(--color-navy-800);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* 04 Engage and sync: timeline stops with time and what happened. */
+.rk-flow.rk-flow-vertical.hiw-timeline .rk-flow-list {
+  gap: 1.75rem;
+}
+
+.rk-flow.rk-flow-vertical.hiw-timeline .rk-flow-step {
+  align-items: flex-start;
+}
+
+.rk-flow.rk-flow-vertical.hiw-timeline .rk-flow-step:not(:last-child)::before {
+  top: 1rem;
+  height: calc(100% + 1.75rem);
+}
+
+.reskin-21x .hiw-timeline-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.reskin-21x .hiw-timeline-head {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.reskin-21x .hiw-timeline-time {
+  color: rgb(255 255 255 / 0.55);
+  font-size: 0.8125rem;
+}
+
+.reskin-21x .hiw-timeline-desc {
+  color: rgb(255 255 255 / 0.75);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Guardrails: title and line. */
+.reskin-21x .hiw-guardrail {
+  align-items: flex-start;
+}
+
+.reskin-21x .hiw-guardrail-title {
+  color: var(--color-navy-800);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.reskin-21x .hiw-guardrail-text {
+  color: var(--color-gray-600);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-21x :is(.hiw-inbox li, .hiw-live-dot) {
+    animation: none;
+  }
+}

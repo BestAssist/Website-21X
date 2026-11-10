@@ -1,0 +1,2344 @@
+/*
+ * Reskin of the older pages (How it Works, Pricing, About, Contact Sales and Try the AI) to the
+ * 21X look, until each page gets its full redesign. Structure, copy, Sanity fields and forms stay
+ * as they are; only the type, colors, buttons, badges and cards change.
+ *
+ * Everything is scoped to `.reskin-21x`, so the other older pages keep their current look.
+ */
+
+.reskin-21x {
+  /* The older components read these: Geist instead of Inter, navy headings, gray body text. */
+  --font-inter: var(--font-geist-sans);
+  --heading: var(--color-navy-800);
+  --foreground: var(--color-gray-600);
+  --background: var(--color-gray-50);
+
+  background-color: var(--color-gray-50);
+  color: var(--color-navy-800);
+  font-family: var(--font-geist-sans);
+}
+
+/* ---------- Type ---------- */
+
+.reskin-21x :is(h1, h2) {
+  color: var(--color-navy-800);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.reskin-21x :is(h3, h4, h5, h6) {
+  color: var(--color-navy-800);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.reskin-21x :is(.text-\[\#202020\], .text-\[\#0A0A0A\], .text-heading) {
+  color: var(--color-navy-800);
+}
+
+.reskin-21x :is(.text-\[\#646464\], .text-foreground) {
+  color: var(--color-gray-600);
+}
+
+/* ---------- 21X green instead of the old blue ---------- */
+
+.reskin-21x
+  :is(
+    .text-\[\#006FFF\],
+    .text-\[\#006fff\],
+    .text-\[\#009a44\],
+    .text-\[\#006FFF\]\!
+  ) {
+  color: var(--color-brand-500) !important;
+}
+
+.reskin-21x :is(.bg-\[\#006FFF\], .bg-\[\#006fff\]) {
+  background-color: var(--color-brand-500);
+}
+
+.reskin-21x :is(.bg-\[rgba\(0\,111\,255\,0\.08\)\]) {
+  background-color: var(--color-brand-50);
+}
+
+.reskin-21x .bg-\[rgba\(0\,111\,255\,0\.04\)\] {
+  background-color: var(--color-brand-25);
+}
+
+.reskin-21x
+  :is(.border-\[\#006FFF\], .border-\[\#006fff\], .border-\[\#006FFF\]\!) {
+  border-color: var(--color-brand-500) !important;
+}
+
+.reskin-21x .hover\:border-b-\[\#006FFF\]:hover {
+  border-bottom-color: var(--color-brand-500);
+}
+
+@media (min-width: 48rem) {
+  .reskin-21x .md\:text-\[\#006FFF\] {
+    color: var(--color-brand-500);
+  }
+}
+
+.reskin-21x [stroke="#006FFF" i] {
+  stroke: var(--color-navy-400);
+}
+
+.reskin-21x [fill="#006FFF" i] {
+  fill: var(--color-brand-500);
+}
+
+/*
+ * Icons and illustrations drawn in the old blue: turning the hue by -66° maps #006FFF to the 21X
+ * green (#009B48) and leaves grays and white unchanged. Photos (JPG, PNG, WebP) are not touched.
+ */
+.reskin-21x img[src*=".svg"] {
+  filter: hue-rotate(-66deg);
+}
+
+/* The large illustrations (Rive) in a quieter, softer green. */
+.reskin-21x canvas {
+  filter: hue-rotate(-66deg) saturate(0.5);
+}
+
+/*
+ * Icons on cards, chips and signals are dark slate and turn 21X green when the card is hovered,
+ * so a page full of cards doesn't read as a page full of green.
+ */
+.reskin-21x
+  :is(.rk-grid > *, .icon-steps-row > *, .rk-card, .rk-signal, .rk-chip)
+  img[src*=".svg"] {
+  filter: grayscale(1) brightness(0.45);
+  transition: filter 0.5s ease;
+}
+
+.reskin-21x
+  :is(.rk-grid > *, .icon-steps-row > *, .rk-card, .rk-signal, .rk-chip):hover
+  img[src*=".svg"] {
+  filter: hue-rotate(-66deg);
+}
+
+.reskin-21x
+  .rk-dark
+  :is(.rk-grid > *, .icon-steps-row > *, .rk-card, .rk-signal, .rk-chip)
+  img[src*=".svg"] {
+  filter: grayscale(1) brightness(2.2);
+}
+
+.reskin-21x
+  .rk-dark
+  :is(.rk-grid > *, .icon-steps-row > *, .rk-card, .rk-signal, .rk-chip):hover
+  img[src*=".svg"] {
+  filter: hue-rotate(-66deg) brightness(1.4);
+}
+
+/* ---------- Buttons ---------- */
+
+.reskin-21x [data-button] {
+  border-radius: 9999px;
+  font-weight: 600;
+  transition:
+    background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    translate 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reskin-21x [data-button]:hover {
+  translate: 0 -2px;
+  scale: 1.05;
+}
+
+.reskin-21x [data-button]:active {
+  translate: 0 0;
+  scale: 0.98;
+}
+
+.reskin-21x [data-button="primary"] {
+  background-color: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+  color: var(--color-white);
+}
+
+.reskin-21x [data-button="primary"]:hover {
+  background-color: var(--color-brand-600);
+  border-color: var(--color-brand-600);
+  box-shadow: 0 14px 28px -10px rgb(0 155 73 / 0.6);
+}
+
+.reskin-21x [data-button="secondary"] {
+  background-color: var(--color-white);
+  color: var(--color-navy-800);
+  box-shadow: inset 0 0 0 1px var(--color-gray-200);
+}
+
+.reskin-21x [data-button="secondary"]:hover {
+  background-color: var(--color-gray-50);
+  box-shadow:
+    inset 0 0 0 1px var(--color-gray-200),
+    0 14px 28px -12px rgb(29 36 56 / 0.35);
+}
+
+.reskin-21x [data-button="outline"] {
+  border-color: var(--color-brand-500);
+  color: var(--color-brand-500);
+}
+
+.reskin-21x [data-button="outline"]:hover {
+  background-color: var(--color-brand-25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-21x [data-button]:hover,
+  .reskin-21x [data-button]:active {
+    translate: none;
+    scale: none;
+  }
+}
+
+/* ---------- Badges ---------- */
+
+/*
+ * Badges and the small tab labels are neutral white pills with one green dot, like the homepage's
+ * award pill and the industry eyebrows, so the green stays for "21X", buttons and the odd accent.
+ */
+.reskin-21x :is([data-badge], .rounded-t-xl) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--color-white);
+  box-shadow:
+    inset 0 0 0 1px var(--color-gray-200),
+    0 1px 2px rgb(29 36 56 / 0.05);
+  padding: 0.375rem 0.875rem 0.375rem 0.75rem;
+}
+
+.reskin-21x :is([data-badge], .rounded-t-xl)::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: var(--color-brand-500);
+}
+
+.reskin-21x
+  :is([data-badge], [data-badge] > span, .rounded-t-xl, .rounded-t-xl > span) {
+  color: var(--color-navy-700);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Forms (HubSpot embeds) ---------- */
+
+.reskin-21x .hs-form-wrapper {
+  font-family: var(--font-geist-sans);
+  color: var(--color-gray-600);
+}
+
+.reskin-21x .hs-form-wrapper :is(input, select, textarea):focus-visible {
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 3px var(--color-brand-50);
+}
+
+.reskin-21x .hs-form-wrapper :is(.hs-form-required, .hs-error-msg) {
+  color: var(--color-brand-600);
+}
+
+.reskin-21x .hs-form-wrapper input[type="submit"] {
+  background-color: var(--color-brand-500);
+  border-radius: 9999px;
+  font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.reskin-21x .hs-form-wrapper input[type="submit"]:hover {
+  background-color: var(--color-brand-600);
+  box-shadow: 0 14px 28px -10px rgb(0 155 73 / 0.6);
+}
+
+/*
+ * ---------- Layout: from the old blueprint grid to open 21X sections ----------
+ * The older pages framed every section with thin side rails and full-width hairlines. The 21X
+ * pages are open: the rails and hairlines go, sections alternate white and light gray, and the
+ * boxed cells become lifted cards (.rk-grid).
+ */
+
+.reskin-21x :is(.border-x, .md\:border-x) {
+  border-left-width: 0;
+  border-right-width: 0;
+}
+
+.reskin-21x :is(.border-y, .border-t, .border-b, .md\:border-b) {
+  border-top-width: 0;
+  border-bottom-width: 0;
+}
+
+.reskin-21x [class*="before:w-screen"]::before,
+.reskin-21x [class*="after:w-screen"]::after,
+.reskin-21x .rk-no-line {
+  display: none;
+}
+
+/* The small tab-shaped labels above the old grids become 21X badges. */
+.reskin-21x .rounded-t-xl {
+  margin-bottom: 1.5rem;
+}
+
+/* Sections alternate white and light gray, with the homepage's breathing room. */
+.reskin-21x > :not(.rk-hero, .rk-flush, .rk-dark) {
+  padding-block: 2.5rem;
+}
+
+.reskin-21x > :nth-child(even of :not(.rk-hero, .rk-flush, .rk-dark)) {
+  background-color: var(--color-white);
+}
+
+@media (min-width: 48rem) {
+  .reskin-21x > :not(.rk-hero, .rk-flush, .rk-dark) {
+    padding-block: 4rem;
+  }
+}
+
+/* Lines drawn as 1px boxes in the old grids. */
+.reskin-21x .h-px.bg-\[\#E5E7EB\] {
+  background-color: transparent;
+}
+
+/* Hand-written accents become navy Geist semibold, like the homepage's emphasis. */
+.reskin-21x .font-figma-hand {
+  font-family: var(--font-geist-sans);
+  font-style: normal;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  color: var(--color-navy-800) !important;
+}
+
+/*
+ * Less green: as on the homepage, titles and emphasis are navy and the green is kept for "21X",
+ * buttons, badges, icons and the popular plan. Highlighted words in titles and lines stay navy;
+ * the old underlined closing lines become navy semibold.
+ */
+.reskin-21x
+  :is(h1, h2, h3, h4, p, span, li)
+  :is(
+    .text-\[\#009a44\],
+    .text-\[\#006FFF\],
+    .text-\[\#006fff\],
+    .md\:text-\[\#006FFF\],
+    .text-brand,
+    .text-\[var\(--primary\)\]
+  ) {
+  color: inherit !important;
+}
+
+.reskin-21x
+  :is(.text-\[\#006FFF\], .text-\[var\(--primary\)\], .text-brand).underline,
+.reskin-21x .underline:has(> .text-\[\#006FFF\]) {
+  color: var(--color-navy-800) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.reskin-21x .rk-21x {
+  color: var(--color-brand-500);
+}
+
+/* ---------- Cards ---------- */
+
+.reskin-21x :is(.rk-grid, .icon-steps-row) {
+  gap: 1.25rem;
+  border: 0;
+  background: transparent;
+}
+
+.reskin-21x :is(.rk-grid, .icon-steps-row) > *,
+.reskin-21x .rk-card {
+  border: 1px solid rgb(29 36 56 / 0.07);
+  border-radius: 1.25rem;
+  background-color: var(--color-white);
+  box-shadow:
+    0 1px 2px rgb(29 36 56 / 0.04),
+    0 16px 32px -20px rgb(29 36 56 / 0.22);
+  transition:
+    translate 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.5s ease;
+}
+
+.reskin-21x :is(.rk-grid, .icon-steps-row) > *:hover,
+.reskin-21x .rk-card:hover {
+  background-color: var(--color-white);
+  border-color: var(--color-brand-200);
+  translate: 0 -4px;
+  box-shadow: 0 24px 48px -20px rgb(29 36 56 / 0.28);
+}
+
+/* Two card rows in a row keep the same gap between them. */
+.reskin-21x .rk-grid + .rk-grid {
+  margin-top: 1.25rem;
+}
+
+/* Pricing onboarding: two cards per row with the chevron between them, and room between rows. */
+.reskin-21x .rk-row + .rk-row {
+  margin-top: 1.25rem;
+}
+
+.reskin-21x .rk-row > div {
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .reskin-21x .rk-row > div {
+    gap: 0.75rem;
+  }
+}
+
+.reskin-21x .rk-row .w-px {
+  display: none;
+}
+
+/* FAQ answers: room inside each card. */
+.reskin-21x .rk-grid > button {
+  padding: 1.25rem 1.5rem;
+}
+
+/* Dividers inside a card stay. */
+.reskin-21x :is(.rk-grid > *, .rk-card) :is(.border-t, .border-b) {
+  border-top-width: 1px;
+  border-bottom-width: 0;
+  border-color: var(--color-gray-100);
+}
+
+/* The popular plan: a 21X green ring, a soft green glow and a light green top. */
+.reskin-21x .rk-grid > .rk-popular {
+  border: 1.5px solid var(--color-brand-400);
+  background-image: linear-gradient(
+    180deg,
+    var(--color-brand-25) 0,
+    var(--color-white) 9rem
+  );
+  box-shadow:
+    0 0 0 4px rgb(0 155 73 / 0.08),
+    0 28px 56px -24px rgb(0 155 73 / 0.35);
+}
+
+/* Illustrations and animations framed by a 1px outline become rounded, lifted panels. */
+.reskin-21x .shadow-\[0_0_0_1px_rgba\(0\,0\,0\,0\.08\)\]:not(.rk-grid > *) {
+  overflow: hidden;
+  border-radius: 1.5rem;
+  box-shadow:
+    0 0 0 1px rgb(29 36 56 / 0.06),
+    0 32px 64px -32px rgb(29 36 56 / 0.28);
+}
+
+/* Chevrons between steps sit in the gap between two cards. */
+@media (min-width: 48rem) {
+  .reskin-21x .icon-steps-row > * > .absolute.right-0 {
+    right: -0.5rem;
+  }
+}
+
+.reskin-21x .icon-steps-row > * > .absolute.bottom-0 {
+  bottom: -0.5rem;
+}
+
+/* Icons inside cards sit on a light gray tile that turns soft green when the card is hovered. */
+.reskin-21x
+  :is(.rk-grid, .icon-steps-row)
+  > *
+  > :is(img, div:first-child:has(> img, > svg)) {
+  box-shadow: none !important;
+  background-color: var(--color-gray-50);
+  outline: 1px solid var(--color-gray-200);
+  border-radius: 0.75rem;
+  transition:
+    background-color 0.5s ease,
+    outline-color 0.5s ease;
+}
+
+.reskin-21x
+  :is(.rk-grid, .icon-steps-row)
+  > *:hover
+  > div:first-child:has(> img, > svg) {
+  background-color: var(--color-brand-25);
+  outline-color: var(--color-brand-100);
+}
+
+/*
+ * An icon that is itself the tile would have its tile tinted by its own filter, so it stands on
+ * its own, without a tile.
+ */
+.reskin-21x :is(.rk-grid, .icon-steps-row) > * > img[src*=".svg"] {
+  background-color: transparent !important;
+  outline-color: transparent !important;
+}
+
+/* Lines and wrappers that sat in white boxes under the old grids now sit on the section itself. */
+.reskin-21x .rk-strip {
+  background-color: transparent;
+}
+
+.reskin-21x :is(p.rk-strip, .rk-strip > p) {
+  padding-top: 1rem;
+  font-size: 1rem;
+  color: var(--color-gray-600);
+}
+
+/* Pricing, closing section: a rounded white panel instead of a box with a green bottom line. */
+.reskin-21x .rk-panel {
+  overflow: hidden;
+  border: 1px solid rgb(29 36 56 / 0.07);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 2px rgb(29 36 56 / 0.04),
+    0 32px 64px -32px rgb(29 36 56 / 0.28);
+}
+
+/* ---------- Hero ---------- */
+
+.reskin-21x .rk-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    var(--color-white) 0%,
+    var(--color-gray-50) 100%
+  );
+  padding-block: 1rem 3rem;
+}
+
+.reskin-21x .rk-hero-glow {
+  position: absolute;
+  inset: -20% -10% 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      38% 46% at 18% 22%,
+      rgb(148 163 184 / 0.2),
+      transparent 70%
+    ),
+    radial-gradient(
+      34% 42% at 84% 18%,
+      rgb(56 189 248 / 0.18),
+      transparent 70%
+    ),
+    radial-gradient(40% 40% at 60% 85%, rgb(0 155 73 / 0.05), transparent 70%);
+  animation: rk-drift 18s ease-in-out infinite alternate;
+}
+
+.reskin-21x .rk-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(rgb(29 36 56 / 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(70% 60% at 50% 30%, black, transparent 75%);
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .rk-hero :is(h1, h2)[data-reveal] {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+}
+
+.reskin-21x .rk-live-left {
+  left: max(2rem, calc(50% - 41rem));
+  top: 13rem;
+  rotate: -3deg;
+  animation: rk-float 7s ease-in-out infinite;
+}
+
+.reskin-21x .rk-live-right {
+  right: max(2rem, calc(50% - 41rem));
+  top: 4.5rem;
+  rotate: 3deg;
+  animation: rk-float 8s ease-in-out -3s infinite;
+}
+
+.reskin-21x .rk-hero-split .rk-live-left {
+  top: var(--rk-live-top);
+  left: max(2rem, calc(50% - 36.5rem));
+  rotate: -2deg;
+}
+
+.reskin-21x :is(.rk-live, .design-21x) img {
+  filter: none;
+}
+
+@keyframes rk-drift {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.08);
+  }
+}
+
+@keyframes rk-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+/* ---------- Scroll entrances (components/21x/reskin-motion.tsx) ---------- */
+
+/* The homepage's rise: 72px up while fading in, 1.4s and 1.6s. */
+.reskin-21x [data-rk] {
+  transition:
+    opacity 1.4s ease var(--rk-delay, 0s),
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1) var(--rk-delay, 0s),
+    translate 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.5s ease,
+    background-color 0.5s ease,
+    filter 1.2s ease var(--rk-delay, 0s);
+}
+
+.reskin-21x [data-rk="out"] {
+  opacity: 0;
+  transform: translateY(72px);
+}
+
+/*
+ * Not every block rises from below: titles, badges, text, cards and panels each get their own
+ * entrance (set by components/21x/reskin-motion.tsx), and the mix changes from section to section.
+ */
+.reskin-21x [data-rk="out"][data-rk-v="left"] {
+  transform: translateX(-96px);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="right"] {
+  transform: translateX(96px);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="down"] {
+  transform: translateY(-56px);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="pop"] {
+  transform: scale(0.6);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="zoom"] {
+  transform: scale(0.86);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="unfold"] {
+  transform: perspective(1200px) translateY(80px) rotateX(22deg) scale(0.96);
+  transform-origin: 50% 100%;
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="rise"] {
+  transform: translateY(48px);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="fade"] {
+  transform: none;
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="slide-right"] {
+  transform: translateX(64px);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="zoom-soft"] {
+  transform: scale(1.06);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="flip-right"] {
+  transform: perspective(1200px) rotateY(28deg) translateX(24px);
+  transform-origin: 100% 50%;
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="slide"] {
+  transform: translateX(-64px);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="blur"] {
+  transform: translateY(20px);
+  filter: blur(10px);
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="tilt"] {
+  transform: translateY(56px) rotate(-3deg);
+  transform-origin: 0 100%;
+}
+
+.reskin-21x [data-rk="out"][data-rk-v="flip"] {
+  transform: perspective(1200px) rotateY(-28deg) translateX(-24px);
+  transform-origin: 0 50%;
+}
+
+.reskin-21x [data-rk="in"] {
+  filter: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Contact Sales and Try the AI: headline beside the form ---------- */
+
+@media (min-width: 64rem) {
+  .reskin-21x .rk-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "head form"
+      "steps form"
+      ". form";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 4rem;
+    align-items: start;
+  }
+
+  .reskin-21x .rk-split > .rk-split-head {
+    grid-area: head;
+    align-items: flex-start;
+    padding-inline: 0;
+    text-align: left;
+  }
+
+  .reskin-21x .rk-split > .rk-split-head > div {
+    align-items: flex-start;
+  }
+
+  .reskin-21x .rk-split > .rk-split-head h1 {
+    text-align: left;
+  }
+
+  .reskin-21x .rk-split > .rk-split-steps {
+    grid-area: steps;
+    background: transparent;
+  }
+
+  .reskin-21x .rk-split > .rk-split-steps .rk-grid {
+    flex-direction: column;
+  }
+
+  .reskin-21x .rk-split > .rk-split-steps .rk-grid > * {
+    align-items: flex-start;
+    flex-direction: row;
+    text-align: left;
+    padding: 1.5rem;
+  }
+
+  .reskin-21x .rk-split > .rk-split-steps .rk-grid > * :is(p, div) {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .reskin-21x .rk-split > .rk-split-form {
+    grid-area: form;
+  }
+}
+
+.reskin-21x .rk-split .rk-step-arrow {
+  display: none;
+}
+
+.reskin-21x .rk-split > .rk-split-form {
+  border-radius: 1.5rem;
+  background-color: var(--color-white);
+  border: 1px solid rgb(29 36 56 / 0.07);
+  box-shadow:
+    0 1px 2px rgb(29 36 56 / 0.04),
+    0 32px 64px -32px rgb(29 36 56 / 0.3);
+  padding: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .reskin-21x .rk-split > .rk-split-form {
+    padding: 2.5rem;
+  }
+}
+
+.reskin-21x .rk-split > .rk-split-form > svg {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-21x :is(.rk-hero-glow, .rk-live-left, .rk-live-right) {
+    animation: none;
+  }
+
+  .reskin-21x :is(.rk-grid, .icon-steps-row) > *:hover,
+  .reskin-21x .rk-card:hover {
+    translate: none;
+    scale: none;
+  }
+}
+
+/*
+ * ---------- Dark sections ----------
+ * One section in the middle of each page goes dark, like the story sections on the industry pages,
+ * each with its own color and backdrop: How it Works in flight-route navy with a sky glow and
+ * signal rings, About (Built for conversations that need to actually work) in a night teal with twinkling stars, Pricing in a graphite slate with a fine
+ * grid. Contact Sales and Try the AI open dark instead (see the hero below).
+ */
+
+.reskin-21x .rk-dark {
+  --heading: var(--color-white);
+  --foreground: rgb(255 255 255 / 0.74);
+  --background: transparent;
+  --border: rgb(255 255 255 / 0.12);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--rk-dark-bg);
+  padding-block: 4rem;
+}
+
+@media (min-width: 48rem) {
+  .reskin-21x .rk-dark {
+    padding-block: 7rem;
+  }
+}
+
+.reskin-21x .rk-dark::before,
+.reskin-21x .rk-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.reskin-21x
+  .rk-dark
+  :is(h1, h2, h3, h4, .text-heading, .text-\[\#202020\], .text-\[\#0A0A0A\]) {
+  color: var(--color-white);
+}
+
+.reskin-21x .rk-dark :is(p, span, li, .text-foreground, .text-\[\#646464\]) {
+  color: rgb(255 255 255 / 0.74);
+}
+
+.reskin-21x .rk-dark :is(h1, h2, h3, h4) :is(span) {
+  color: inherit;
+}
+
+.reskin-21x .rk-dark .rk-21x {
+  color: var(--color-brand-300) !important;
+}
+
+.reskin-21x .rk-dark .font-figma-hand,
+.reskin-21x .rk-dark .underline {
+  color: var(--color-white) !important;
+}
+
+/* White panels become glass on the dark background. */
+.reskin-21x
+  .rk-dark
+  :is(.bg-white, .bg-\[\#FAFAFA\], .bg-\[\#FFFFFF\], .bg-primary) {
+  background-color: rgb(255 255 255 / 0.06);
+}
+
+.reskin-21x .rk-dark :is(.rk-grid, .icon-steps-row) > *,
+.reskin-21x .rk-dark .rk-card {
+  background-color: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.12);
+  box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.reskin-21x .rk-dark :is(.rk-grid, .icon-steps-row) > *:hover,
+.reskin-21x .rk-dark .rk-card:hover {
+  background-color: rgb(255 255 255 / 0.1);
+  border-color: rgb(94 201 140 / 0.55);
+  box-shadow: 0 32px 64px -28px rgb(0 0 0 / 0.7);
+}
+
+.reskin-21x
+  .rk-dark
+  :is(.rk-grid, .icon-steps-row)
+  > *
+  > :is(img, div:first-child:has(> img, > svg)) {
+  background-color: rgb(255 255 255 / 0.08);
+  outline-color: rgb(255 255 255 / 0.14);
+}
+
+/* Small chips with a 1px ring (signals, toggles) */
+.reskin-21x .rk-dark [class*="shadow-[0_0_0_1px"]:not(.rk-chevron) {
+  background-color: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14) !important;
+  color: var(--color-white);
+}
+
+.reskin-21x :is(.rk-dark, .rk-hero-dark) :is([data-badge], .rounded-t-xl) {
+  background-color: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+.reskin-21x
+  :is(.rk-dark, .rk-hero-dark)
+  :is([data-badge], [data-badge] > span, .rounded-t-xl, .rounded-t-xl > span) {
+  color: rgb(255 255 255 / 0.9);
+}
+
+.reskin-21x
+  :is(.rk-dark, .rk-hero-dark)
+  :is([data-badge], .rounded-t-xl)::before {
+  background-color: var(--color-brand-300);
+}
+
+/*
+ * About, What we believe: four numbered belief cards in one row on desktop (two on tablet), each
+ * with a green number, the belief in large navy type and a light green line across the top.
+ */
+.reskin-21x .rk-beliefs {
+  counter-reset: belief;
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 48rem) {
+  .reskin-21x .rk-beliefs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .rk-beliefs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.reskin-21x .rk-beliefs > * {
+  counter-increment: belief;
+  position: relative;
+  max-height: none;
+  min-height: 11rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.75rem !important;
+  background-image: linear-gradient(
+    160deg,
+    var(--color-white) 55%,
+    var(--color-brand-25)
+  );
+}
+
+.reskin-21x .rk-beliefs > *::before {
+  content: counter(belief, decimal-leading-zero);
+  color: var(--color-brand-500);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.reskin-21x .rk-beliefs > *::after {
+  content: "";
+  position: absolute;
+  inset: 0 1.75rem auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-brand-300),
+    transparent
+  );
+}
+
+.reskin-21x .rk-beliefs > * p {
+  text-align: left;
+  color: var(--color-navy-800);
+  font-size: 1.125rem;
+  line-height: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.reskin-21x .rk-dark [data-button="secondary"] {
+  background-color: rgb(255 255 255 / 0.08);
+  color: var(--color-white);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+
+/* How it Works: flight-route navy, a sky glow from the top and signal rings from the left. */
+.reskin-21x .rk-dark-route {
+  --rk-dark-bg: #132245;
+}
+
+.reskin-21x .rk-dark-route::before {
+  background:
+    radial-gradient(50% 60% at 85% 0%, rgb(56 189 248 / 0.22), transparent 70%),
+    radial-gradient(40% 50% at 10% 100%, rgb(0 155 73 / 0.18), transparent 70%);
+}
+
+.reskin-21x .rk-dark-route::after {
+  background: repeating-radial-gradient(
+    circle at 0% 50%,
+    transparent 0 46px,
+    rgb(255 255 255 / 0.05) 46px 47px
+  );
+  mask-image: radial-gradient(60% 80% at 0% 50%, black, transparent 80%);
+  animation: rk-rings 9s linear infinite;
+}
+
+/* About: night teal with stars that twinkle. */
+.reskin-21x .rk-dark-night {
+  --rk-dark-bg: #072a35;
+}
+
+.reskin-21x .rk-dark-night::before {
+  background:
+    radial-gradient(
+      45% 55% at 20% 10%,
+      rgb(56 189 248 / 0.16),
+      transparent 70%
+    ),
+    radial-gradient(45% 55% at 80% 100%, rgb(0 155 73 / 0.2), transparent 70%);
+}
+
+.reskin-21x .rk-dark-night::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 18%, white, transparent),
+    radial-gradient(1px 1px at 22% 42%, white, transparent),
+    radial-gradient(1.5px 1.5px at 35% 12%, white, transparent),
+    radial-gradient(1px 1px at 48% 30%, white, transparent),
+    radial-gradient(2px 2px at 63% 16%, white, transparent),
+    radial-gradient(1px 1px at 76% 38%, white, transparent),
+    radial-gradient(1.5px 1.5px at 88% 10%, white, transparent),
+    radial-gradient(1px 1px at 94% 46%, white, transparent),
+    radial-gradient(1px 1px at 14% 70%, white, transparent),
+    radial-gradient(1.5px 1.5px at 56% 82%, white, transparent),
+    radial-gradient(1px 1px at 82% 74%, white, transparent);
+  opacity: 0.7;
+  animation: rk-twinkle 4.5s ease-in-out infinite alternate;
+}
+
+/* Pricing: graphite slate with a fine grid and a cool spotlight, so the green stays on the button and icons. */
+.reskin-21x .rk-dark-slate {
+  --rk-dark-bg: #111827;
+}
+
+.reskin-21x .rk-dark-slate::before {
+  background:
+    radial-gradient(
+      45% 60% at 80% 0%,
+      rgb(148 163 184 / 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 50% at 10% 100%,
+      rgb(56 189 248 / 0.12),
+      transparent 70%
+    );
+}
+
+.reskin-21x .rk-dark-slate::after {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(70% 70% at 50% 30%, black, transparent 80%);
+}
+
+/* ---------- Dark openings (Contact Sales and Try the AI) ---------- */
+
+.reskin-21x .rk-hero-dark {
+  --heading: var(--color-white);
+  --foreground: rgb(255 255 255 / 0.74);
+  background: var(--rk-dark-bg);
+  color: var(--color-white);
+}
+
+.reskin-21x .rk-hero-navy {
+  --rk-dark-bg: #0d111c;
+}
+
+.reskin-21x .rk-hero-indigo {
+  --rk-dark-bg: #1f2352;
+}
+
+.reskin-21x .rk-hero-dark::before {
+  background-image: radial-gradient(
+    rgb(255 255 255 / 0.1) 1px,
+    transparent 1px
+  );
+}
+
+.reskin-21x .rk-hero-navy .rk-hero-glow {
+  background:
+    radial-gradient(
+      40% 50% at 12% 20%,
+      rgb(56 189 248 / 0.22),
+      transparent 70%
+    ),
+    radial-gradient(40% 50% at 30% 90%, rgb(0 155 73 / 0.22), transparent 70%);
+}
+
+.reskin-21x .rk-hero-indigo .rk-hero-glow {
+  background:
+    radial-gradient(40% 50% at 15% 25%, rgb(0 155 73 / 0.3), transparent 70%),
+    radial-gradient(
+      40% 50% at 40% 95%,
+      rgb(129 140 248 / 0.25),
+      transparent 70%
+    ),
+    repeating-radial-gradient(
+      circle at 10% 30%,
+      transparent 0 56px,
+      rgb(255 255 255 / 0.04) 56px 57px
+    );
+}
+
+.reskin-21x .rk-hero-dark :is(h1, h2, .rk-split-head p) {
+  color: var(--color-white);
+}
+
+.reskin-21x .rk-hero-dark .rk-21x {
+  color: var(--color-brand-300);
+}
+
+.reskin-21x .rk-hero-dark .rk-split-steps .rk-grid > * {
+  background-color: rgb(255 255 255 / 0.06);
+  border-color: rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.reskin-21x .rk-hero-dark .rk-split-steps .rk-grid > * :is(p, span) {
+  color: rgb(255 255 255 / 0.74);
+}
+
+.reskin-21x .rk-hero-dark .rk-split-steps .rk-grid > * p:first-child {
+  color: var(--color-white);
+}
+
+.reskin-21x .rk-hero-dark .rk-split-form {
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+}
+
+/* The About opening line sits on a rounded card. */
+.reskin-21x .rk-hero .bg-\[\#FFFFFF\] {
+  max-width: 52rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgb(29 36 56 / 0.07);
+  box-shadow:
+    0 1px 2px rgb(29 36 56 / 0.04),
+    0 24px 48px -28px rgb(29 36 56 / 0.25);
+  padding: 1.5rem 2rem;
+}
+
+@keyframes rk-rings {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 47px 0;
+  }
+}
+
+@keyframes rk-twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-21x :is(.rk-dark-route, .rk-dark-night)::after {
+    animation: none;
+  }
+}
+
+/* How it Works: the green "No lead is forgotten" bar becomes a navy strip, so the green stays for actions. */
+.reskin-21x #no-leads .bg-\[\#009a44\] {
+  border-radius: 1rem;
+  background-color: var(--color-navy-800);
+  padding-inline: 1.5rem;
+  text-align: center;
+}
+
+/* Pricing, Build with 21X: the full-width green link bar becomes a navy strip under the two cards. */
+.reskin-21x #pricing-white-label .bg-\[\#006FFF\] {
+  margin-top: 1.25rem;
+  border-radius: 1rem;
+  background-color: var(--color-navy-800);
+  transition: background-color 0.3s ease;
+}
+
+.reskin-21x #pricing-white-label .bg-\[\#006FFF\]:hover {
+  background-color: var(--color-navy-700);
+}
+
+/* Hover bars from the old cards (a 2px line under the card) are left out; the card's own hover is enough. */
+.reskin-21x .rk-grid > * > .absolute.h-\[2px\] {
+  display: none;
+}
+
+/*
+ * About, "That means": a soft light glides along a smooth line under the four chips, each chip lights
+ * up in turn, and the chevron under them nods down to what follows.
+ */
+.reskin-21x .rk-chips {
+  background: transparent;
+  isolation: isolate;
+}
+
+.reskin-21x .rk-chips::after {
+  content: "";
+  position: absolute;
+  inset: auto 10% 0.25rem;
+  height: 2px;
+  border-radius: 9999px;
+  background:
+    linear-gradient(
+        90deg,
+        transparent,
+        rgb(94 201 140 / 0.35) 30%,
+        rgb(220 252 231) 50%,
+        rgb(94 201 140 / 0.35) 70%,
+        transparent
+      ) -70%
+      0 / 40% 100% no-repeat,
+    rgb(255 255 255 / 0.12);
+  filter: drop-shadow(0 0 6px rgb(94 201 140 / 0.8));
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+  animation: rk-light-x 3.2s ease-in-out infinite;
+}
+
+@media (max-width: 47.99rem) {
+  .reskin-21x .rk-chips::after {
+    display: none;
+  }
+}
+
+.reskin-21x .rk-chip {
+  border-radius: 9999px;
+  padding: 0.625rem 1rem;
+  animation: rk-chip-glow 6s ease-in-out infinite;
+  transition: translate 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reskin-21x .rk-chip:nth-child(2) {
+  animation-delay: 1.5s;
+}
+
+.reskin-21x .rk-chip:nth-child(3) {
+  animation-delay: 3s;
+}
+
+.reskin-21x .rk-chip:nth-child(4) {
+  animation-delay: 4.5s;
+}
+
+.reskin-21x .rk-chip:hover {
+  translate: 0 -3px;
+}
+
+.reskin-21x .rk-chevron {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-white);
+}
+
+/* The arrows stream down through the box: each one slides in from the top and out at the bottom. */
+.reskin-21x .rk-chevron :is(path, img) {
+  animation: rk-flow 1.4s linear infinite;
+}
+
+.reskin-21x .rk-chevron path:nth-child(2) {
+  animation-delay: -0.7s;
+}
+
+@keyframes rk-chip-glow {
+  0%,
+  30%,
+  100% {
+    translate: 0 0;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+  10%,
+  18% {
+    translate: 0 -4px;
+    box-shadow:
+      inset 0 0 0 1px rgb(94 201 140 / 0.7),
+      0 0 24px -4px rgb(0 155 73 / 0.55);
+  }
+}
+
+@keyframes rk-flow {
+  0% {
+    opacity: 0;
+    translate: 0 -9px;
+  }
+  35%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-21x .rk-chips::after,
+  .reskin-21x :is(.rk-chip, .rk-chevron path, .rk-chevron img) {
+    animation: none;
+  }
+}
+
+/*
+ * How it Works, real-time intelligence: the signals light up one after another in sky blue, as if
+ * 21X reads each one, and a green highlight moves through the routing actions, one chosen at a time.
+ */
+.reskin-21x .rk-dark :is(.rk-signals, .rk-chips) {
+  background: transparent;
+}
+
+.reskin-21x .rk-signal {
+  border-radius: 9999px;
+  padding: 0.5rem 0.875rem;
+  animation: rk-signal-read 5s ease-in-out infinite;
+}
+
+.reskin-21x .rk-signal:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.reskin-21x .rk-signal:nth-child(3) {
+  animation-delay: 2s;
+}
+
+.reskin-21x .rk-signal:nth-child(4) {
+  animation-delay: 3s;
+}
+
+.reskin-21x .rk-signal:nth-child(5) {
+  animation-delay: 4s;
+}
+
+.reskin-21x .rk-actions > * {
+  position: relative;
+  overflow: hidden;
+  padding-left: 2.75rem;
+  animation: rk-action-pick 12s ease-in-out infinite;
+}
+
+.reskin-21x .rk-actions > *::before {
+  content: "";
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.25rem;
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 0.25);
+  animation: rk-action-dot 12s ease-in-out infinite;
+  animation-delay: inherit;
+}
+
+.reskin-21x .rk-actions > :nth-child(2) {
+  animation-delay: 1.2s;
+}
+.reskin-21x .rk-actions > :nth-child(3) {
+  animation-delay: 2.4s;
+}
+.reskin-21x .rk-actions > :nth-child(4) {
+  animation-delay: 3.6s;
+}
+.reskin-21x .rk-actions > :nth-child(5) {
+  animation-delay: 4.8s;
+}
+.reskin-21x .rk-actions > :nth-child(6) {
+  animation-delay: 6s;
+}
+.reskin-21x .rk-actions > :nth-child(7) {
+  animation-delay: 7.2s;
+}
+.reskin-21x .rk-actions > :nth-child(8) {
+  animation-delay: 8.4s;
+}
+.reskin-21x .rk-actions > :nth-child(9) {
+  animation-delay: 9.6s;
+}
+.reskin-21x .rk-actions > :nth-child(10) {
+  animation-delay: 10.8s;
+}
+
+@keyframes rk-signal-read {
+  0%,
+  28%,
+  100% {
+    translate: 0 0;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+  8%,
+  18% {
+    translate: 0 -4px;
+    box-shadow:
+      inset 0 0 0 1px rgb(125 211 252 / 0.75),
+      0 0 24px -4px rgb(56 189 248 / 0.55);
+  }
+}
+
+@keyframes rk-action-pick {
+  0%,
+  12%,
+  100% {
+    border-color: rgb(255 255 255 / 0.12);
+    background-color: rgb(255 255 255 / 0.06);
+  }
+  3%,
+  9% {
+    border-color: rgb(94 201 140 / 0.6);
+    background-color: rgb(0 155 73 / 0.14);
+  }
+}
+
+@keyframes rk-action-dot {
+  0%,
+  12%,
+  100% {
+    background-color: rgb(255 255 255 / 0.25);
+    box-shadow: none;
+  }
+  3%,
+  9% {
+    background-color: var(--color-brand-300);
+    box-shadow: 0 0 0 4px rgb(94 201 140 / 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-21x :is(.rk-signal, .rk-actions > *),
+  .reskin-21x .rk-actions > *::before {
+    animation: none;
+  }
+}
+
+.reskin-21x .rk-dark .rk-chevron {
+  background-color: rgb(255 255 255 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+/* A grid's closing lines keep some room from the cards above them. */
+.reskin-21x div:has(> .px-global > .rk-grid) + div {
+  margin-top: 1.5rem;
+}
+
+/* How it Works: the navy strip closes the follow-up section on the same background instead of a band of its own. */
+.reskin-21x .rk-tail {
+  padding-bottom: 4rem;
+}
+
+/* How it Works, follow-up timeline: rounded rows without hairlines between them. */
+.reskin-21x #persistent-follow-up .divide-y > * {
+  border-width: 0;
+  border-radius: 1rem;
+}
+
+/* Pricing, FAQ: the title and the questions share one background, close together. */
+.reskin-21x #faq .bg-background {
+  background-color: transparent;
+}
+
+.reskin-21x #faq > div:first-child > div {
+  padding-bottom: 0;
+}
+
+.reskin-21x #faq .rk-strip {
+  padding-top: 2.5rem;
+}
+
+/*
+ * Step rows (How it Works "Build your apps on our stack", About's problem steps, Pricing's tokens):
+ * a light runs along the row like a pipeline. Each card lights up in turn with its icon lifting,
+ * and the arrows between the cards stream to the right.
+ */
+.reskin-21x .icon-steps-row > * {
+  animation: rk-step-light 4.2s ease-in-out infinite;
+}
+
+.reskin-21x .icon-steps-row > * > div:first-child {
+  animation: rk-step-icon 4.2s ease-in-out infinite;
+}
+
+.reskin-21x .icon-steps-row > :nth-child(2),
+.reskin-21x .icon-steps-row > :nth-child(2) > div:first-child {
+  animation-delay: 0.7s;
+}
+
+.reskin-21x .icon-steps-row > :nth-child(3),
+.reskin-21x .icon-steps-row > :nth-child(3) > div:first-child {
+  animation-delay: 1.4s;
+}
+
+.reskin-21x .icon-steps-row > :nth-child(4),
+.reskin-21x .icon-steps-row > :nth-child(4) > div:first-child {
+  animation-delay: 2.1s;
+}
+
+.reskin-21x .icon-steps-row > :nth-child(5),
+.reskin-21x .icon-steps-row > :nth-child(5) > div:first-child {
+  animation-delay: 2.8s;
+}
+
+.reskin-21x .icon-steps-row > :nth-child(6),
+.reskin-21x .icon-steps-row > :nth-child(6) > div:first-child {
+  animation-delay: 3.5s;
+}
+
+.reskin-21x .rk-chevron-right path {
+  animation: rk-flow-right 1.4s linear infinite;
+}
+
+@keyframes rk-step-light {
+  0%,
+  24%,
+  100% {
+    border-color: rgb(29 36 56 / 0.07);
+  }
+  8%,
+  16% {
+    border-color: var(--color-brand-200);
+    box-shadow: 0 24px 48px -24px rgb(29 36 56 / 0.28);
+  }
+}
+
+@keyframes rk-step-icon {
+  0%,
+  24%,
+  100% {
+    translate: 0 0;
+  }
+  8%,
+  16% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes rk-flow-right {
+  0% {
+    opacity: 0;
+    translate: -7px 0;
+  }
+  35%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 7px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-21x
+    :is(
+      .icon-steps-row > *,
+      .icon-steps-row > * > div:first-child,
+      .rk-chevron-right path
+    ) {
+    animation: none;
+  }
+}
+
+/* Arrows drawn in the old blue are slate on light sections and soft white on dark ones. */
+.reskin-21x :is(.rk-dark, .rk-hero-dark) [stroke="#006FFF" i] {
+  stroke: rgb(255 255 255 / 0.75);
+}
+
+/* Try the AI: the step icons sit on glass tiles in the dark opening. */
+.reskin-21x .rk-hero-dark .rk-split-steps .rk-grid > * > div:first-child {
+  background-color: rgb(255 255 255 / 0.1);
+  outline-color: rgb(255 255 255 / 0.18);
+}
+
+/*
+ * ---------- Variety: not every list is a row of equal cards ----------
+ */
+
+/*
+ * About, By the numbers: four stat cards in one row on desktop, like the homepage results: an icon
+ * for what each stat is about, then the figure large in navy over its line in gray.
+ */
+.reskin-21x .rk-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .rk-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.reskin-21x .rk-stats > .rk-grid {
+  display: contents;
+}
+
+.reskin-21x .rk-stats > .rk-grid > * {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.75rem !important;
+  background-color: var(--color-gray-50);
+}
+
+.reskin-21x .rk-stats > .rk-grid > *:hover {
+  background-color: var(--color-white);
+}
+
+/* Each stat's own line icon on a light tile, turning green with the card's hover. */
+.reskin-21x .rk-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  background-color: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-gray-200);
+  color: var(--color-navy-700);
+  transition:
+    color 0.5s ease,
+    background-color 0.5s ease,
+    box-shadow 0.5s ease,
+    rotate 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    scale 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reskin-21x .rk-stat-icon svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.reskin-21x .rk-stats > .rk-grid > *:hover .rk-stat-icon {
+  color: var(--color-brand-500);
+  background-color: var(--color-brand-25);
+  box-shadow: inset 0 0 0 1px var(--color-brand-100);
+  rotate: -6deg;
+  scale: 1.1;
+}
+
+.reskin-21x .rk-stat-figure {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-navy-800);
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.reskin-21x .rk-stat-text {
+  color: var(--color-gray-600);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/*
+ * About, Why it matters: three statements set as an editorial row, not cards: a navy line each,
+ * with a quiet rule on the left that turns green on hover.
+ */
+.reskin-21x .rk-grid.rk-editorial {
+  gap: 2rem;
+}
+
+.reskin-21x .rk-grid.rk-editorial > * {
+  justify-content: flex-start;
+  border: 0;
+  border-left: 2px solid var(--color-gray-200);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  text-align: left;
+  transition: border-color 0.5s ease;
+}
+
+.reskin-21x .rk-grid.rk-editorial > *:hover {
+  border-color: var(--color-brand-500);
+  background: transparent;
+  box-shadow: none;
+  translate: none;
+}
+
+.reskin-21x .rk-grid.rk-editorial > * p {
+  color: var(--color-navy-800);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+/*
+ * How it Works, channels: compact chips (icon beside the name) instead of tall cards, so they read
+ * differently from the lead sources above.
+ */
+.reskin-21x .rk-grid.rk-compact {
+  gap: 0.875rem;
+}
+
+.reskin-21x .rk-grid.rk-compact > * {
+  height: auto;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0.875rem;
+  padding: 0.875rem 1.25rem;
+  border-radius: 9999px;
+}
+
+.reskin-21x .rk-grid.rk-compact > * span {
+  max-width: none;
+  color: var(--color-navy-800);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+}
+
+.reskin-21x .rk-grid.rk-compact > * > img {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.5rem;
+}
+
+/*
+ * How it Works, the follow-up flow (components/how-it-works/no-leads-section.tsx): numbered stops on
+ * a line inside a navy panel, labels zigzagging above and below, a soft light gliding along the line,
+ * and each stop lighting up in turn until the last one, which stays green with a check. On phones
+ * the flow runs top to bottom with the line on the left.
+ */
+.rk-flow {
+  --rk-step-time: 0.9s;
+  /* One fixed cycle, so the light between stops keeps time with them whatever the number of stops. */
+  --rk-cycle: 6.3s;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 1.5rem;
+  background-color: var(--color-navy-800);
+  padding: 2rem 1.5rem;
+  color: var(--color-white);
+}
+
+.rk-flow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40% 80% at 100% 50%, rgb(0 155 73 / 0.18), transparent 70%),
+    radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px) 0 0 / 20px
+      20px;
+}
+
+.rk-flow-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* The line the stops sit on, with a soft light gliding along it. */
+.rk-flow-list::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 1rem;
+  top: 1rem;
+  bottom: 1rem;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 0.12);
+}
+
+/*
+ * The light between two stops: it leaves a stop as that stop lights up and reaches the next one as
+ * that one lights up (one step apart in the same cycle), so the light and the stops move together.
+ */
+.rk-flow-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: calc(1rem - 1px);
+  top: 50%;
+  width: 2px;
+  height: calc(100% + 1.25rem);
+  border-radius: 9999px;
+  background: linear-gradient(
+      180deg,
+      transparent,
+      rgb(94 201 140 / 0.5) 30%,
+      rgb(220 252 231) 50%,
+      rgb(94 201 140 / 0.5) 70%,
+      transparent
+    )
+    0 -30% / 100% 30% no-repeat;
+  filter: drop-shadow(0 0 6px rgb(94 201 140 / 0.8));
+  opacity: 0;
+  animation: rk-flow-pass-y var(--rk-cycle) linear infinite;
+  animation-delay: calc(var(--i) * var(--rk-step-time));
+}
+
+.rk-flow-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rk-flow-dot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background-color: var(--color-navy-700);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+  color: rgb(255 255 255 / 0.85);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  animation: rk-flow-light var(--rk-cycle) ease-in-out infinite;
+  animation-delay: calc(var(--i) * var(--rk-step-time));
+}
+
+.rk-flow-dot svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.rk-flow-label {
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  padding: 0.5rem 1rem;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* The last stop is where the flow lands: green, with a check. */
+/*
+ * The last stop rests like the others, with a faint green ring and its check, and lights up when the
+ * light reaches it at the end of the run, with a short glow, holding a little longer than the others.
+ */
+.rk-flow-step:last-child .rk-flow-dot {
+  box-shadow: inset 0 0 0 1px rgb(94 201 140 / 0.45);
+  color: var(--color-brand-300);
+  animation-name: rk-flow-land;
+}
+
+.rk-flow-step:last-child .rk-flow-label {
+  font-weight: 600;
+  animation: rk-flow-land-label var(--rk-cycle) ease-in-out infinite;
+  animation-delay: calc(var(--i) * var(--rk-step-time));
+}
+
+@media (min-width: 48rem) {
+  .rk-flow {
+    padding: 2.5rem 3rem;
+  }
+
+  .rk-flow-list {
+    flex-direction: row;
+    gap: 0;
+    height: 9.5rem;
+  }
+
+  .rk-flow-list::before {
+    left: 1rem;
+    right: 1rem;
+    top: 50%;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    margin: -1px 0 0;
+  }
+
+  .rk-flow-step:not(:last-child)::before {
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 2px;
+    margin-top: -1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgb(94 201 140 / 0.5) 30%,
+        rgb(220 252 231) 50%,
+        rgb(94 201 140 / 0.5) 70%,
+        transparent
+      ) -30%
+      0 / 30% 100% no-repeat;
+    animation-name: rk-flow-pass-x;
+  }
+
+  /* Each stop sits on the line; its label zigzags above (odd stops) or below (even stops) it. */
+  .rk-flow-step {
+    position: relative;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .rk-flow-label {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    animation: rk-flow-bob var(--rk-cycle) ease-in-out infinite;
+    animation-delay: calc(var(--i) * var(--rk-step-time));
+  }
+
+  .rk-flow-step:nth-child(odd) .rk-flow-label {
+    bottom: calc(50% + 1.75rem);
+  }
+
+  .rk-flow-step:nth-child(even) .rk-flow-label {
+    top: calc(50% + 1.75rem);
+  }
+
+  /* A short stem from each label to its stop. */
+  .rk-flow-step::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    height: 0.75rem;
+    background-color: rgb(255 255 255 / 0.25);
+  }
+
+  .rk-flow-step:nth-child(odd)::after {
+    bottom: calc(50% + 1rem);
+  }
+
+  .rk-flow-step:nth-child(even)::after {
+    top: calc(50% + 1rem);
+  }
+
+  .rk-flow-step:last-child .rk-flow-label {
+    animation-name: rk-flow-land-label;
+  }
+}
+
+@keyframes rk-flow-light {
+  0%,
+  22%,
+  100% {
+    background-color: var(--color-navy-700);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+    scale: 1;
+  }
+  6%,
+  14% {
+    background-color: var(--color-brand-500);
+    box-shadow: 0 0 0 6px rgb(0 155 73 / 0.22);
+    scale: 1.12;
+  }
+}
+
+@keyframes rk-flow-bob {
+  0%,
+  22%,
+  100% {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  }
+  6%,
+  14% {
+    box-shadow:
+      inset 0 0 0 1px rgb(94 201 140 / 0.6),
+      0 0 24px -6px rgb(0 155 73 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-flow-list::before,
+  .rk-flow-step::before,
+  .rk-flow-dot,
+  .rk-flow-label {
+    animation: none !important;
+  }
+}
+
+/*
+ * Pricing, tokens (rk-meters): each channel is a left-aligned meter card: the channel name, its
+ * price in a pill, the note, and a usage bar along the bottom that fills and drains as if tokens
+ * were being counted, at a different pace per channel.
+ */
+.reskin-21x .rk-meters > * {
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.75rem 1.75rem 3rem !important;
+  text-align: left;
+  animation: none;
+}
+
+.reskin-21x .rk-meters > * > div:first-child {
+  animation: none;
+}
+
+.reskin-21x .rk-meters > * > div:nth-child(2) {
+  align-items: flex-start;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.reskin-21x .rk-meters > * > div:nth-child(2) > span:first-child {
+  color: var(--color-navy-800);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.reskin-21x .rk-meters > * > div:nth-child(2) > span:nth-child(2) {
+  border-radius: 9999px;
+  background-color: var(--color-gray-50);
+  box-shadow: inset 0 0 0 1px var(--color-gray-200);
+  padding: 0.25rem 0.75rem;
+  color: var(--color-navy-800);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.reskin-21x .rk-meters > * > div:nth-child(2) > span:nth-child(3) {
+  max-width: 22rem;
+  text-align: left;
+}
+
+.reskin-21x .rk-meters > *::after {
+  content: "";
+  position: absolute;
+  left: 1.75rem;
+  right: 1.75rem;
+  bottom: 1.5rem;
+  height: 0.3125rem;
+  border-radius: 9999px;
+  background:
+    linear-gradient(90deg, var(--color-brand-400), var(--color-brand-500)) 0 0 /
+      10% 100% no-repeat,
+    var(--color-gray-100);
+  animation: rk-meter 5s ease-in-out infinite;
+}
+
+.reskin-21x .rk-meters > :nth-child(2)::after {
+  animation-duration: 3.6s;
+  animation-delay: -1.2s;
+}
+
+.reskin-21x .rk-meters > :nth-child(3)::after {
+  animation-duration: 4.4s;
+  animation-delay: -2.4s;
+}
+
+@keyframes rk-meter {
+  0%,
+  100% {
+    background-size:
+      10% 100%,
+      auto;
+  }
+  55% {
+    background-size:
+      88% 100%,
+      auto;
+  }
+}
+
+/*
+ * Pricing, onboarding (rk-stairs): on desktop the four steps climb like stairs toward go-live:
+ * each card a step taller than the last, numbered 01 to 04, with a green bar along its top that
+ * lights up step by step and stays lit on the last one. Below desktop they stay two by two,
+ * numbered and left-aligned.
+ */
+.reskin-21x .rk-stairs {
+  counter-reset: stair;
+}
+
+.reskin-21x .rk-stairs .rk-card {
+  counter-increment: stair;
+  position: relative;
+  overflow: hidden;
+}
+
+.reskin-21x .rk-stairs .rk-card::before {
+  content: counter(stair, decimal-leading-zero);
+  position: absolute;
+  top: 1.25rem;
+  right: 1.5rem;
+  color: var(--color-navy-100);
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.reskin-21x .rk-stairs .rk-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-brand-400),
+    var(--color-brand-500)
+  );
+  transform-origin: 0 50%;
+  scale: 0 1;
+  animation: rk-stair-light 4.8s ease-in-out infinite;
+}
+
+.reskin-21x .rk-stairs .rk-card > div {
+  align-items: flex-start;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.reskin-21x .rk-stairs .rk-card > div > div:last-child {
+  align-items: flex-start;
+}
+
+.reskin-21x .rk-stairs .rk-card p {
+  text-align: left;
+  margin-inline: 0;
+}
+
+.reskin-21x .rk-stairs > :nth-child(2) .rk-card:last-child::after {
+  animation-delay: 1.2s;
+}
+
+.reskin-21x .rk-stairs > :nth-child(3) .rk-card:first-child::after {
+  animation-delay: 2.4s;
+}
+
+.reskin-21x .rk-stairs > :nth-child(3) .rk-card:last-child::after {
+  animation: rk-stair-last 4.8s ease-in-out infinite;
+}
+
+@media (min-width: 64rem) {
+  .reskin-21x .rk-stairs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    column-gap: 1.25rem;
+  }
+
+  .reskin-21x .rk-stairs > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .reskin-21x .rk-stairs > .rk-row,
+  .reskin-21x .rk-stairs > .rk-row > div {
+    display: contents;
+  }
+
+  .reskin-21x .rk-stairs > .rk-row > div > span {
+    display: none !important;
+  }
+
+  .reskin-21x .rk-stairs .rk-card > div {
+    padding-top: 4.5rem;
+  }
+
+  .reskin-21x .rk-stairs > :nth-child(2) .rk-card:first-child {
+    min-height: 15rem;
+  }
+
+  .reskin-21x .rk-stairs > :nth-child(2) .rk-card:last-child {
+    min-height: 18rem;
+  }
+
+  .reskin-21x .rk-stairs > :nth-child(3) .rk-card:first-child {
+    min-height: 21rem;
+  }
+
+  .reskin-21x .rk-stairs > :nth-child(3) .rk-card:last-child {
+    min-height: 24rem;
+    background-image: linear-gradient(
+      180deg,
+      var(--color-brand-25),
+      var(--color-white) 60%
+    );
+  }
+}
+
+@keyframes rk-stair-light {
+  0% {
+    scale: 0 1;
+  }
+  20%,
+  70% {
+    scale: 1 1;
+  }
+  85%,
+  100% {
+    scale: 0 1;
+    transform-origin: 100% 50%;
+  }
+}
+
+@keyframes rk-stair-last {
+  0%,
+  45% {
+    scale: 0 1;
+  }
+  70%,
+  100% {
+    scale: 1 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reskin-21x .rk-meters > *::after,
+  .reskin-21x .rk-stairs .rk-card::after {
+    animation: none;
+    scale: 1 1;
+  }
+}
+
+/* A soft light gliding along a line, from just outside one end to just outside the other. */
+@keyframes rk-light-x {
+  from {
+    background-position:
+      -70% 0,
+      0 0;
+  }
+  to {
+    background-position:
+      170% 0,
+      0 0;
+  }
+}
+
+@keyframes rk-light-y {
+  from {
+    background-position:
+      0 -70%,
+      0 0;
+  }
+  to {
+    background-position:
+      0 170%,
+      0 0;
+  }
+}
+
+/* One stop to the next takes one step (0.9 s of the 6.3 s cycle, about 14.3%), starting at the stop's peak (10%). */
+@keyframes rk-flow-pass-x {
+  0%,
+  9% {
+    opacity: 0;
+    background-position: -30% 0;
+  }
+  10% {
+    opacity: 1;
+    background-position: -30% 0;
+  }
+  24.3% {
+    opacity: 1;
+    background-position: 130% 0;
+  }
+  25.5%,
+  100% {
+    opacity: 0;
+    background-position: 130% 0;
+  }
+}
+
+@keyframes rk-flow-pass-y {
+  0%,
+  9% {
+    opacity: 0;
+    background-position: 0 -30%;
+  }
+  10% {
+    opacity: 1;
+    background-position: 0 -30%;
+  }
+  24.3% {
+    opacity: 1;
+    background-position: 0 130%;
+  }
+  25.5%,
+  100% {
+    opacity: 0;
+    background-position: 0 130%;
+  }
+}
+
+@keyframes rk-flow-land {
+  0%,
+  8%,
+  44%,
+  100% {
+    background-color: var(--color-navy-700);
+    box-shadow: inset 0 0 0 1px rgb(94 201 140 / 0.45);
+    color: var(--color-brand-300);
+    scale: 1;
+  }
+  12% {
+    background-color: var(--color-brand-500);
+    box-shadow: 0 0 0 10px rgb(0 155 73 / 0.25);
+    color: var(--color-white);
+    scale: 1.22;
+  }
+  18%,
+  36% {
+    background-color: var(--color-brand-500);
+    box-shadow: 0 0 0 6px rgb(0 155 73 / 0.2);
+    color: var(--color-white);
+    scale: 1.08;
+  }
+}
+
+@keyframes rk-flow-land-label {
+  0%,
+  8%,
+  44%,
+  100% {
+    background-color: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+    color: rgb(255 255 255 / 0.9);
+  }
+  14%,
+  36% {
+    background-color: rgb(0 155 73 / 0.2);
+    box-shadow:
+      inset 0 0 0 1px rgb(94 201 140 / 0.6),
+      0 0 28px -6px rgb(0 155 73 / 0.7);
+    color: var(--color-white);
+  }
+}
+
+/* Homepage sections placed inside these pages keep their own "21X" green. */
+.reskin-21x .design-21x .text-brand {
+  color: var(--color-brand-500) !important;
+}

@@ -426,7 +426,7 @@ export default function PricingAddonSection({
           </div>
 
           {topRow.length > 0 ? (
-            <div className="grid grid-cols-1 divide-y divide-[#E5E7EB] border-t border-[#E5E7EB] md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="rk-grid grid grid-cols-1 divide-y divide-[#E5E7EB] border-t border-[#E5E7EB] md:grid-cols-3 md:divide-x md:divide-y-0">
               {topRow.map((feature, i) => (
                 <FeatureCell
                   key={`top-${i}-${feature.title}`}
@@ -439,7 +439,7 @@ export default function PricingAddonSection({
           ) : null}
 
           {bottomRow.length > 0 ? (
-            <div className="grid grid-cols-1 divide-y divide-[#E5E7EB] border-t border-[#E5E7EB] md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="rk-grid grid grid-cols-1 divide-y divide-[#E5E7EB] border-t border-[#E5E7EB] md:grid-cols-3 md:divide-x md:divide-y-0">
               {bottomRow.map((feature, i) => (
                 <FeatureCell
                   key={`bot-${i}-${feature.title}`}

@@ -141,8 +141,8 @@ export default function FaqSection({
 
       <div className=" ">
         <div className="px-global">
-          <div className="max-w-global py-section-md mx-auto border-x border-t border-[#E5E7EB] bg-white md:py-[52px]">
-            <div className="mx-auto max-w-[550px] divide-y divide-[#E5E7EB] border-[#E5E7EB] md:border-b md:pb-[20px]">
+          <div className="rk-strip max-w-global py-section-md mx-auto border-x border-t border-[#E5E7EB] bg-white md:py-[52px]">
+            <div className="rk-grid mx-auto flex max-w-[640px] flex-col divide-y divide-[#E5E7EB] border-[#E5E7EB] md:border-b md:pb-[20px]">
               {items.map((faq, index) => {
                 const isOpen = openIndex === index;
                 return (

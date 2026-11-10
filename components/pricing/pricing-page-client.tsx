@@ -12,7 +12,9 @@ import ActionCreditSection from "@/components/pricing/action-credit-section";
 import ComparePlansSection from "@/components/pricing/compare-plans-section";
 import FaqSection from "@/components/pricing/faq-section";
 import PilotSection from "@/components/pricing/pilot-section";
-import Separator from "@/components/_ui/separator";
+import ReskinHero from "@/components/21x/reskin-hero";
+import ReskinMotion from "@/components/21x/reskin-motion";
+import { RESKIN_SCENES } from "@/components/21x/reskin-scenes";
 import type { PricingPageData } from "@/sanity/pricing-types";
 
 export default function PricingPageClient({
@@ -34,25 +36,28 @@ export default function PricingPageClient({
   return (
     <main className="min-h-screen max-w-full overflow-x-clip">
       {header}
-      <PricingHeroSection
-        billing={billing}
-        onBillingChange={setBilling}
-        content={data?.hero ?? undefined}
-      />
-      <Separator />
-      <PricingComparisonCardsSection content={data?.comparison ?? undefined} />
-      <Separator />
-      <PricingWhiteLabelSection content={data?.whiteLabel ?? undefined} />
-      <Separator />
-      <PricingAddonSection content={data?.addon ?? undefined} />
-      <Separator />
-      <ActionCreditSection content={data?.actionCredits ?? undefined} />
-      <Separator />
-      <PricingOnboardingSection content={data?.onboarding ?? undefined} />
-      <ComparePlansSection content={data?.comparePlans ?? undefined} />
-      <Separator />
-      <FaqSection content={data?.faq ?? undefined} />
-      <PilotSection content={data?.pilot ?? undefined} />
+      <div className="reskin-21x">
+        <ReskinHero left={RESKIN_SCENES.left} right={RESKIN_SCENES.right}>
+          <PricingHeroSection
+            billing={billing}
+            onBillingChange={setBilling}
+            content={data?.hero ?? undefined}
+          />
+        </ReskinHero>
+        <PricingComparisonCardsSection
+          content={data?.comparison ?? undefined}
+        />
+        <PricingWhiteLabelSection content={data?.whiteLabel ?? undefined} />
+        <div className="rk-dark rk-dark-slate">
+          <PricingAddonSection content={data?.addon ?? undefined} />
+        </div>
+        <ActionCreditSection content={data?.actionCredits ?? undefined} />
+        <PricingOnboardingSection content={data?.onboarding ?? undefined} />
+        <ComparePlansSection content={data?.comparePlans ?? undefined} />
+        <FaqSection content={data?.faq ?? undefined} />
+        <PilotSection content={data?.pilot ?? undefined} />
+      </div>
+      <ReskinMotion />
       {footer}
     </main>
   );

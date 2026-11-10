@@ -69,6 +69,8 @@ export type HubSpotFormEmbedProps = {
   loadErrorMessage?: string;
   /** Optional accessible name when the same variant appears more than once. */
   ariaLabel?: string;
+  /** CSS added inside HubSpot's form iframe (forms drawn in an iframe ignore the page's CSS). */
+  iframeCss?: string;
 };
 
 export function HubSpotFormEmbed({
@@ -76,6 +78,7 @@ export function HubSpotFormEmbed({
   className,
   loadErrorMessage,
   ariaLabel,
+  iframeCss,
 }: HubSpotFormEmbedProps) {
   const [loadError, setLoadError] = useState(false);
   const idSuffix = useId().replace(/:/g, "");
@@ -91,11 +94,32 @@ export function HubSpotFormEmbed({
         const targetElement = document.getElementById(targetId);
         if (!targetElement) return;
         targetElement.innerHTML = "";
-        window.hbspt.forms.create({
+        // `onFormReady` is part of HubSpot's embed API but not of the shared `hbspt` type.
+        const create = window.hbspt.forms.create as (
+          options: Parameters<
+            NonNullable<Window["hbspt"]>["forms"]["create"]
+          >[0] & {
+            onFormReady?: (
+              ready: HTMLFormElement | ArrayLike<HTMLFormElement>,
+            ) => void;
+          },
+        ) => void;
+        create({
           portalId: PORTAL_ID,
           formId,
           region: REGION,
           target: `#${targetId}`,
+          onFormReady: iframeCss
+            ? (ready) => {
+                // HubSpot passes the form element, or a jQuery wrapper when jQuery is on the page.
+                const form = "length" in ready ? ready[0] : ready;
+                const doc = form?.ownerDocument;
+                if (!doc || doc === document) return;
+                const style = doc.createElement("style");
+                style.textContent = iframeCss;
+                doc.head.appendChild(style);
+              }
+            : undefined,
         });
       });
     };
@@ -133,7 +157,7 @@ export function HubSpotFormEmbed({
       isMounted = false;
       script.removeEventListener("load", createForm);
     };
-  }, [targetId, variant]);
+  }, [targetId, variant, iframeCss]);
 
   const label = ariaLabel?.trim();
 

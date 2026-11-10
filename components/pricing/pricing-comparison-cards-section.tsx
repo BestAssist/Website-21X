@@ -101,7 +101,7 @@ export default function PricingComparisonCardsSection({
     >
       <div className="px-global">
         <div className="max-w-global mx-auto border-x border-[#E5E7EB]">
-          <div className="flex flex-col gap-2 p-4 sm:flex-row sm:items-stretch">
+          <div className="rk-grid flex flex-col gap-2 p-4 sm:flex-row sm:items-stretch">
             {plans.map((plan, i) => {
               const popular = Boolean(plan.badge);
               return (
@@ -109,6 +109,7 @@ export default function PricingComparisonCardsSection({
                   key={`${i}-${plan.name}`}
                   className={cn(
                     "flex flex-1 flex-col overflow-hidden rounded-[10px] bg-white",
+                    popular && "rk-popular",
                     popular
                       ? "border border-[#006FFF] shadow-[0_1px_1px_-0.5px_rgba(51,51,51,0.05),0_3px_3px_-1.5px_rgba(51,51,51,0.05),0_6px_6px_-3px_rgba(51,51,51,0.05),0_12px_12px_-6px_rgba(51,51,51,0.05),0_24px_24px_-12px_rgba(51,51,51,0.05)]"
                       : "shadow-[0_0_0_1px_rgba(0,0,0,0.08)]",
@@ -161,7 +162,7 @@ export default function PricingComparisonCardsSection({
                         className={cn(
                           "w-full! justify-center! text-center",
                           popular
-                            ? "border-[#006FFF]! text-[#006FFF]!"
+                            ? "border-brand! text-brand!"
                             : "border-[#E5E7EB]! text-[#646464]!",
                         )}
                       >
