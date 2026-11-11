@@ -1,0 +1,43 @@
+import { getIndustryMetrics } from "@/data/industry-metrics-21x";
+import { MiniVisual } from "../home/results-section";
+import { Reveal } from "../reveal";
+import { CARD_HOVER, Section, SectionHeader } from "../ui";
+import { cn } from "@/lib/utils";
+
+/** Four numbers under the industry hero, each with its source when it comes from a published study. */
+export default function IndustryMetrics({ slug }: { slug: string }) {
+  const data = getIndustryMetrics(slug);
+  if (!data) return null;
+  return (
+    <Section id="industry-metrics" tone="gray" innerClassName="flex flex-col gap-10 md:gap-12">
+      <Reveal className="flex justify-center">
+        <SectionHeader title={data.title} className="md:[&_h2]:text-h3" />
+      </Reveal>
+      <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+        {data.metrics.map((metric) => (
+          <li
+            key={metric.label}
+            className={cn(
+              "border-primary bg-secondary hover:bg-primary flex flex-col gap-2 rounded-2xl border px-4 py-6 md:px-7 md:py-8",
+              CARD_HOVER,
+            )}
+          >
+            <MiniVisual bars={metric.bars} />
+            <p className="text-h5 min-[400px]:text-h4 lg:text-h3 text-primary whitespace-nowrap">{metric.value}</p>
+            <p className="text-body-md text-secondary flex-1 hyphens-auto [overflow-wrap:anywhere]">{metric.label}</p>
+            {metric.source ? (
+              <a
+                href={metric.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-body-xs text-tertiary hover:text-brand mt-2 underline decoration-dotted underline-offset-2"
+              >
+                Source: {metric.source.name}
+              </a>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

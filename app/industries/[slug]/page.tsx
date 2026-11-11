@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
+import IndustryMetrics from "@/components/21x/industry/industry-metrics";
 import SiteHeader from "@/components/21x/site-header";
 import SiteFooter from "@/components/21x/site-footer";
 import { Mark21X } from "@/components/21x/ui";
@@ -67,6 +68,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
     <main className="design-21x max-w-full overflow-x-clip">
       <SiteHeader />
       <IndustryHero industry={page} />
+      <IndustryMetrics slug={page.slug} />
       {/* Key numbers right under the hero, above the customer logos; real conversations follow the use cases. */}
       <ResultsSection title={page.results.title} firstIndustry={page.results.first} awardOnTop />
       <IndustryLogos industry={page} />

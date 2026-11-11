@@ -10,7 +10,7 @@ import { Reveal } from "../reveal";
 import { CARD_HOVER, Section, SectionHeader } from "../ui";
 import { cn } from "@/lib/utils";
 
-function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
+export function MiniVisual({ bars }: Pick<KeyNumber, "bars">) {
   return (
     <div aria-hidden className="flex h-10 items-end gap-1">
       {bars.map((height, index) => (
