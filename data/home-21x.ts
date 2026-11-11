@@ -213,10 +213,15 @@ export const RESULTS_SECTION = {
   /** Shown under the title on the homepage and the industry pages. */
   award: { by: "Twilio", title: "Top Conversational AI Platform 2026" },
   /**
-   * The results section on the industry pages (key numbers and customer stories). Off until each
-   * industry has its own stats (Khalid, 11/10: phase 2); set to true to bring it back as it was.
+   * The key numbers on the industry pages. Off until each industry has legit numbers of its own
+   * (Khalid, 11/10 and 11/11); the sourced metrics row stands in, and the customer stories stay.
    */
   onIndustryPages: false,
+  /**
+   * The figure on each customer story ("22% transfer to application rate"). Off for now (Khalid,
+   * 11/11: "Remove the Testimonial Stats for now. Once we get more, we'll add them").
+   */
+  storyStats: false,
 };
 
 export const KEY_NUMBERS: readonly KeyNumber[] = [

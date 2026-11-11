@@ -63,9 +63,9 @@ export default function ResultsSection({
   firstIndustry?: string | null;
   awardOnTop?: boolean;
 }) {
-  // Industry pages (the only ones with the award on top) show their results only once their own
-  // stats are ready.
-  if (awardOnTop && !RESULTS_SECTION.onIndustryPages) return null;
+  // Industry pages (the only ones with the award on top) keep their customer stories under the metrics
+  // row; the key numbers and the header come back once their own stats are ready.
+  const storiesOnly = awardOnTop && !RESULTS_SECTION.onIndustryPages;
   // An industry with its own story (Universities) leads with it in place of the story it replaces;
   // otherwise the industry's story from the shared three moves to the front.
   const own = INDUSTRY_ONLY_STORIES.find(
@@ -87,50 +87,63 @@ export default function ResultsSection({
     <Section
       id="customer-stories"
       tone="gray"
+      className={cn(storiesOnly && "pt-0 md:pt-0 lg:pt-0")}
       innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14"
     >
-      <div className="flex flex-col items-center gap-5 md:gap-6">
-        {awardOnTop && <Award />}
-        <SectionHeader title={title} className="md:[&_h2]:text-h3" />
-        {!awardOnTop && <Award />}
-      </div>
+      {!storiesOnly && (
+        <div className="flex flex-col items-center gap-5 md:gap-6">
+          {awardOnTop && <Award />}
+          <SectionHeader title={title} className="md:[&_h2]:text-h3" />
+          {!awardOnTop && <Award />}
+        </div>
+      )}
 
       <div className="flex flex-col gap-6">
-        <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">
-          {KEY_NUMBERS.map((stat) => (
-            <li
-              key={stat.value}
-              className={cn(
-                "border-primary bg-secondary hover:bg-primary flex flex-col gap-2 rounded-2xl border px-4 py-6 md:px-7 md:py-8",
-                CARD_HOVER,
-              )}
-            >
-              <MiniVisual bars={stat.bars} />
-              <p className="text-h4 lg:text-h3 text-primary whitespace-nowrap">
-                {stat.value}
-              </p>
-              <p className="text-body-md text-secondary">{stat.label}</p>
-            </li>
-          ))}
-        </ul>
+        {!storiesOnly && (
+          <ul className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+            {KEY_NUMBERS.map((stat) => (
+              <li
+                key={stat.value}
+                className={cn(
+                  "border-primary bg-secondary hover:bg-primary flex flex-col gap-2 rounded-2xl border px-4 py-6 md:px-7 md:py-8",
+                  CARD_HOVER,
+                )}
+              >
+                <MiniVisual bars={stat.bars} />
+                <p className="text-h4 lg:text-h3 text-primary whitespace-nowrap">
+                  {stat.value}
+                </p>
+                <p className="text-body-md text-secondary">{stat.label}</p>
+              </li>
+            ))}
+          </ul>
+        )}
 
         <ul className="grid gap-6 lg:grid-cols-3">
           {stories.map((story) => (
             <li
               key={story.industry}
               className={cn(
-                "bg-primary border-primary hover:border-brand-200 flex flex-col gap-4 rounded-3xl border p-7 lg:min-h-[363px]",
+                "bg-primary border-primary hover:border-brand-200 flex flex-col gap-4 rounded-3xl border p-7",
+                // The fixed height was for the figure; without it the cards fit their quotes.
+                RESULTS_SECTION.storyStats && "lg:min-h-[363px]",
                 CARD_HOVER,
               )}
             >
               <p className="text-body-sm text-brand font-semibold">
                 {story.industry}
               </p>
-              <div className="flex flex-col gap-1">
-                <p className="text-h3 text-primary">{story.value}</p>
-                <p className="text-body-md text-secondary">{story.result}</p>
-              </div>
-              <hr className="border-primary" />
+              {RESULTS_SECTION.storyStats && (
+                <>
+                  <div className="flex flex-col gap-1">
+                    <p className="text-h3 text-primary">{story.value}</p>
+                    <p className="text-body-md text-secondary">
+                      {story.result}
+                    </p>
+                  </div>
+                  <hr className="border-primary" />
+                </>
+              )}
               <blockquote className="text-body-lg text-primary flex-1">
                 {story.quote}
               </blockquote>

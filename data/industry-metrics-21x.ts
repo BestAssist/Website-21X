@@ -26,20 +26,21 @@ const STEADY = [30, 30, 30, 30] as const;
 export const BAR_SHAPES = { RISING, GROWING, FALLING, STEADY };
 
 export const INDUSTRY_METRICS: Record<string, IndustryMetrics> = {
+  // Khalid's three sports stats (11/11), plus one on buying from a team's messages.
   sports: {
     title: "Why every fan conversation counts",
     metrics: [
       {
-        value: "66%",
-        label: "of fans feel disconnected by poor club communication",
-        bars: FALLING,
-        source: { name: "Infobip fan engagement study, 2025", url: "https://www.infobip.com/news/sport-fan-engagement-study" },
+        value: "78%",
+        label: "of fans want real-time updates by message",
+        bars: RISING,
+        source: { name: "Infobip Fan Engagement Report, 2025", url: "https://www.infobip.com/downloads/sports-fan-engagement-report" },
       },
       {
-        value: "70%+",
-        label: "of fans want to hear from their team off-season",
-        bars: GROWING,
-        source: { name: "Infobip fan engagement study, 2025", url: "https://www.infobip.com/news/sport-fan-engagement-study" },
+        value: "73%",
+        label: "of fans use dedicated sports apps to stay updated",
+        bars: RISING,
+        source: { name: "IBM Global Sports Survey, 2025", url: "https://newsroom.ibm.com/2025-08-18-ibm-study-sports-fans-demand-more-dynamic-digital-content,-powered-by-ai" },
       },
       {
         value: "67%",
@@ -48,10 +49,10 @@ export const INDUSTRY_METRICS: Record<string, IndustryMetrics> = {
         source: { name: "Attentive sports fan survey, 2024", url: "https://www.attentive.com/blog/sports-fans-consumer-survey-results" },
       },
       {
-        value: "20%+",
-        label: "of season ticket holders often don't renew",
-        bars: FALLING,
-        source: { name: "Journal of Sport Management, 2010", url: "https://doi.org/10.1123/jsm.24.6.676" },
+        value: "65%",
+        label: "say personalization would improve their digital experience",
+        bars: RISING,
+        source: { name: "IBM Global Sports Survey, 2025", url: "https://newsroom.ibm.com/2025-08-18-ibm-study-sports-fans-demand-more-dynamic-digital-content,-powered-by-ai" },
       },
     ],
   },
@@ -110,35 +111,6 @@ export const INDUSTRY_METRICS: Record<string, IndustryMetrics> = {
         label: "of flyers rate response time key when booking charter",
         bars: STEADY,
         source: { name: "Air Charter Guide survey, 2024", url: "https://privatejetcardcomparisons.com/2024/04/01/new-study-tracks-on-demand-private-jet-charter-preferences/" },
-      },
-    ],
-  },
-  retail: {
-    title: "Why shoppers need answers now",
-    metrics: [
-      {
-        value: "70%+",
-        label: "of online shopping carts are abandoned",
-        bars: FALLING,
-        source: { name: "Baymard Institute", url: "https://baymard.com/lists/cart-abandonment-rate" },
-      },
-      {
-        value: "46%",
-        label: "of shoppers left a site over an unanswered question",
-        bars: FALLING,
-        source: { name: "Gladly shopper survey, 2026", url: "https://agilebrandguide.com/46-of-frequent-shoppers-have-left-a-site-ready-to-buy-gladly-survey-finds/" },
-      },
-      {
-        value: "53%",
-        label: "gave up buying while waiting for a reply",
-        bars: FALLING,
-        source: { name: "Gladly shopper survey, 2026", url: "https://agilebrandguide.com/46-of-frequent-shoppers-have-left-a-site-ready-to-buy-gladly-survey-finds/" },
-      },
-      {
-        value: "49%",
-        label: "of shoppers abandoned a purchase over ordering friction",
-        bars: STEADY,
-        source: { name: "Salesforce Connected Shoppers Report, 2025", url: "https://www.salesforce.com/news/stories/ai-agent-retail-trends-2025/" },
       },
     ],
   },

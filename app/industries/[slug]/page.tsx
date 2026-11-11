@@ -32,7 +32,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: IndustryPageProps): Promise<Metadata> {
   const { slug } = await params;
   const page = getIndustryPage(slug);
-  if (page) return { title: `21X for ${page.name} | ${page.hero.lines.join(" ")}`, description: page.hero.subtitle };
+  if (page)
+    return {
+      title: `21X for ${page.name} | ${page.hero.lines.join(" ")}`,
+      description: page.hero.subtitle,
+      keywords: page.keywords ? [...page.keywords] : undefined,
+    };
   const industry = getIndustryBySlug(slug);
   if (!industry) return {};
   return { title: `${industry.name} | 21X`, description: industry.summary };
@@ -69,7 +74,7 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <SiteHeader />
       <IndustryHero industry={page} />
       <IndustryMetrics slug={page.slug} />
-      {/* Key numbers right under the hero, above the customer logos; real conversations follow the use cases. */}
+      {/* Customer stories right under the metrics row, above the customer logos; real conversations follow the use cases. */}
       <ResultsSection title={page.results.title} firstIndustry={page.results.first} awardOnTop />
       <IndustryLogos industry={page} />
       <UseCasesSection industry={page} />

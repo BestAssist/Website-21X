@@ -9,7 +9,13 @@ export default function IndustryMetrics({ slug }: { slug: string }) {
   const data = getIndustryMetrics(slug);
   if (!data) return null;
   return (
-    <Section id="industry-metrics" tone="gray" innerClassName="flex flex-col gap-10 md:gap-12">
+    // The customer stories follow right under it, with this much space between the two (Khalid, 11/11).
+    <Section
+      id="industry-metrics"
+      tone="gray"
+      className="pb-16 md:pb-20 lg:pb-24"
+      innerClassName="flex flex-col gap-10 md:gap-12"
+    >
       <Reveal className="flex justify-center">
         <SectionHeader title={data.title} className="md:[&_h2]:text-h3" />
       </Reveal>
@@ -23,8 +29,12 @@ export default function IndustryMetrics({ slug }: { slug: string }) {
             )}
           >
             <MiniVisual bars={metric.bars} />
-            <p className="text-h5 min-[400px]:text-h4 lg:text-h3 text-primary whitespace-nowrap">{metric.value}</p>
-            <p className="text-body-md text-secondary flex-1 hyphens-auto [overflow-wrap:anywhere]">{metric.label}</p>
+            <p className="text-h5 min-[400px]:text-h4 lg:text-h3 text-primary whitespace-nowrap">
+              {metric.value}
+            </p>
+            <p className="text-body-md text-secondary flex-1 [overflow-wrap:anywhere] hyphens-auto">
+              {metric.label}
+            </p>
             {metric.source ? (
               <a
                 href={metric.source.url}

@@ -5,7 +5,8 @@
  */
 
 export const PRODUCT_HERO = {
-  eyebrow: "21X Product",
+  // Khalid, 11/11.
+  eyebrow: "Meet 21X",
   title: { start: "Put any lead to work with ", mark: "21X" },
   subtitle:
     "A conversational AI platform that engages, routes and dispositions every lead intelligently, across voice, SMS, RCS, email and chat.",

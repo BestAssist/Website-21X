@@ -6,6 +6,7 @@ export type Industry = {
   featured: boolean;
 };
 
+// In the order of Khalid's list (11/11).
 export const INDUSTRIES: readonly Industry[] = [
   {
     slug: "sports",
@@ -15,38 +16,38 @@ export const INDUSTRIES: readonly Industry[] = [
     featured: true,
   },
   {
-    slug: "mortgage",
-    name: "Mortgage & Home",
-    summary:
-      "Convert more leads, engage borrowers, automate follow-up, and connect customers with the right people at the right time.",
-    featured: true,
-  },
-  {
     slug: "aviation",
-    name: "Aviation",
+    name: "Private Aviation",
     summary:
       "Deliver exceptional service around the clock. Automate flight requests, coordinate ground services, and connect passengers, operators, and FBOs.",
     featured: true,
   },
   {
-    slug: "retail",
-    name: "Retail",
+    slug: "mortgage",
+    name: "Mortgage & Real Estate",
     summary:
-      "Reach shoppers on the channels they already use. Answer product questions, recover abandoned carts, confirm orders, and turn every conversation into a sale.",
+      "Convert more leads, engage borrowers, automate follow-up, and connect customers with the right people at the right time.",
+    featured: true,
+  },
+  {
+    slug: "universities",
+    name: "Private & Public Education",
+    summary:
+      "Engage prospective students and families from first inquiry to enrollment. Answer questions, book campus visits, and keep every applicant on track.",
+    featured: false,
+  },
+  {
+    slug: "home-services",
+    name: "Home Services",
+    summary:
+      "Answer every homeowner the moment they reach out. Qualify jobs, book estimates, and keep crews and customers in sync across voice, SMS, and email.",
     featured: false,
   },
   {
     slug: "insurance",
     name: "Insurance",
     summary:
-      "Respond to every quote request in seconds. Qualify applicants, book time with agents, and follow up on renewals across voice, SMS, and email.",
-    featured: false,
-  },
-  {
-    slug: "universities",
-    name: "Universities",
-    summary:
-      "Engage prospective students from first inquiry to enrollment. Answer questions, book campus visits, and keep every applicant on track.",
+      "Respond to every quote request in seconds, from auto and home to life insurance. Qualify applicants, book time with agents, and follow up on renewals across voice, SMS, and email.",
     featured: false,
   },
 ];

@@ -102,10 +102,12 @@ function ByTheNumbersSection({
   content?: ByTheNumbersContent | null;
 }) {
   const c = content ?? DEFAULT_BY_THE_NUMBERS_CONTENT;
-  const stats =
+  // "Millions of ... conversations handled" contradicts the 500M+ stat, so it stays off (Khalid, 11/11).
+  const stats = (
     c.stats && c.stats.length > 0
       ? c.stats
-      : DEFAULT_BY_THE_NUMBERS_CONTENT.stats;
+      : DEFAULT_BY_THE_NUMBERS_CONTENT.stats
+  ).filter((stat) => !/^millions\b/i.test(stat.label.trim()));
   const headline = c.headline || DEFAULT_BY_THE_NUMBERS_CONTENT.headline;
 
   // Render a 2-column grid: first row = entries 0,1 — second row = entries 2,3.
@@ -151,7 +153,7 @@ function ByTheNumbersSection({
 
       <div className="border-y border-[#E5E7EB]">
         <div className="px-global">
-          <div className="rk-stats max-w-global mx-auto border-x border-[#E5E7EB]">
+          <div className={`rk-stats max-w-global mx-auto border-x border-[#E5E7EB] ${stats.length === 3 ? "rk-stats-3" : ""}`}>
             <div className="rk-grid grid grid-cols-1 divide-y divide-[#E5E7EB] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
               {row1[0]
                 ? renderCell(row1[0], "md:px-8", `r1-${row1[0].label}`)

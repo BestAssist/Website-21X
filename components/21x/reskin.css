@@ -1594,6 +1594,17 @@
   }
 }
 
+/* Three stats sit in one row of three, and stack on phones. */
+.reskin-21x .rk-stats.rk-stats-3 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40rem) {
+  .reskin-21x .rk-stats.rk-stats-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .reskin-21x .rk-stats > .rk-grid {
   display: contents;
 }

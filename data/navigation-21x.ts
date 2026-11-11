@@ -16,9 +16,10 @@ const PRODUCT_LINKS: readonly NavLink[] = [
 ];
 
 const INDUSTRY_LINKS: readonly NavLink[] = [
+  // Khalid's names and order (11/11); the other industries join as their pages go live.
   { label: "Sports", href: getIndustryHref("sports") },
-  { label: "Mortgage & Home", href: getIndustryHref("mortgage") },
-  { label: "Aviation", href: getIndustryHref("aviation") },
+  { label: "Private Aviation", href: getIndustryHref("aviation") },
+  { label: "Mortgage and Real Estate Services", href: getIndustryHref("mortgage") },
 ];
 
 const COMPANY_LINKS: readonly NavLink[] = [
@@ -54,11 +55,10 @@ export const FOOTER = {
     {
       title: "Industries",
       links: [
-        { label: "Mortgage", href: getIndustryHref("mortgage") },
-        { label: "Aviation", href: getIndustryHref("aviation") },
+        // Khalid's list (11/11); the other industries join as their pages go live.
         { label: "Sports", href: getIndustryHref("sports") },
-        { label: "Real Estate", href: getIndustryHref("mortgage") },
-        { label: "Home Services", href: getIndustryHref("mortgage") },
+        { label: "Private Aviation", href: getIndustryHref("aviation") },
+        { label: "Mortgage & Real Estate", href: getIndustryHref("mortgage") },
       ],
     },
     {
