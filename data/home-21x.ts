@@ -222,6 +222,11 @@ export const RESULTS_SECTION = {
    * 11/11: "Remove the Testimonial Stats for now. Once we get more, we'll add them").
    */
   storyStats: false,
+  /**
+   * The customer story cards (Sports, Mortgage, Aviation and the Universities story). Off across the site
+   * for now (Khalid, 11/11 4:32 pm: "remove all these for now… throughout the entire site").
+   */
+  stories: false,
 };
 
 export const KEY_NUMBERS: readonly KeyNumber[] = [

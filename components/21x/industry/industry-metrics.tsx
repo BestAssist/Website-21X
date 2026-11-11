@@ -1,3 +1,4 @@
+import { RESULTS_SECTION } from "@/data/home-21x";
 import { getIndustryMetrics } from "@/data/industry-metrics-21x";
 import { MiniVisual } from "../home/results-section";
 import { Reveal } from "../reveal";
@@ -9,11 +10,11 @@ export default function IndustryMetrics({ slug }: { slug: string }) {
   const data = getIndustryMetrics(slug);
   if (!data) return null;
   return (
-    // The customer stories follow right under it, with this much space between the two (Khalid, 11/11).
+    // When the customer stories follow right under it, this much space sits between the two (Khalid, 11/11).
     <Section
       id="industry-metrics"
       tone="gray"
-      className="pb-16 md:pb-20 lg:pb-24"
+      className={cn(RESULTS_SECTION.stories && "pb-16 md:pb-20 lg:pb-24")}
       innerClassName="flex flex-col gap-10 md:gap-12"
     >
       <Reveal className="flex justify-center">

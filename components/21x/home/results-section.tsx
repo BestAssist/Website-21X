@@ -66,6 +66,7 @@ export default function ResultsSection({
   // Industry pages (the only ones with the award on top) keep their customer stories under the metrics
   // row; the key numbers and the header come back once their own stats are ready.
   const storiesOnly = awardOnTop && !RESULTS_SECTION.onIndustryPages;
+  if (storiesOnly && !RESULTS_SECTION.stories) return null;
   // An industry with its own story (Universities) leads with it in place of the story it replaces;
   // otherwise the industry's story from the shared three moves to the front.
   const own = INDUSTRY_ONLY_STORIES.find(
@@ -119,51 +120,53 @@ export default function ResultsSection({
           </ul>
         )}
 
-        <ul className="grid gap-6 lg:grid-cols-3">
-          {stories.map((story) => (
-            <li
-              key={story.industry}
-              className={cn(
-                "bg-primary border-primary hover:border-brand-200 flex flex-col gap-4 rounded-3xl border p-7",
-                // The fixed height was for the figure; without it the cards fit their quotes.
-                RESULTS_SECTION.storyStats && "lg:min-h-[363px]",
-                CARD_HOVER,
-              )}
-            >
-              <p className="text-body-sm text-brand font-semibold">
-                {story.industry}
-              </p>
-              {RESULTS_SECTION.storyStats && (
-                <>
-                  <div className="flex flex-col gap-1">
-                    <p className="text-h3 text-primary">{story.value}</p>
-                    <p className="text-body-md text-secondary">
-                      {story.result}
+        {RESULTS_SECTION.stories && (
+          <ul className="grid gap-6 lg:grid-cols-3">
+            {stories.map((story) => (
+              <li
+                key={story.industry}
+                className={cn(
+                  "bg-primary border-primary hover:border-brand-200 flex flex-col gap-4 rounded-3xl border p-7",
+                  // The fixed height was for the figure; without it the cards fit their quotes.
+                  RESULTS_SECTION.storyStats && "lg:min-h-[363px]",
+                  CARD_HOVER,
+                )}
+              >
+                <p className="text-body-sm text-brand font-semibold">
+                  {story.industry}
+                </p>
+                {RESULTS_SECTION.storyStats && (
+                  <>
+                    <div className="flex flex-col gap-1">
+                      <p className="text-h3 text-primary">{story.value}</p>
+                      <p className="text-body-md text-secondary">
+                        {story.result}
+                      </p>
+                    </div>
+                    <hr className="border-primary" />
+                  </>
+                )}
+                <blockquote className="text-body-lg text-primary flex-1">
+                  {story.quote}
+                </blockquote>
+                <div className="flex items-center gap-3">
+                  <span
+                    className="text-body-sm text-primary flex size-10 shrink-0 items-center justify-center rounded-full font-semibold"
+                    style={{ backgroundColor: story.avatarColor }}
+                  >
+                    {story.initials}
+                  </span>
+                  <div className="flex flex-col gap-0.5">
+                    <p className="text-body-sm text-primary font-semibold">
+                      {story.name}
                     </p>
+                    <p className="text-body-xs text-tertiary">{story.role}</p>
                   </div>
-                  <hr className="border-primary" />
-                </>
-              )}
-              <blockquote className="text-body-lg text-primary flex-1">
-                {story.quote}
-              </blockquote>
-              <div className="flex items-center gap-3">
-                <span
-                  className="text-body-sm text-primary flex size-10 shrink-0 items-center justify-center rounded-full font-semibold"
-                  style={{ backgroundColor: story.avatarColor }}
-                >
-                  {story.initials}
-                </span>
-                <div className="flex flex-col gap-0.5">
-                  <p className="text-body-sm text-primary font-semibold">
-                    {story.name}
-                  </p>
-                  <p className="text-body-xs text-tertiary">{story.role}</p>
                 </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </Section>
   );
