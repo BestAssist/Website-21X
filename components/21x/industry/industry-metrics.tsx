@@ -1,11 +1,14 @@
 import { RESULTS_SECTION } from "@/data/home-21x";
-import { getIndustryMetrics } from "@/data/industry-metrics-21x";
+import {
+  getIndustryMetrics,
+  SHOW_METRIC_SOURCES,
+} from "@/data/industry-metrics-21x";
 import { MiniVisual } from "../home/results-section";
 import { Reveal } from "../reveal";
 import { CARD_HOVER, Section, SectionHeader } from "../ui";
 import { cn } from "@/lib/utils";
 
-/** Four numbers under the industry hero, each with its source when it comes from a published study. */
+/** Four numbers under the industry hero; their sources show only when SHOW_METRIC_SOURCES is on. */
 export default function IndustryMetrics({ slug }: { slug: string }) {
   const data = getIndustryMetrics(slug);
   if (!data) return null;
@@ -36,7 +39,7 @@ export default function IndustryMetrics({ slug }: { slug: string }) {
             <p className="text-body-md text-secondary flex-1 [overflow-wrap:anywhere] hyphens-auto">
               {metric.label}
             </p>
-            {metric.source ? (
+            {SHOW_METRIC_SOURCES && metric.source ? (
               <a
                 href={metric.source.url}
                 target="_blank"

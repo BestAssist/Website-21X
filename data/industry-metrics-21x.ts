@@ -5,6 +5,12 @@
  * file (a number without a source shows no source line).
  */
 
+/**
+ * The source links stay off the page so visitors stay on the site; 21X is building articles with these
+ * data points (Khalid, 11/12). The sources are kept here for the record and for those articles.
+ */
+export const SHOW_METRIC_SOURCES = false;
+
 export type IndustryMetric = {
   value: string;
   label: string;
