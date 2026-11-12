@@ -9,14 +9,14 @@ import { CARD_HOVER, Section, SectionHeader } from "../ui";
 import { cn } from "@/lib/utils";
 
 /** Four numbers under the industry hero; their sources show only when SHOW_METRIC_SOURCES is on. */
-export default function IndustryMetrics({ slug }: { slug: string }) {
+export default function IndustryMetrics({ slug, tone = "gray" }: { slug: string; tone?: "white" | "gray" }) {
   const data = getIndustryMetrics(slug);
   if (!data) return null;
   return (
     // When the customer stories follow right under it, this much space sits between the two (Khalid, 11/11).
     <Section
       id="industry-metrics"
-      tone="gray"
+      tone={tone}
       className={cn(RESULTS_SECTION.stories && "pb-16 md:pb-20 lg:pb-24")}
       innerClassName="flex flex-col gap-10 md:gap-12"
     >

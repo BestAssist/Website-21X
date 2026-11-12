@@ -47,7 +47,8 @@ export type IndustryPage = {
     scenes: readonly Exchange[];
     closing: readonly [string, string];
   };
-  customers: { title: string; logos: readonly string[] | null };
+  /** hidden: the logo section stays off the page for now (Private and Public Education, Khalid 11/12). */
+  customers: { title: string; logos: readonly string[] | null; hidden?: boolean };
   useCases: {
     title: string;
     subtitle: string;
@@ -371,7 +372,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       ],
       closing: ["Every student.", "A clear next step."],
     },
-    customers: { title: "Institutions grow with", logos: null },
+    customers: { title: "Institutions grow with", logos: null, hidden: true },
     useCases: {
       title: "Built for every step to campus",
       subtitle: "From the first deadline question to a campus tour, 21X answers every applicant and family and books the next step.",

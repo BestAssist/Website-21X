@@ -57,10 +57,11 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
     <main className="design-21x max-w-full overflow-x-clip">
       <SiteHeader />
       <IndustryHero industry={industry} />
-      <IndustryMetrics slug={industry.slug} />
+      {/* Without the logo section the metrics row turns white, so it does not run into the grey use cases. */}
+      <IndustryMetrics slug={industry.slug} tone={industry.customers.hidden ? "white" : "gray"} />
       {/* Customer stories right under the metrics row, above the customer logos; real conversations follow the use cases. */}
       <ResultsSection title={industry.results.title} firstIndustry={industry.results.first} awardOnTop />
-      <IndustryLogos industry={industry} />
+      {industry.customers.hidden ? null : <IndustryLogos industry={industry} />}
       <UseCasesSection industry={industry} />
       <ConversationsSection industry={industry} />
       <IndustryStory industry={industry} />
