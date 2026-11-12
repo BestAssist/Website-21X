@@ -18,7 +18,7 @@ const USE_CASE_ICONS = [
 /**
  * Segment tabs with three use cases each, beside a live conversation over two photos.
  * Photo 1 is in front on the first two tabs; photo 2 crossfades to the front on the others.
- * On phones the tabs use short labels in smaller pills so all four sit on one line.
+ * On phones the tabs use short labels in smaller pills so they fit on one line (they scroll sideways if not).
  */
 export default function UseCasesSection({ industry }: { industry: IndustryPage }) {
   const { useCases } = industry;

@@ -150,7 +150,7 @@ export const INDUSTRY_METRICS: Record<string, IndustryMetrics> = {
     ],
   },
   universities: {
-    title: "Why every applicant conversation counts",
+    title: "Every campus relationship depends on a timely response",
     metrics: [
       {
         value: "44%",

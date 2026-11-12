@@ -23,7 +23,7 @@ export type StoryStyle = "tickets" | "road" | "passes" | "moments" | "notes";
 
 export type UseCaseTab = {
   label: string;
-  /** Shorter label for phones, so all four tabs fit on one line. */
+  /** Shorter label for phones, so the tabs fit on one line. */
   short?: string;
   items: readonly { title: string; text: string }[];
   card: Exchange;
@@ -59,7 +59,8 @@ export type IndustryPage = {
   story: { style: StoryStyle; title: string; subtitle: string; person: string; moments: readonly StoryMoment[]; route?: readonly string[] };
   results: { title: string; first: string | null };
   conversations: { title: string; subtitle: string; items: readonly { channel: Channel; title: string; text: string }[] };
-  cta: { subtitle: string };
+  /** title: the closing headline when the industry has its own; otherwise "See what 21X can do for your team". */
+  cta: { title?: string; subtitle: string };
 };
 
 export type Photo = { src: string; alt: string; position?: string };
@@ -361,8 +362,11 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
     icon: `${ICONS}/cap.svg`,
     menuText: "Guide students and families from the first question to enrollment.",
     hero: {
-      lines: ["Guide every applicant", "from inquiry to enrollment"],
-      subtitle: "Answer deadline, aid and admissions questions instantly, book advisor calls and campus tours, by voice, SMS and email.",
+      // Copy from here down is Khalid's (Figma comments, 11/12): the full campus relationship, from prospective
+      // students to alumni and donors.
+      lines: ["Turn every campus conversation", "into the next right action"],
+      subtitle:
+        "From prospective students and families to current students and alumni, 21X handles conversations across voice, SMS and email, then answers, follows up, schedules or routes each person to the right campus team.",
       video: video("universities"),
       scenes: [
         { channel: "SMS", ask: "When is the application deadline?", answer: "Deadline and checklist sent" },
@@ -374,46 +378,102 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
     },
     customers: { title: "Institutions grow with", logos: null, hidden: true },
     useCases: {
-      title: "Built for every step to campus",
-      subtitle: "From the first deadline question to a campus tour, 21X answers every applicant and family and books the next step.",
+      title: "Built for the full campus relationship",
+      subtitle:
+        "From a prospective student's first question to an alum's next opportunity to give back, 21X keeps conversations responsive, connected and moving toward a clear next step.",
       tabs: [
         {
-          label: "Applicants",
+          label: "Recruitment & admissions",
+          short: "Admissions",
           items: [
-            { title: "Instant answers on deadlines", text: "Applicants get deadlines and checklists the moment they ask, by text, voice or email." },
-            { title: "Advisor calls, booked", text: "21X books financial-aid and admissions calls on the advisor's calendar, so no question waits." },
-            { title: "Tours that fill up", text: "Campus tours and visit days are booked and confirmed, with reminders before the day." },
+            {
+              title: "Questions answered when they are asked",
+              text: "Prospective students and families get timely answers about programs, deadlines, requirements and next steps across voice, SMS and email.",
+            },
+            {
+              title: "Counselor conversations scheduled",
+              text: "When a question needs a person, 21X schedules time with the right admissions counselor or routes the conversation based on the institution's workflow.",
+            },
+            {
+              title: "Follow-up through enrollment",
+              text: "21X keeps important deadlines, missing steps and yield conversations moving so admitted students know what to do next.",
+            },
           ],
-          card: { channel: "SMS", ask: "When is the application deadline?", answer: "Deadline and checklist sent" },
+          card: { channel: "SMS", ask: "What is the application deadline?", answer: "Deadline and checklist sent" },
         },
         {
           label: "Financial aid",
           short: "Aid",
           items: [
-            { title: "Aid questions answered", text: "Families get clear answers on aid, scholarships and costs at any hour." },
-            { title: "Aid advisor calls booked", text: "21X books a call when a family needs a person." },
-            { title: "Forms on time", text: "Reminders keep FAFSA and aid documents on track." },
+            {
+              title: "Common aid questions answered",
+              text: "Families get clear, institution-approved information about aid, scholarships, costs and required documents.",
+            },
+            { title: "Aid appointments booked", text: "21X schedules time with a financial-aid advisor when a family needs guidance from a person." },
+            {
+              title: "Forms kept on track",
+              text: "Timely reminders help students and families stay on top of FAFSA steps and institution-specific documentation.",
+            },
           ],
-          card: { channel: "Email", ask: "Do I qualify for financial aid?", answer: "Aid advisor call · Monday" },
+          card: { channel: "Email", ask: "Do we need another aid document?", answer: "Checklist shared and advisor call booked" },
         },
         {
-          label: "Admissions",
+          label: "Student services",
+          short: "Services",
           items: [
-            { title: "Application status on request", text: "Applicants check their status and missing items without waiting." },
-            { title: "Admissions calls booked", text: "21X books a call with the right counselor." },
-            { title: "Yield follow-ups", text: "Admitted students get timely nudges to confirm their place." },
+            {
+              title: "Routine questions handled",
+              text: "Students can get timely answers about campus services, office hours and common processes without waiting for a team member to become available.",
+            },
+            {
+              title: "Appointments routed and scheduled",
+              text: "21X connects students with advising, student accounts or another appropriate campus office when the next step requires staff support.",
+            },
+            {
+              title: "Follow-up that closes the loop",
+              text: "Reminders and check-ins help keep service requests and scheduled appointments from going quiet.",
+            },
           ],
-          card: { channel: "Voice", ask: "Can I talk to someone in admissions?", answer: "Advisor call booked · Tomorrow" },
+          card: { channel: "Voice", ask: "I need to speak with an academic advisor.", answer: "Advising appointment booked for Thursday" },
         },
         {
           label: "Campus visits",
           short: "Visits",
           items: [
-            { title: "Tours booked in a message", text: "Students and families book campus tours by text or voice." },
-            { title: "Reminders before the visit", text: "21X sends directions and a reminder the day before." },
-            { title: "Follow-ups after the tour", text: "A quick check-in after the visit keeps the applicant moving." },
+            {
+              title: "Tours booked in a conversation",
+              text: "Students and families can find and schedule available campus tours through a natural voice, text or email conversation.",
+            },
+            { title: "Visitors prepared before arrival", text: "21X confirms the visit and shares institution-approved directions, timing and reminders." },
+            {
+              title: "Interest followed after the tour",
+              text: "A timely check-in answers follow-up questions and helps the prospective student take the next step.",
+            },
           ],
-          card: { channel: "SMS", ask: "Can we join a campus tour?", answer: "Campus tour booked · Friday" },
+          card: { channel: "SMS", ask: "Can we join a campus tour?", answer: "Campus tour booked for Friday" },
+        },
+        {
+          label: "Alumni & advancement",
+          short: "Alumni",
+          items: [
+            {
+              title: "Alumni relationships reactivated",
+              text: "21X helps alumni teams reconnect around reunions, events, volunteer opportunities, annual giving and institution priorities through timely, relevant outreach.",
+            },
+            {
+              title: "Giving interest routed to the right person",
+              text: "When an alumnus wants to discuss a program, fund or larger gift, 21X captures the interest and schedules a conversation with the appropriate development officer.",
+            },
+            {
+              title: "Campaign follow-up kept moving",
+              text: "21X follows up across voice, SMS and email, records the outcome and gives advancement teams a clear next action without replacing the human relationship at the center of giving.",
+            },
+          ],
+          card: {
+            channel: "Email",
+            ask: "I would like to learn more about supporting first-generation students.",
+            answer: "Development conversation booked for Tuesday",
+          },
         },
       ],
       photos: [
@@ -423,14 +483,15 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
     },
     story: {
       style: "notes",
-      title: "Every step to campus, checked off",
-      subtitle: "An applicant's story: deadline, financial aid, a real advisor and a campus tour, each one answered the moment they asked.",
+      title: "Every stage of the campus relationship, connected",
+      subtitle:
+        "One person can move from prospective student to graduate, alumnus, volunteer and donor. 21X helps campus teams keep each conversation responsive and carry the relationship toward the next useful action.",
       person: "Ava",
       moments: [
-        { label: "Application deadline", channel: "SMS", ask: "When is the application deadline?", answer: "Jan 15 · Checklist sent" },
-        { label: "Financial aid", channel: "Email", ask: "Do I qualify for financial aid?", answer: "Aid advisor call · Monday" },
-        { label: "Talk to admissions", channel: "Voice", ask: "Can I talk to someone in admissions?", answer: "Advisor call · Tomorrow" },
-        { label: "Campus tour", channel: "SMS", ask: "Can we join a campus tour?", answer: "Tour booked · Friday" },
+        { label: "Prospective student", channel: "SMS", ask: "When is the application due?", answer: "Deadline and checklist sent" },
+        { label: "Family", channel: "Email", ask: "Can we speak with financial aid?", answer: "Advisor call booked" },
+        { label: "Current student", channel: "Voice", ask: "I need help choosing classes.", answer: "Advising appointment scheduled" },
+        { label: "Prospective donor", channel: "SMS", ask: "Can I support the nursing program?", answer: "Development conversation booked" },
       ],
     },
     results: { title: "Results in education", first: "Universities" },
@@ -438,12 +499,20 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       title: "Hear 21X in real applicant conversations",
       subtitle: conversationsSubtitle("applicants and families"),
       items: [
-        { channel: "SMS", title: "Deadline reminder", text: "21X texts applicants before each deadline, answers their questions and sends the checklist." },
-        { channel: "Email", title: "Financial aid question", text: "A family asks about aid. 21X explains the options and books a call with an aid advisor." },
-        { channel: "Voice", title: "Admissions call", text: "An applicant calls admissions. 21X answers, checks the application status and books a follow-up." },
+        { channel: "SMS", title: "Deadline reminder", text: "21X reaches prospective students before a deadline, answers questions and shares the next step." },
+        { channel: "Voice", title: "Student-services request", text: "A student explains what they need. 21X answers, routes or schedules the appropriate campus support." },
+        {
+          channel: "Email",
+          title: "Alumni giving outreach",
+          text: "21X reconnects with an alum, learns which priorities matter and schedules a development conversation when interest is present.",
+        },
       ],
     },
-    cta: { subtitle: "Find out how 21X can turn more applicant conversations into applications, campus visits and enrollments." },
+    cta: {
+      title: "See what 21X can do across your campus",
+      subtitle:
+        "Explore how 21X can help your teams respond, follow up, schedule and route conversations across enrollment, student services, alumni engagement and advancement.",
+    },
   },
   {
     slug: "insurance",

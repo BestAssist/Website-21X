@@ -38,10 +38,10 @@ export async function generateMetadata({ params }: IndustryPageProps): Promise<M
 }
 
 /** Shows every "21X" in a line of copy as the green 21X mark. */
-function withMark(text: string) {
+function withMark(text: string, markClassName = "text-[1.1em]") {
   return text.split("21X").map((part, index) => (
     <Fragment key={index}>
-      {index > 0 ? <Mark21X className="text-[1.1em]" /> : null}
+      {index > 0 ? <Mark21X className={markClassName} /> : null}
       {part}
     </Fragment>
   ));
@@ -68,9 +68,13 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <ComplianceSection joined={false} />
       <ClosingCtaSection
         title={
-          <>
-            See what <Mark21X className="text-[1.1em] tracking-[-0.02em]" /> can do for your team
-          </>
+          industry.cta.title ? (
+            withMark(industry.cta.title, "text-[1.1em] tracking-[-0.02em]")
+          ) : (
+            <>
+              See what <Mark21X className="text-[1.1em] tracking-[-0.02em]" /> can do for your team
+            </>
+          )
         }
         subtitle={withMark(industry.cta.subtitle)}
       />
