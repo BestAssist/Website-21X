@@ -23,6 +23,32 @@ export const AUTH_PHONE_ALLOWED_COUNTRIES = [
 
 export const AUTH_PHONE_REGION_ERROR_MESSAGE = "This number is not in range.";
 
+const loadPhoneUtils = () => import("intl-tel-input/utils");
+
+/**
+ * The number in international form. intl-tel-input needs its utils for getNumber() and throws until
+ * they load, so fall back to the typed digits with the selected country's dial code (US and Canada:
+ * 10-digit national numbers).
+ */
+function readInternationalNumber(
+  iti: Iti,
+  input: HTMLInputElement | null,
+): string {
+  try {
+    const number = iti.getNumber();
+    if (number) return number;
+  } catch {
+    // Utils not loaded yet.
+  }
+  const typed = input?.value ?? "";
+  if (!typed || typed.trim().startsWith("+")) return typed;
+  const digits = typed.replace(/\D/g, "");
+  const dial = iti.getSelectedCountryData()?.dialCode;
+  if (!dial || (digits.startsWith(dial) && digits.length === 10 + dial.length))
+    return `+${digits}`;
+  return `+${dial}${digits}`;
+}
+
 /** When the number is complete and valid but the country is not US or Canada. */
 export function getAuthPhoneRegionError(fullNumber: string): string | null {
   const raw = (fullNumber ?? "").trim();
@@ -136,18 +162,23 @@ const AuthPhoneInput = forwardRef<HTMLInputElement, AuthPhoneInputProps>(
          */
         dropdownContainer:
           typeof document !== "undefined" ? document.body : undefined,
-        loadUtils: () => import("intl-tel-input/utils"),
+        loadUtils: loadPhoneUtils,
         containerClass: embedded
           ? "auth-phone-iti auth-phone-iti--embedded"
           : "auth-phone-iti",
       });
       itiRef.current = iti;
+      // intl-tel-input waits for the window "load" event before loading its utils, which slow third-party
+      // scripts can hold back for a long time; start loading them now so the number reads right away.
+      void intlTelInput.attachUtils(loadPhoneUtils)?.catch(() => {});
 
       const syncPhone = () => {
         const itiInstance = itiRef.current;
         if (!itiInstance) return;
-        const internationalNumber =
-          itiInstance.getNumber() || inputRef.current?.value || "";
+        const internationalNumber = readInternationalNumber(
+          itiInstance,
+          inputRef.current,
+        );
         const regionMsg = getAuthPhoneRegionError(internationalNumber);
         setRegionRestrictionError(regionMsg);
         onRegionRestrictionErrorRef.current?.(regionMsg);
@@ -308,8 +339,7 @@ const AuthPhoneInput = forwardRef<HTMLInputElement, AuthPhoneInputProps>(
         if (currentNumber !== value) {
           iti.setNumber(value);
         }
-        const next =
-          itiRef.current.getNumber() || inputRef.current?.value || "";
+        const next = readInternationalNumber(itiRef.current, inputRef.current);
         const regionMsg = getAuthPhoneRegionError(next);
         setRegionRestrictionError(regionMsg);
         onRegionRestrictionErrorRef.current?.(regionMsg);
