@@ -25,7 +25,6 @@ const INDUSTRY_LINKS: readonly NavLink[] = [
 const COMPANY_LINKS: readonly NavLink[] = [
   { label: "About", href: "/about" },
   { label: "News", href: "/news" },
-  { label: "Contact sales", href: SITE_LINKS.contact },
 ];
 
 export const HEADER_NAV: readonly NavGroup[] = [
@@ -34,13 +33,16 @@ export const HEADER_NAV: readonly NavGroup[] = [
   { label: "Product", href: "/product" },
   { label: "Pricing", href: "/pricing" },
   { label: "Industries", links: INDUSTRY_LINKS },
-  { label: "Customers", href: "/#customer-stories" },
+  // The customer stories move to the News page, so no Customers link (Khalid, 11/11).
   { label: "Company", links: COMPANY_LINKS },
+  // Contact Sales on its own, not under Company (Khalid, 11/11).
+  { label: "Contact Sales", href: SITE_LINKS.contact },
 ];
 
 export const HEADER_ACTIONS = {
   signIn: { label: "Sign in", href: SITE_LINKS.signIn },
-  talk: { label: "Talk to us", href: SITE_LINKS.contact },
+  // The featured button goes to the live demo page (Khalid, 11/11).
+  talk: { label: "Live demo", href: SITE_LINKS.liveCall },
 };
 
 export const FOOTER = {
@@ -60,10 +62,6 @@ export const FOOTER = {
         { label: "Private Aviation", href: getIndustryHref("aviation") },
         { label: "Mortgage & Real Estate", href: getIndustryHref("mortgage") },
       ],
-    },
-    {
-      title: "Customers",
-      links: [{ label: "Customer stories", href: "/#customer-stories" }],
     },
     {
       title: "Company",

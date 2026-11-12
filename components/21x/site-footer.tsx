@@ -50,7 +50,7 @@ export default function SiteFooter() {
             </ul>
           </div>
 
-          <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:flex lg:justify-between">
+          <div className="grid flex-1 grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:flex lg:justify-between">
             {FOOTER.columns.map((column) => (
               <div key={column.title} className="flex flex-col gap-3">
                 <p className="text-body-sm text-primary font-semibold">
