@@ -34,6 +34,51 @@
   transform: translateX(-48px) scale(0.98);
 }
 
+/* Insurance: the life line flows to the right, one wavelength per loop, and each shield rides the wave under it. */
+@keyframes life-flow {
+  to {
+    transform: translateX(584px);
+  }
+}
+
+.life-flow {
+  animation: life-flow 9s linear infinite;
+}
+
+@keyframes shield-ride {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-12px);
+  }
+  75% {
+    transform: translateY(12px);
+  }
+}
+
+.shield-ride {
+  animation: shield-ride 9s ease-in-out infinite;
+}
+
+/* Universities: the notes peel on, and each note keeps a peeled bottom-right corner. */
+.rv-peel {
+  transform: translateY(40px) rotate(6deg) scale(0.94);
+  transform-origin: 100% 0;
+}
+
+.paper-note {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 38px), calc(100% - 38px) 100%, 0 100%);
+  border-radius: 6px 6px 0 6px;
+}
+
+.paper-flap {
+  background: linear-gradient(315deg, #cfd5dd 0%, #e9edf2 45%, #ffffff 100%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  box-shadow: -2px -2px 6px rgba(29, 36, 56, 0.12);
+}
+
 /* Sports: the floodlights breathe and a soft band of light drifts across the pitch. */
 @keyframes flood {
   0%,
@@ -89,7 +134,10 @@
   .uc-in,
   .flood,
   .pitch-sweep,
-  .sky-twinkle {
+  .sky-twinkle,
+  .tag-sway,
+  .life-flow,
+  .shield-ride {
     animation: none !important;
   }
 

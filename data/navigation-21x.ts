@@ -20,6 +20,8 @@ const INDUSTRY_LINKS: readonly NavLink[] = [
   { label: "Sports", href: getIndustryHref("sports") },
   { label: "Private Aviation", href: getIndustryHref("aviation") },
   { label: "Mortgage and Real Estate Services", href: getIndustryHref("mortgage") },
+  { label: "Private and Public Education", href: getIndustryHref("universities") },
+  { label: "Insurance", href: getIndustryHref("insurance") },
 ];
 
 const COMPANY_LINKS: readonly NavLink[] = [
@@ -61,6 +63,8 @@ export const FOOTER = {
         { label: "Sports", href: getIndustryHref("sports") },
         { label: "Private Aviation", href: getIndustryHref("aviation") },
         { label: "Mortgage & Real Estate", href: getIndustryHref("mortgage") },
+        { label: "Education", href: getIndustryHref("universities") },
+        { label: "Insurance", href: getIndustryHref("insurance") },
       ],
     },
     {

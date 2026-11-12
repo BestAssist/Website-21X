@@ -39,11 +39,12 @@ function LogoSet({ logos, copy }: { logos: readonly CustomerLogo[]; copy: number
   ));
 }
 
-export default function CustomersSection() {
+/** The homepage logo rows; industry pages without their own logos pass their own title. */
+export default function CustomersSection({ title = "Leading brands grow with" }: { title?: string }) {
   return (
     <Section id="customers" innerClassName="flex flex-col items-center gap-10 md:gap-12 lg:gap-14">
       <h2 className={cn(TITLE_SECTION, "md:text-h3 text-primary text-center")}>
-        Leading brands grow with <Mark21X className="text-[1.11em] tracking-[-0.02em]" />
+        {title} <Mark21X className="text-[1.11em] tracking-[-0.02em]" />
       </h2>
 
       {/* The rows flow inside the content frame and fade in and out at its edges; a row pauses under the pointer. */}

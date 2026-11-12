@@ -19,7 +19,7 @@ export type StoryMoment = Exchange & {
   detail?: string;
 };
 
-export type StoryStyle = "tickets" | "road" | "passes" | "tags" | "moments" | "notes";
+export type StoryStyle = "tickets" | "road" | "passes" | "moments" | "notes";
 
 export type UseCaseTab = {
   label: string;
@@ -81,7 +81,8 @@ const photo = (slug: string, n: 1 | 2, alt: string, position?: string): Photo =>
 const conversationsSubtitle = (audience: string) =>
   `Calls and messages the way your ${audience} would have them: natural, quick and always ending in a clear next step.`;
 
-// The order of Khalid's list (11/11).
+// The order of Khalid's list (11/11): Sports, Private Aviation, Mortgage and Real Estate Services, Private and Public
+// Education, Home Services (being built) and Insurance.
 export const INDUSTRY_PAGES: readonly IndustryPage[] = [
   {
     slug: "sports",
@@ -349,6 +350,186 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       ],
     },
     cta: { subtitle: "Find out how 21X can turn more borrower and homeowner conversations into booked calls, closed loans and repeat business." },
+  },
+  {
+    slug: "universities",
+    // Private and public schools, colleges and universities (Khalid, 11/11). The hero keeps the product name,
+    // "21X Campus" (11/10).
+    name: "Private and Public Education",
+    short: "Campus",
+    icon: `${ICONS}/cap.svg`,
+    menuText: "Guide students and families from the first question to enrollment.",
+    hero: {
+      lines: ["Guide every applicant", "from inquiry to enrollment"],
+      subtitle: "Answer deadline, aid and admissions questions instantly, book advisor calls and campus tours, by voice, SMS and email.",
+      video: video("universities"),
+      scenes: [
+        { channel: "SMS", ask: "When is the application deadline?", answer: "Deadline and checklist sent" },
+        { channel: "Email", ask: "Do I qualify for financial aid?", answer: "Aid advisor call · Monday" },
+        { channel: "Voice", ask: "Can I talk to someone in admissions?", answer: "Advisor call booked · Tomorrow" },
+        { channel: "SMS", ask: "Can we join a campus tour?", answer: "Campus tour booked · Friday" },
+      ],
+      closing: ["Every student.", "A clear next step."],
+    },
+    customers: { title: "Institutions grow with", logos: null },
+    useCases: {
+      title: "Built for every step to campus",
+      subtitle: "From the first deadline question to a campus tour, 21X answers every applicant and family and books the next step.",
+      tabs: [
+        {
+          label: "Applicants",
+          items: [
+            { title: "Instant answers on deadlines", text: "Applicants get deadlines and checklists the moment they ask, by text, voice or email." },
+            { title: "Advisor calls, booked", text: "21X books financial-aid and admissions calls on the advisor's calendar, so no question waits." },
+            { title: "Tours that fill up", text: "Campus tours and visit days are booked and confirmed, with reminders before the day." },
+          ],
+          card: { channel: "SMS", ask: "When is the application deadline?", answer: "Deadline and checklist sent" },
+        },
+        {
+          label: "Financial aid",
+          short: "Aid",
+          items: [
+            { title: "Aid questions answered", text: "Families get clear answers on aid, scholarships and costs at any hour." },
+            { title: "Aid advisor calls booked", text: "21X books a call when a family needs a person." },
+            { title: "Forms on time", text: "Reminders keep FAFSA and aid documents on track." },
+          ],
+          card: { channel: "Email", ask: "Do I qualify for financial aid?", answer: "Aid advisor call · Monday" },
+        },
+        {
+          label: "Admissions",
+          items: [
+            { title: "Application status on request", text: "Applicants check their status and missing items without waiting." },
+            { title: "Admissions calls booked", text: "21X books a call with the right counselor." },
+            { title: "Yield follow-ups", text: "Admitted students get timely nudges to confirm their place." },
+          ],
+          card: { channel: "Voice", ask: "Can I talk to someone in admissions?", answer: "Advisor call booked · Tomorrow" },
+        },
+        {
+          label: "Campus visits",
+          short: "Visits",
+          items: [
+            { title: "Tours booked in a message", text: "Students and families book campus tours by text or voice." },
+            { title: "Reminders before the visit", text: "21X sends directions and a reminder the day before." },
+            { title: "Follow-ups after the tour", text: "A quick check-in after the visit keeps the applicant moving." },
+          ],
+          card: { channel: "SMS", ask: "Can we join a campus tour?", answer: "Campus tour booked · Friday" },
+        },
+      ],
+      photos: [
+        photo("universities", 1, "Two women talking on a sunny, tree-lined path"),
+        photo("universities", 2, "Two students under sunny trees looking at a notebook", "0% 50%"),
+      ],
+    },
+    story: {
+      style: "notes",
+      title: "Every step to campus, checked off",
+      subtitle: "An applicant's story: deadline, financial aid, a real advisor and a campus tour, each one answered the moment they asked.",
+      person: "Ava",
+      moments: [
+        { label: "Application deadline", channel: "SMS", ask: "When is the application deadline?", answer: "Jan 15 · Checklist sent" },
+        { label: "Financial aid", channel: "Email", ask: "Do I qualify for financial aid?", answer: "Aid advisor call · Monday" },
+        { label: "Talk to admissions", channel: "Voice", ask: "Can I talk to someone in admissions?", answer: "Advisor call · Tomorrow" },
+        { label: "Campus tour", channel: "SMS", ask: "Can we join a campus tour?", answer: "Tour booked · Friday" },
+      ],
+    },
+    results: { title: "Results in education", first: "Universities" },
+    conversations: {
+      title: "Hear 21X in real applicant conversations",
+      subtitle: conversationsSubtitle("applicants and families"),
+      items: [
+        { channel: "SMS", title: "Deadline reminder", text: "21X texts applicants before each deadline, answers their questions and sends the checklist." },
+        { channel: "Email", title: "Financial aid question", text: "A family asks about aid. 21X explains the options and books a call with an aid advisor." },
+        { channel: "Voice", title: "Admissions call", text: "An applicant calls admissions. 21X answers, checks the application status and books a follow-up." },
+      ],
+    },
+    cta: { subtitle: "Find out how 21X can turn more applicant conversations into applications, campus visits and enrollments." },
+  },
+  {
+    slug: "insurance",
+    name: "Insurance",
+    icon: `${ICONS}/shield.svg`,
+    // For insurance companies, life insurance included (Khalid, 11/11).
+    menuText: "Quote, renew and update policies, from auto and home to life insurance.",
+    hero: {
+      lines: ["Be there for every policyholder,", "at every turn"],
+      subtitle: "Quote, update policies and start claims the moment customers ask, with AI that answers and follows up by voice, SMS and email.",
+      video: video("insurance"),
+      scenes: [
+        { channel: "SMS", ask: "Can I add my new car to my policy?", answer: "Policy updated · Confirmation sent" },
+        { channel: "Voice", ask: "Am I covered for a rental?", answer: "Coverage confirmed · Details sent" },
+        { channel: "Voice", ask: "Can I talk to my agent?", answer: "Agent call · Today, 4 PM" },
+        { channel: "SMS", ask: "How do I start a claim for my fence?", answer: "Claim opened · Adjuster booked" },
+      ],
+      closing: ["Every policyholder.", "A clear next step."],
+    },
+    customers: { title: "Insurers and agencies grow with", logos: ["Mutual of Omaha", "Ethos", "QuinStreet"] },
+    useCases: {
+      title: "Built for every moment that matters",
+      subtitle: "From the first quote to a claim after a storm, 21X answers every policyholder and gets the next step done.",
+      tabs: [
+        {
+          label: "Quotes",
+          items: [
+            { title: "Instant quotes and coverage answers", text: "Customers get clear coverage answers and quotes the moment they ask, at any hour." },
+            { title: "Policy changes in one conversation", text: "New cars, drivers and addresses are updated and confirmed without a call back." },
+            { title: "Claims started right away", text: "21X opens the claim, gathers the details and books the adjuster." },
+          ],
+          card: { channel: "SMS", ask: "Can I add my new car to my policy?", answer: "Policy updated · Confirmation sent" },
+        },
+        {
+          label: "Policy changes",
+          short: "Policies",
+          items: [
+            { title: "New cars and drivers added", text: "Customers update their policy by text and get the new card right away." },
+            { title: "Address and coverage updates", text: "Moves and coverage changes are confirmed in one conversation." },
+            { title: "Renewals without the paperwork", text: "21X reminds customers before renewal and answers their questions." },
+          ],
+          card: { channel: "Voice", ask: "Am I covered for a rental?", answer: "Coverage confirmed · Details sent" },
+        },
+        {
+          label: "Agents",
+          items: [
+            { title: "Warm handoffs to agents", text: "When a customer wants a person, 21X books the agent with full context." },
+            { title: "Leads qualified before the call", text: "Agents start every call knowing what the customer needs." },
+            { title: "Follow-ups that close", text: "Quotes get timely follow-ups until the customer decides." },
+          ],
+          card: { channel: "Voice", ask: "Can I talk to my agent?", answer: "Agent call · Today, 4 PM" },
+        },
+        {
+          label: "Claims",
+          items: [
+            { title: "First notice of loss, any hour", text: "21X opens the claim and gathers the details the moment it happens." },
+            { title: "Adjusters booked fast", text: "Inspections are scheduled and confirmed with the customer." },
+            { title: "Status updates without the wait", text: "Customers hear about progress without calling in." },
+          ],
+          card: { channel: "SMS", ask: "How do I start a claim for my fence?", answer: "Claim opened · Adjuster booked" },
+        },
+      ],
+      photos: [photo("insurance", 1, "A man relaxing on a white sofa in a bright loft, on a call"), photo("insurance", 2, "A couple on a sofa by a bright window while she takes a call")],
+    },
+    story: {
+      style: "moments",
+      title: "Covered at every turn of life",
+      subtitle: "A policyholder story: a new car, a rental, a real person on the line and a claim after a storm, each one handled in a single conversation.",
+      person: "Sam",
+      moments: [
+        { label: "A new car", channel: "SMS", ask: "Can I add my new car to my policy?", answer: "Policy updated · Confirmation sent" },
+        { label: "On the road", channel: "Voice", ask: "Am I covered for a rental this weekend?", answer: "Covered · Details sent" },
+        { label: "A real person", channel: "Voice", ask: "Can I talk to my agent?", answer: "Agent call · Today, 4 PM" },
+        { label: "After the storm", channel: "SMS", ask: "How do I start a claim for my fence?", answer: "Claim opened · Adjuster booked" },
+      ],
+    },
+    results: { title: "Results in insurance", first: null },
+    conversations: {
+      title: "Hear 21X in real policyholder conversations",
+      subtitle: conversationsSubtitle("policyholders"),
+      items: [
+        { channel: "SMS", title: "Adding a new car", text: "A customer texts about a new car. 21X adds it to the policy and sends the updated card." },
+        { channel: "Voice", title: "Rental coverage question", text: "A caller asks if a rental is covered. 21X checks the policy and sends the details." },
+        { channel: "Voice", title: "Claim after a storm", text: "A homeowner calls about fence damage. 21X opens the claim and books the adjuster." },
+      ],
+    },
+    cta: { subtitle: "Find out how 21X can turn more policyholder conversations into new policies, renewals and loyal customers." },
   },
 ];
 

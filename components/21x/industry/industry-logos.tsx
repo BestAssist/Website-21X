@@ -28,7 +28,7 @@ function Logo({ logo, repeat = false }: { logo: CustomerLogo; repeat?: boolean }
 /** The industry's own customers; industries without their own logos yet show the homepage rows. */
 export default function IndustryLogos({ industry }: { industry: IndustryPage }) {
   const names = industry.customers.logos;
-  if (!names) return <CustomersSection />;
+  if (!names) return <CustomersSection title={industry.customers.title} />;
   const logos = names.map((name) => CUSTOMER_LOGOS.find((logo) => logo.name === name)).filter((logo): logo is CustomerLogo => Boolean(logo));
   const flow = logos.length >= FLOW_FROM;
 

@@ -15,4 +15,6 @@ export const STORY_BACKGROUNDS: Record<string, StoryBackground> = {
   sports: { color: "bg-[#0c3d2b]" },
   mortgage: drawn("mortgage", "bg-[#072a35]"),
   aviation: drawn("aviation", "bg-[#132245]"),
+  insurance: drawn("insurance", "bg-[#1f2352]"),
+  universities: drawn("universities", "bg-[#42202b]"),
 };
