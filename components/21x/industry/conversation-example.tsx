@@ -1,9 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { ConversationExample } from "@/data/industries-21x";
 
-/** "Watch the RCS example": opens the recorded phone conversation in a portrait player over the page. */
+/**
+ * "Watch the RCS example": opens the recorded phone conversation in a portrait player over the page.
+ * The player is rendered on <body>, not inside the card: the card lifts and scales on hover, and a transformed parent
+ * would pin the fixed overlay to the card (it jumped with every mouse move and was cut off by the next section).
+ */
 export function ConversationExampleButton({ example }: { example: ConversationExample }) {
   const [open, setOpen] = useState(false);
 
@@ -32,39 +37,42 @@ export function ConversationExampleButton({ example }: { example: ConversationEx
         </span>
         {example.label}
       </button>
-      {open ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={example.label}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0d111c]/80 p-4 md:p-10"
-          onClick={() => setOpen(false)}
-        >
-          <div className="relative" onClick={(event) => event.stopPropagation()}>
-            <button
-              type="button"
+      {open
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={example.label}
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0d111c]/80 p-4 md:p-10"
               onClick={() => setOpen(false)}
-              aria-label="Close video"
-              className="absolute -top-11 right-0 cursor-pointer rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </button>
-            {/* The recording is a phone screen: it keeps its own shape, as tall as the window allows. It has no sound, so it is
-                muted, which lets it start on its own in every browser. */}
-            <video
-              src={example.video}
-              poster={example.poster}
-              controls
-              autoPlay
-              muted
-              playsInline
-              className="max-h-[calc(100dvh-6rem)] w-auto max-w-[calc(100vw-2rem)] rounded-3xl bg-[#eef0f4]"
-            />
-          </div>
-        </div>
-      ) : null}
+              <div className="relative" onClick={(event) => event.stopPropagation()}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close video"
+                  className="absolute -top-11 right-0 cursor-pointer rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+                    <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                  </svg>
+                </button>
+                {/* The recording is a phone screen: it keeps its own shape, as tall as the window allows. It has no sound, so
+                    it is muted, which lets it start on its own in every browser. */}
+                <video
+                  src={example.video}
+                  poster={example.poster}
+                  controls
+                  autoPlay
+                  muted
+                  playsInline
+                  className="max-h-[calc(100dvh-6rem)] w-auto max-w-[calc(100vw-2rem)] rounded-3xl bg-[#eef0f4]"
+                />
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }
