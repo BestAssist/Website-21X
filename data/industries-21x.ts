@@ -193,7 +193,13 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
           text: "A fan texts about better seats. 21X offers club seats, holds them and sends the upgrade link in seconds.",
           link: false,
         },
-        { channel: "RCS", title: "Lapsed fan win-back", text: "Rich messages with seat maps and offers bring back fans who haven't been to a game this season." },
+        {
+          channel: "RCS",
+          title: "Lapsed fan win-back",
+          text: "Rich messages with seat maps and offers bring back fans who haven't been to a game this season.",
+          // Khalid's Detroit Lions game-day RCS demo (11/12).
+          example: { video: "/videos/21x-rcs-example-sports.mp4", poster: `${ASSETS}/industries/sports/rcs-example-poster.jpg`, label: "Watch the RCS example" },
+        },
       ],
     },
     cta: { subtitle: "Find out how 21X can turn more fan conversations into ticket sales, renewals and partnerships." },
@@ -282,7 +288,13 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       subtitle: conversationsSubtitle("clients and passengers"),
       items: [
         { channel: "Voice", title: "Charter request", text: "A client calls for a jet on Friday. 21X checks aircraft, sends a quote and confirms the trip." },
-        { channel: "SMS", title: "Ground services", text: "21X confirms fuel, catering and a car with the FBO and texts the client when everything is set." },
+        {
+          channel: "RCS",
+          title: "Ground services",
+          text: "21X confirms fuel, catering and a car with the FBO and texts the client when everything is set.",
+          // Khalid's FBO RCS demo (11/12): ramp, fuel and a rental car booked with Susquehanna Jet Center.
+          example: { video: "/videos/21x-rcs-example-aviation.mp4", poster: `${ASSETS}/industries/aviation/rcs-example-poster.jpg`, label: "Watch the RCS example" },
+        },
         { channel: "Voice", title: "Passenger change", text: "A late extra passenger is added, the manifest is updated and everyone gets the new details." },
       ],
     },

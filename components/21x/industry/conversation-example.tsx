@@ -51,14 +51,16 @@ export function ConversationExampleButton({ example }: { example: ConversationEx
                 <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </button>
-            {/* The recording is a phone screen: it keeps its own shape, as tall as the window allows. */}
+            {/* The recording is a phone screen: it keeps its own shape, as tall as the window allows. It has no sound, so it is
+                muted, which lets it start on its own in every browser. */}
             <video
               src={example.video}
               poster={example.poster}
               controls
               autoPlay
+              muted
               playsInline
-              className="max-h-[calc(100dvh-6rem)] w-auto max-w-[calc(100vw-2rem)] rounded-[28px] bg-black"
+              className="max-h-[calc(100dvh-6rem)] w-auto max-w-[calc(100vw-2rem)] rounded-3xl bg-[#eef0f4]"
             />
           </div>
         </div>
