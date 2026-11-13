@@ -29,6 +29,9 @@ export type UseCaseTab = {
   card: Exchange;
 };
 
+/** A screen recording of a real conversation (Khalid's RCS demos, 11/12), opened from its card. */
+export type ConversationExample = { video: string; poster: string; label: string };
+
 export type IndustryPage = {
   slug: string;
   name: string;
@@ -47,8 +50,11 @@ export type IndustryPage = {
     scenes: readonly Exchange[];
     closing: readonly [string, string];
   };
-  /** hidden: the logo section stays off the page for now (Private and Public Education, Khalid 11/12). */
-  customers: { title: string; logos: readonly string[] | null; hidden?: boolean };
+  /**
+   * hidden: the logo section stays off the page for now (Private and Public Education, Khalid 11/12).
+   * mark: false when the title does not end with the 21X mark (Insurance, Khalid 11/12).
+   */
+  customers: { title: string; logos: readonly string[] | null; hidden?: boolean; mark?: boolean };
   useCases: {
     title: string;
     subtitle: string;
@@ -58,7 +64,18 @@ export type IndustryPage = {
   };
   story: { style: StoryStyle; title: string; subtitle: string; person: string; moments: readonly StoryMoment[]; route?: readonly string[] };
   results: { title: string; first: string | null };
-  conversations: { title: string; subtitle: string; items: readonly { channel: Channel; title: string; text: string }[] };
+  /**
+   * hidden: the section stays off the page for now (Insurance, until there are real conversations; Khalid 11/12).
+   * Per card, link: false drops "Hear a live AI call"; example: a recorded conversation shown on the card.
+   */
+  conversations: {
+    title: string;
+    subtitle: string;
+    hidden?: boolean;
+    items: readonly { channel: Channel; title: string; text: string; link?: boolean; example?: ConversationExample }[];
+  };
+  /** The security section title when the industry has its own; otherwise the homepage title. */
+  security?: { title: string };
   /** title: the closing headline when the industry has its own; otherwise "See what 21X can do for your team". */
   cta: { title?: string; subtitle: string };
 };
@@ -166,11 +183,16 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
     },
     results: { title: "Results in sports", first: "Sports" },
     conversations: {
-      title: "Hear 21X in real fan conversations",
+      title: "Experience 21X in real fan conversations",
       subtitle: conversationsSubtitle("fans"),
       items: [
         { channel: "Voice", title: "Season ticket renewal", text: "21X calls members before renewal day, answers questions about seats and payment plans, and renews them on the call." },
-        { channel: "SMS", title: "Game-day upgrade", text: "A fan texts about better seats. 21X offers club seats, holds them and sends the upgrade link in seconds." },
+        {
+          channel: "SMS",
+          title: "Game-day upgrade",
+          text: "A fan texts about better seats. 21X offers club seats, holds them and sends the upgrade link in seconds.",
+          link: false,
+        },
         { channel: "RCS", title: "Lapsed fan win-back", text: "Rich messages with seat maps and offers bring back fans who haven't been to a game this season." },
       ],
     },
@@ -522,84 +544,109 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
     menuText: "Quote, renew and update policies, from auto and home to life insurance.",
     hero: {
       lines: ["Be there for every policyholder,", "at every turn"],
-      subtitle: "Quote, update policies and start claims the moment customers ask, with AI that answers and follows up by voice, SMS and email.",
+      // Copy from here down is Khalid's (Figma comments, 11/12); the live cards use his story exchanges.
+      subtitle:
+        "From a first quote to a claim after a storm, 21X handles routine conversations across voice, SMS, and email, gathers the right information, and moves each customer toward the next step.",
       video: video("insurance"),
       scenes: [
-        { channel: "SMS", ask: "Can I add my new car to my policy?", answer: "Policy updated · Confirmation sent" },
-        { channel: "Voice", ask: "Am I covered for a rental?", answer: "Coverage confirmed · Details sent" },
-        { channel: "Voice", ask: "Can I talk to my agent?", answer: "Agent call · Today, 4 PM" },
-        { channel: "SMS", ask: "How do I start a claim for my fence?", answer: "Claim opened · Adjuster booked" },
+        { channel: "SMS", ask: "I need to add a car to my policy.", answer: "Request captured · Required details collected" },
+        { channel: "Voice", ask: "Am I covered for a rental?", answer: "Approved answer provided · Next step confirmed" },
+        { channel: "Voice", ask: "Can I speak with my agent?", answer: "Call scheduled · Context attached" },
+        { channel: "SMS", ask: "A storm damaged my fence.", answer: "Loss details collected · Claims workflow initiated" },
       ],
       closing: ["Every policyholder.", "A clear next step."],
     },
-    customers: { title: "Insurers and agencies grow with", logos: ["Mutual of Omaha", "Ethos", "QuinStreet"] },
+    customers: { title: "Trusted by insurance and financial services teams", logos: ["Mutual of Omaha", "Ethos", "QuinStreet"], mark: false },
     useCases: {
-      title: "Built for every moment that matters",
-      subtitle: "From the first quote to a claim after a storm, 21X answers every policyholder and gets the next step done.",
+      title: "Built for the conversations insurance teams handle every day",
+      subtitle:
+        "From quote follow-up to policy service and claims intake, 21X keeps context moving across voice, SMS, and email and brings in a licensed professional when judgment or expertise is required.",
       tabs: [
         {
-          label: "Quotes",
+          label: "Sales and quotes",
+          short: "Quotes",
           items: [
-            { title: "Instant quotes and coverage answers", text: "Customers get clear coverage answers and quotes the moment they ask, at any hour." },
-            { title: "Policy changes in one conversation", text: "New cars, drivers and addresses are updated and confirmed without a call back." },
-            { title: "Claims started right away", text: "21X opens the claim, gathers the details and books the adjuster." },
+            { title: "Instant quote follow-up", text: "Respond as soon as a prospect asks and continue follow-up across voice, SMS, and email." },
+            {
+              title: "Coverage needs captured",
+              text: "Ask the right questions, capture intent and timing, and prepare the licensed agent for the conversation.",
+            },
+            { title: "Appointments that keep moving", text: "Schedule callbacks and route ready prospects to the right person." },
           ],
-          card: { channel: "SMS", ask: "Can I add my new car to my policy?", answer: "Policy updated · Confirmation sent" },
+          card: { channel: "Voice", ask: "Am I covered for a rental?", answer: "Approved answer provided · Next step confirmed" },
         },
         {
-          label: "Policy changes",
-          short: "Policies",
+          label: "Policy service",
+          short: "Service",
           items: [
-            { title: "New cars and drivers added", text: "Customers update their policy by text and get the new card right away." },
-            { title: "Address and coverage updates", text: "Moves and coverage changes are confirmed in one conversation." },
-            { title: "Renewals without the paperwork", text: "21X reminds customers before renewal and answers their questions." },
+            {
+              title: "Vehicle and driver change requests",
+              text: "Collect the required details, initiate the connected policy workflow, and send confirmation when the change is complete.",
+            },
+            {
+              title: "Address and coverage change requests",
+              text: "Answer routine questions, capture the requested change, and route it for review when needed.",
+            },
+            { title: "Renewal support", text: "Send proactive reminders, answer common questions, and involve a licensed agent when needed." },
           ],
-          card: { channel: "Voice", ask: "Am I covered for a rental?", answer: "Coverage confirmed · Details sent" },
+          card: { channel: "SMS", ask: "I need to add a car to my policy.", answer: "Request captured · Required details collected" },
         },
         {
-          label: "Agents",
+          label: "Licensed agent handoffs",
+          short: "Agents",
           items: [
-            { title: "Warm handoffs to agents", text: "When a customer wants a person, 21X books the agent with full context." },
-            { title: "Leads qualified before the call", text: "Agents start every call knowing what the customer needs." },
-            { title: "Follow-ups that close", text: "Quotes get timely follow-ups until the customer decides." },
+            { title: "Warm handoffs to licensed agents", text: "Transfer or schedule the conversation with the customer's needs and context attached." },
+            { title: "Qualified before the call", text: "Capture intent, coverage needs, and timing before a licensed agent connects." },
+            {
+              title: "Follow-up without gaps",
+              text: "Continue configured outreach until the prospect responds, opts out, or is ready for a licensed agent.",
+            },
           ],
-          card: { channel: "Voice", ask: "Can I talk to my agent?", answer: "Agent call · Today, 4 PM" },
+          card: { channel: "Voice", ask: "Can I speak with my agent?", answer: "Call scheduled · Context attached" },
         },
         {
-          label: "Claims",
+          label: "Claims intake",
+          short: "Claims",
           items: [
-            { title: "First notice of loss, any hour", text: "21X opens the claim and gathers the details the moment it happens." },
-            { title: "Adjusters booked fast", text: "Inspections are scheduled and confirmed with the customer." },
-            { title: "Status updates without the wait", text: "Customers hear about progress without calling in." },
+            { title: "First notice of loss, any hour", text: "Gather incident details immediately and initiate the appropriate claims workflow." },
+            { title: "Inspection scheduling", text: "Offer available times and confirm the appointment through connected workflows." },
+            { title: "Proactive status updates", text: "Keep claimants informed without requiring another inbound call." },
           ],
-          card: { channel: "SMS", ask: "How do I start a claim for my fence?", answer: "Claim opened · Adjuster booked" },
+          card: { channel: "SMS", ask: "A storm damaged my fence.", answer: "Loss details collected · Claims workflow initiated" },
         },
       ],
       photos: [photo("insurance", 1, "A man relaxing on a white sofa in a bright loft, on a call"), photo("insurance", 2, "A couple on a sofa by a bright window while she takes a call")],
     },
     story: {
       style: "moments",
-      title: "Covered at every turn of life",
-      subtitle: "A policyholder story: a new car, a rental, a real person on the line and a claim after a storm, each one handled in a single conversation.",
+      title: "One connected conversation from policy change to claim",
+      subtitle:
+        "21X carries context forward as customer needs change, keeping routine requests moving and involving your team at the right moment.",
       person: "Sam",
       moments: [
-        { label: "A new car", channel: "SMS", ask: "Can I add my new car to my policy?", answer: "Policy updated · Confirmation sent" },
-        { label: "On the road", channel: "Voice", ask: "Am I covered for a rental this weekend?", answer: "Covered · Details sent" },
-        { label: "A real person", channel: "Voice", ask: "Can I talk to my agent?", answer: "Agent call · Today, 4 PM" },
-        { label: "After the storm", channel: "SMS", ask: "How do I start a claim for my fence?", answer: "Claim opened · Adjuster booked" },
+        { label: "Policy change", channel: "SMS", ask: "I need to add a car to my policy.", answer: "Request captured · Required details collected" },
+        { label: "Coverage question", channel: "Voice", ask: "Am I covered for a rental?", answer: "Approved answer provided · Next step confirmed" },
+        { label: "Licensed agent handoff", channel: "Voice", ask: "Can I speak with my agent?", answer: "Call scheduled · Context attached" },
+        { label: "Claim intake", channel: "SMS", ask: "A storm damaged my fence.", answer: "Loss details collected · Claims workflow initiated" },
       ],
     },
     results: { title: "Results in insurance", first: null },
     conversations: {
       title: "Hear 21X in real policyholder conversations",
       subtitle: conversationsSubtitle("policyholders"),
+      hidden: true,
       items: [
         { channel: "SMS", title: "Adding a new car", text: "A customer texts about a new car. 21X adds it to the policy and sends the updated card." },
         { channel: "Voice", title: "Rental coverage question", text: "A caller asks if a rental is covered. 21X checks the policy and sends the details." },
         { channel: "Voice", title: "Claim after a storm", text: "A homeowner calls about fence damage. 21X opens the claim and books the adjuster." },
       ],
     },
-    cta: { subtitle: "Find out how 21X can turn more policyholder conversations into new policies, renewals and loyal customers." },
+    security: { title: "Security and governance built for enterprise review" },
+    cta: {
+      title: "See what 21X can do for your insurance team",
+      subtitle:
+        "Explore how 21X can support quote follow-up, policy service, claims intake, and licensed agent handoffs across voice, SMS, and email.",
+    },
   },
 ];
 

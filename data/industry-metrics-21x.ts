@@ -121,7 +121,7 @@ export const INDUSTRY_METRICS: Record<string, IndustryMetrics> = {
     ],
   },
   insurance: {
-    title: "Why every policyholder conversation counts",
+    title: "Insurance customers expect answers now",
     metrics: [
       {
         value: "57%",

@@ -4,8 +4,12 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "../reveal";
 import { ButtonLink, CARD_HOVER, Section, SectionHeader } from "../ui";
 import { ChannelIcon } from "./chat";
+import { ConversationExampleButton } from "./conversation-example";
 
-/** Three real scenarios for the industry, each with its channel and a link to hear a live AI call. */
+/**
+ * Three real scenarios for the industry, each with its channel and a link to hear a live AI call; a card with a recorded
+ * example opens it instead, and a card can go without the link (Khalid, 11/12).
+ */
 export default function ConversationsSection({ industry }: { industry: IndustryPage }) {
   const { conversations } = industry;
   return (
@@ -24,9 +28,13 @@ export default function ConversationsSection({ industry }: { industry: IndustryP
             </p>
             <h3 className="text-h6 text-primary font-semibold">{item.title}</h3>
             <p className="text-body-md text-secondary flex-1">{item.text}</p>
-            <ButtonLink href={SITE_LINKS.liveCall} variant="tertiary" className="w-fit">
-              Hear a live AI call
-            </ButtonLink>
+            {item.example ? (
+              <ConversationExampleButton example={item.example} />
+            ) : item.link === false ? null : (
+              <ButtonLink href={SITE_LINKS.liveCall} variant="tertiary" className="w-fit">
+                Hear a live AI call
+              </ButtonLink>
+            )}
           </article>
         ))}
       </Reveal>

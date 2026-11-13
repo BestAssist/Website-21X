@@ -1,6 +1,6 @@
 /**
- * Drawn story backgrounds per industry, with the base color shown while they load. Sports has no image: its pitch is
- * drawn live at the section's real size (see sports-pitch.tsx), so the whole field always shows.
+ * Drawn story backgrounds per industry, with the base color shown while they load. Sports has no image: its football field is
+ * drawn live at the section's real size (see sports-field.tsx), so the whole field always shows.
  */
 type StoryBackground = { desktop?: string; tablet?: string; mobile?: string; color: string };
 

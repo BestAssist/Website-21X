@@ -63,9 +63,9 @@ export default async function IndustryPage({ params }: IndustryPageProps) {
       <ResultsSection title={industry.results.title} firstIndustry={industry.results.first} awardOnTop />
       {industry.customers.hidden ? null : <IndustryLogos industry={industry} />}
       <UseCasesSection industry={industry} />
-      <ConversationsSection industry={industry} />
+      {industry.conversations.hidden ? null : <ConversationsSection industry={industry} />}
       <IndustryStory industry={industry} />
-      <ComplianceSection joined={false} />
+      <ComplianceSection joined={false} title={industry.security?.title} />
       <ClosingCtaSection
         title={
           industry.cta.title ? (

@@ -36,7 +36,13 @@ export default function IndustryLogos({ industry }: { industry: IndustryPage }) 
     <Section id="customers" innerClassName="flex flex-col items-center gap-10 md:gap-12">
       <Reveal className="flex w-full flex-col items-center gap-10 md:gap-12">
         <h2 className={cn(TITLE_SECTION, "rv rv-up md:text-h3 text-primary text-center text-balance")}>
-          {industry.customers.title} <Mark21X className="text-[1.11em] tracking-[-0.02em]" />
+          {industry.customers.title}
+          {industry.customers.mark === false ? null : (
+            <>
+              {" "}
+              <Mark21X className="text-[1.11em] tracking-[-0.02em]" />
+            </>
+          )}
         </h2>
         {flow ? (
           <div className="rv rv-up w-full overflow-hidden [--logo-scale:0.66] [mask-image:linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)] md:[--logo-scale:0.8] lg:[--logo-scale:0.92] motion-reduce:[mask-image:none]">

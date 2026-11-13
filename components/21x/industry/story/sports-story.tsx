@@ -1,17 +1,17 @@
 import type { IndustryPage } from "@/data/industries-21x";
 import { Reveal } from "../../reveal";
 import { StoryChat } from "../chat";
-import { SportsPitch } from "./sports-pitch";
+import { SportsField } from "./sports-field";
 import { StorySection } from "./story-section";
 
 /**
- * Sports: four ticket stubs across game week on a floodlit pitch drawn at the section's size. Each stub tears in, one
- * after another; then the ball is passed from stub to stub and each one lifts as it receives it.
+ * Sports: four ticket stubs across game week on a floodlit American football field drawn at the section's size. Each
+ * stub tears in, one after another; then the football is thrown from stub to stub and each one lifts as it receives it.
  */
 export default function SportsStory({ industry }: { industry: IndustryPage }) {
   const { story } = industry;
   return (
-    <StorySection slug={industry.slug} title={story.title} subtitle={story.subtitle} backdrop={<SportsPitch />}>
+    <StorySection slug={industry.slug} title={story.title} subtitle={story.subtitle} backdrop={<SportsField />}>
       <Reveal className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {story.moments.map((moment, index) => (
           <article
