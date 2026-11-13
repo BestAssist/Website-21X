@@ -1,4 +1,4 @@
-import Header from "@/components/_common/header";
+import { ReskinFooter, ReskinHeader } from "@/components/21x/reskin-layout";
 import NewsDetailsHeroSection from "@/components/news/news-details-hero-section";
 import NewsContentSection from "@/components/news/news-content-section";
 import NewsArticleTagsSection from "@/components/news/news-article-tags-section";
@@ -12,7 +12,6 @@ import {
 } from "@/lib/news-related-articles";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import FooterSection from "@/components/_common/footer-section";
 
 export async function generateMetadata({
   params,
@@ -96,7 +95,8 @@ export default async function NewsArticlePage({
 
   return (
     <main className="min-h-screen max-w-full overflow-x-clip">
-      <Header />
+      {/* The 21X header and footer, as on the rest of the site (Khalid, 11/13). */}
+      <ReskinHeader />
       <NewsDetailsHeroSection
         title={post.title}
         description={post.description ?? ""}
@@ -114,7 +114,7 @@ export default async function NewsArticlePage({
       {relatedArticles.length > 0 ? (
         <NewsRelatedArticlesSection articles={relatedArticles} />
       ) : null}
-      <FooterSection />
+      <ReskinFooter />
     </main>
   );
 }

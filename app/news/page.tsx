@@ -1,4 +1,4 @@
-import Header from "@/components/_common/header";
+import { ReskinFooter, ReskinHeader } from "@/components/21x/reskin-layout";
 import NewsFilterSection from "@/components/news/news-filter-section";
 import NewsHeroSection from "@/components/news/news-hero-section";
 import NewsPagination from "@/components/news/news-pagination";
@@ -16,7 +16,6 @@ import {
 import { buildNewsListingHref } from "@/lib/news-listing-url";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import FooterSection from "@/components/_common/footer-section";
 
 export const metadata: Metadata = {
   title: "News - Structurely",
@@ -71,7 +70,8 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
 
   return (
     <main className="min-h-screen max-w-full overflow-x-clip">
-      <Header />
+      {/* The 21X header and footer, as on the rest of the site (Khalid, 11/13). */}
+      <ReskinHeader />
       <NewsHeroSection featuredPosts={pinnedPosts} />
       <Separator />
       <NewsFilterSection
@@ -89,7 +89,7 @@ export default async function NewsPage({ searchParams }: NewsPageProps) {
         tag={tagParam}
         searchQuery={searchQuery}
       />
-      <FooterSection />
+      <ReskinFooter />
     </main>
   );
 }
