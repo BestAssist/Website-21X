@@ -35,7 +35,7 @@ export type ConversationExample = { video: string; poster: string; label: string
 export type IndustryPage = {
   slug: string;
   name: string;
-  /** The name in the hero badge ("21X MORTGAGE"), when it is shorter than the full name. */
+  /** The name in the hero badge ("21X CAMPUS"), when it differs from the full name; the menu and footer keep `name`. */
   short?: string;
   icon: string;
   /** Short line for the Industries menu. */
@@ -106,6 +106,8 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
   {
     slug: "sports",
     name: "Sports",
+    // Hero badge only: "21X SPORTS POWERED BY GAMEABOVE" (Khalid, 11/13).
+    short: "Sports powered by GameAbove",
     icon: `${ICONS}/trophy.svg`,
     menuText: "Sell more tickets and memberships, and keep every fan close.",
     hero: {
@@ -208,6 +210,8 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
     slug: "aviation",
     // Private aviation, never "Travel" (Corey and Khalid, 11/11).
     name: "Private Aviation",
+    // Hero badge only: "21X AVIATION"; the menu keeps "Private Aviation" (Khalid, 11/13).
+    short: "Aviation",
     icon: `${ICONS}/plane.svg`,
     menuText: "Answer every charter request and coordinate ground services.",
     hero: {
