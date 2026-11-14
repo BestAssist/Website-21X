@@ -11,7 +11,8 @@ import { AiCallForm } from "@/components/_common/ai-call-form";
  * "Try our AI now": the visitor enters a phone number and gets a live AI call.
  * New homepage: it rises in once the visitor has scrolled past the hero (the hero already offers a live call)
  * and hides again back at the top, and while the footer is on screen so it never covers the footer links.
- * Closing it keeps it closed for the visit. Not shown on news pages.
+ * Closing it keeps it closed for the visit. Not shown on news pages, nor on Try the AI, whose own form is the same thing
+ * (on phones the box covered that form; Corey, 11/13).
  */
 function useFooterInView(active: boolean) {
   const [inView, setInView] = useState(false);
@@ -39,7 +40,8 @@ export default function AiChatWidget() {
   const footerInView = useFooterInView(isHome);
 
   const isNewsPage = pathname === "/news" || pathname.startsWith("/news/");
-  const visible = isNewsPage ? false : isHome ? isOpen && !isHomeHeroInView && !footerInView : isOpen;
+  const hidden = isNewsPage || pathname === "/try";
+  const visible = hidden ? false : isHome ? isOpen && !isHomeHeroInView && !footerInView : isOpen;
 
   return (
     <AnimatePresence>
