@@ -23,6 +23,13 @@ const nextConfig: NextConfig = {
       { source: "/industries/aviation", destination: "/industries/private-aviation", permanent: true },
       { source: "/industries/mortgage", destination: "/industries/mortgage-and-real-estate", permanent: true },
       { source: "/industries/universities", destination: "/industries/private-and-public-education", permanent: true },
+      // Short addresses for the three renamed pages. Temporary (307) on purpose: browsers don't remember them, so
+      // these addresses can still become the main ones later without a redirect loop. /private-aviation and /mortgage
+      // were old Structurely pages (Sanity, old design); these take their place.
+      { source: "/private-aviation", destination: "/industries/private-aviation", permanent: false },
+      { source: "/mortgage", destination: "/industries/mortgage-and-real-estate", permanent: false },
+      { source: "/mortgage-and-real-estate", destination: "/industries/mortgage-and-real-estate", permanent: false },
+      { source: "/private-and-public-education", destination: "/industries/private-and-public-education", permanent: false },
     ];
   },
   images: {
