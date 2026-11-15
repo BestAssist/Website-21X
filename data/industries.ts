@@ -85,6 +85,7 @@ export function getIndustrySlugFromPath(path: string): string | undefined {
   return INDUSTRIES.find((industry) => getIndustryPath(industry.slug) === path)?.slug;
 }
 
+/** The page link: at the top level, "/private-aviation" (next.config.ts serves it from app/industries/[slug]). */
 export function getIndustryHref(slug: string): string {
-  return `/industries/${getIndustryPath(slug)}`;
+  return `/${getIndustryPath(slug)}`;
 }

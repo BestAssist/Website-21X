@@ -6,6 +6,10 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { LiveDemoPhoneRow } from "@/components/home/live-demo-phone-row";
 import { AiCallForm } from "@/components/_common/ai-call-form";
+import { getIndustryHref, INDUSTRIES } from "@/data/industries";
+
+/** The industry pages, at the top level since the URL change ("/private-aviation"). */
+const INDUSTRY_HREFS = INDUSTRIES.map(({ slug }) => getIndustryHref(slug));
 
 /**
  * "Try our AI now": the visitor enters a phone number and gets a live AI call.
@@ -36,7 +40,7 @@ export default function AiChatWidget() {
   const closeWidget = useAiChatWidgetStore((state) => state.closeWidget);
 
   // The homepage and the industry pages open on a full-screen video hero: the widget waits until it is passed.
-  const isHome = pathname === "/" || pathname.startsWith("/industries/");
+  const isHome = pathname === "/" || pathname.startsWith("/industries/") || INDUSTRY_HREFS.includes(pathname);
   const footerInView = useFooterInView(isHome);
 
   const isNewsPage = pathname === "/news" || pathname.startsWith("/news/");
