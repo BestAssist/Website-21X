@@ -14,6 +14,7 @@ import ConversationsSection from "@/components/21x/industry/conversations-sectio
 import ComplianceSection from "@/components/21x/home/compliance-section";
 import ClosingCtaSection from "@/components/21x/home/cta-section";
 import { getIndustryPage, INDUSTRY_PAGES } from "@/data/industries-21x";
+import { getIndustryPath, getIndustrySlugFromPath } from "@/data/industries";
 import "@/components/21x/industry/industry.css";
 
 type IndustryPageProps = {
@@ -22,13 +23,19 @@ type IndustryPageProps = {
 
 export const dynamicParams = false;
 
+/** The route segment is the page address ("private-aviation"); the industry data is keyed by "aviation". */
 export function generateStaticParams() {
-  return INDUSTRY_PAGES.map(({ slug }) => ({ slug }));
+  return INDUSTRY_PAGES.map(({ slug }) => ({ slug: getIndustryPath(slug) }));
 }
+
+const pageFor = (path: string) => {
+  const slug = getIndustrySlugFromPath(path);
+  return slug ? getIndustryPage(slug) : undefined;
+};
 
 export async function generateMetadata({ params }: IndustryPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const industry = getIndustryPage(slug);
+  const industry = pageFor(slug);
   if (!industry) return {};
   return {
     title: `21X for ${industry.name} | ${industry.hero.lines.join(" ")}`,
@@ -50,7 +57,7 @@ function withMark(text: string, markClassName = "text-[1.1em]") {
 /** One page per industry, built from the homepage template (final design V8). */
 export default async function IndustryPage({ params }: IndustryPageProps) {
   const { slug } = await params;
-  const industry = getIndustryPage(slug);
+  const industry = pageFor(slug);
   if (!industry) notFound();
 
   return (

@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
       },
       { source: "/privacy", destination: "/privacy-policy", permanent: true },
       { source: "/terms", destination: "/terms-of-use", permanent: true },
+      // Industry pages under their full names (Khalid, 11/14); data/industries.ts holds the same list.
+      { source: "/industries/aviation", destination: "/industries/private-aviation", permanent: true },
+      { source: "/industries/mortgage", destination: "/industries/mortgage-and-real-estate", permanent: true },
+      { source: "/industries/universities", destination: "/industries/private-and-public-education", permanent: true },
     ];
   },
   images: {

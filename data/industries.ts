@@ -64,6 +64,27 @@ export function getIndustryBySlug(slug: string): Industry | undefined {
   return INDUSTRIES.find((industry) => industry.slug === slug);
 }
 
+/**
+ * The page address for each industry, when it differs from its internal key (Khalid, 11/14). The key stays
+ * the same everywhere else (asset folders, metrics, stories); only the URL changes, and the old URLs
+ * redirect (next.config.ts).
+ */
+const INDUSTRY_PATHS: Record<string, string> = {
+  aviation: "private-aviation",
+  mortgage: "mortgage-and-real-estate",
+  universities: "private-and-public-education",
+};
+
+/** The URL segment for an industry key: "universities" → "private-and-public-education". */
+export function getIndustryPath(slug: string): string {
+  return INDUSTRY_PATHS[slug] ?? slug;
+}
+
+/** The industry key for a URL segment: "private-and-public-education" → "universities". */
+export function getIndustrySlugFromPath(path: string): string | undefined {
+  return INDUSTRIES.find((industry) => getIndustryPath(industry.slug) === path)?.slug;
+}
+
 export function getIndustryHref(slug: string): string {
-  return `/industries/${slug}`;
+  return `/industries/${getIndustryPath(slug)}`;
 }
