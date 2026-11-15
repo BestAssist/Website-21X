@@ -7,6 +7,7 @@ import CustomersSection from "@/components/21x/home/customers-section";
 import ContactSection from "@/components/partners/contact-section";
 import type { Metadata } from "next";
 import { getTryPage, getTryPageSeo } from "@/sanity/try";
+import { SHOW_AGENT_PICKER } from "@/data/try-agents-21x";
 
 const DEFAULT_METADATA = {
   title: "Try the AI - Structurely",
@@ -28,7 +29,7 @@ export default async function TryPage() {
   return (
     <ReskinLayout closingCta>
       <ReskinHero left={RESKIN_SCENES.left} split={{ top: "44rem" }} dark="indigo">
-        <ContactSection content={page?.contact ?? undefined} />
+        <ContactSection content={page?.contact ?? undefined} agentPicker={SHOW_AGENT_PICKER} />
       </ReskinHero>
       <div className="design-21x rk-flush">
         <CustomersSection />
