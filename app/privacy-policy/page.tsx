@@ -1,5 +1,4 @@
-import Header from "@/components/_common/header";
-import FooterSection from "@/components/_common/footer-section";
+import { ReskinFooter, ReskinHeader } from "@/components/21x/reskin-layout";
 import PrivacyPolicyContent from "@/components/privacy-policy/privacy-policy-content";
 import type { Metadata } from "next";
 
@@ -12,9 +11,9 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <main className="max-w-full overflow-x-clip">
-      <Header />
+      <ReskinHeader />
       <PrivacyPolicyContent />
-      <FooterSection />
+      <ReskinFooter />
     </main>
   );
 }

@@ -1,5 +1,4 @@
-import Header from "@/components/_common/header";
-import FooterSection from "@/components/_common/footer-section";
+import { ReskinFooter, ReskinHeader } from "@/components/21x/reskin-layout";
 import TermsOfUseContent from "@/components/terms-of-use/terms-of-use-content";
 import type { Metadata } from "next";
 
@@ -12,9 +11,9 @@ export const metadata: Metadata = {
 export default function TermsOfUsePage() {
   return (
     <main className="max-w-full overflow-x-clip">
-      <Header />
+      <ReskinHeader />
       <TermsOfUseContent />
-      <FooterSection />
+      <ReskinFooter />
     </main>
   );
 }
