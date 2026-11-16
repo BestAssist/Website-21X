@@ -23,7 +23,7 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-/** The Industries panel: three columns of industries, each with its icon and a line, the current page highlighted. */
+/** The Industries panel: three columns of industries, each with its icon and a line, the current page highlighted, and a call to action to the Contact page. */
 function IndustriesPanel({ group, onPick }: { group: NavGroup; onPick: () => void }) {
   const pathname = usePathname();
   if (!group.links || !group.panel) return null;
@@ -55,10 +55,12 @@ function IndustriesPanel({ group, onPick }: { group: NavGroup; onPick: () => voi
         })}
       </ul>
       <div className="border-secondary mt-3 flex items-center justify-between gap-4 border-t px-3 pt-3">
-        <p className="text-body-xs text-secondary">{group.panel.note}</p>
-        <Link href={group.panel.more.href} onClick={onPick} className="text-body-sm text-brand font-semibold whitespace-nowrap hover:underline">
-          {group.panel.more.label} →
-        </Link>
+        <p className="text-body-sm text-primary font-medium">{group.panel.note}</p>
+        <span onClick={onPick} className="shrink-0">
+          <ButtonLink href={group.panel.more.href} className="whitespace-nowrap">
+            {group.panel.more.label}
+          </ButtonLink>
+        </span>
       </div>
     </div>
   );
