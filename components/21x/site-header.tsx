@@ -31,7 +31,8 @@ function IndustriesPanel({ group, onPick }: { group: NavGroup; onPick: () => voi
     <div className="bg-primary border-primary w-[min(880px,calc(100vw-80px))] rounded-3xl border p-4 shadow-[0_24px_48px_-20px_rgba(29,36,56,0.28)]">
       <ul className="grid grid-cols-3 gap-1">
         {group.links.map((link) => {
-          const current = pathname === link.href;
+          // A top-level industry address is served from /industries/..., which is the path the page sees.
+          const current = pathname === link.href || pathname === `/industries${link.href}`;
           return (
             <li key={link.label}>
               <Link

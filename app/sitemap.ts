@@ -29,6 +29,9 @@ const STATIC_ROUTES = [
   "/terms-of-use",
 ] as const;
 
+/** Old Sanity pages that redirect to an industry page (next.config.ts). */
+const REDIRECTED_SANITY_PAGES = new Set(["mortgage"]);
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = await getRequestSiteUrl();
   const now = new Date();
@@ -55,12 +58,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  const pageEntries: MetadataRoute.Sitemap = sanityPages.map(({ slug }) => ({
-    url: `${siteUrl}/${slug}`,
-    lastModified: now,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
+  // The old Sanity pages at an industry page's address (/private-aviation) or redirected to one (/mortgage) stay out.
+  const industryHrefs = new Set(
+    INDUSTRIES.map(({ slug }) => getIndustryHref(slug)),
+  );
+  const pageEntries: MetadataRoute.Sitemap = sanityPages
+    .filter(
+      ({ slug }) =>
+        !industryHrefs.has(`/${slug}`) && !REDIRECTED_SANITY_PAGES.has(slug),
+    )
+    .map(({ slug }) => ({
+      url: `${siteUrl}/${slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    }));
 
   // Only industries with their full page (on-hold ones stay out until they are built).
   const industryEntries: MetadataRoute.Sitemap = INDUSTRIES.filter(({ slug }) =>
