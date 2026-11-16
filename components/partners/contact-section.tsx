@@ -1,10 +1,11 @@
 import { HubSpotFormEmbed } from "@/components/_common/hubspot-form-embed";
+import { TryAgentForm } from "@/components/21x/try/agent-picker-form";
 import { RichHeading } from "@/components/_ui/rich-heading";
 import type { TryContactContent, TryContactPageSlotContent } from "@/sanity/try-types";
 
 type ContactSectionProps =
   | { embedMode: true; content?: TryContactPageSlotContent | null }
-  | { embedMode?: false; content?: TryContactContent | null };
+  | { embedMode?: false; content?: TryContactContent | null; agentPicker?: boolean };
 
 const FORM_ICON = (
   <svg
@@ -158,7 +159,7 @@ export default function ContactSection(props: ContactSectionProps) {
     );
   }
 
-  const marketing = props as { embedMode?: false; content?: TryContactContent | null };
+  const marketing = props as { embedMode?: false; content?: TryContactContent | null; agentPicker?: boolean };
   const c = marketing.content ?? DEFAULT_TRY_CONTACT_CONTENT;
   const headline =
     c.headline && c.headline.length > 0
@@ -257,11 +258,15 @@ export default function ContactSection(props: ContactSectionProps) {
               </defs>
             </svg>
 
-            <HubSpotFormEmbed
-              variant="tryContact"
-              className="flex w-full max-w-[34.5em] flex-col items-center"
-              loadErrorMessage={loadErrorMessage}
-            />
+            {marketing.agentPicker ? (
+              <TryAgentForm className="flex w-full max-w-[34.5em] flex-col items-center" loadErrorMessage={loadErrorMessage} />
+            ) : (
+              <HubSpotFormEmbed
+                variant="tryContact"
+                className="flex w-full max-w-[34.5em] flex-col items-center"
+                loadErrorMessage={loadErrorMessage}
+              />
+            )}
           </div>
         </div>
       </div>

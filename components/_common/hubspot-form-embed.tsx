@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const HUBSPOT_SCRIPT_SRC = "https://js.hsforms.net/forms/embed/v2.js";
 const HUBSPOT_SCRIPT_ID = "hs-forms-v2-script";
@@ -71,6 +71,8 @@ export type HubSpotFormEmbedProps = {
   ariaLabel?: string;
   /** CSS added inside HubSpot's form iframe (forms drawn in an iframe ignore the page's CSS). */
   iframeCss?: string;
+  /** Called with the form once HubSpot has drawn it (e.g. to pre-select a field). */
+  onFormReady?: (form: HTMLFormElement) => void;
 };
 
 export function HubSpotFormEmbed({
@@ -79,8 +81,12 @@ export function HubSpotFormEmbed({
   loadErrorMessage,
   ariaLabel,
   iframeCss,
+  onFormReady,
 }: HubSpotFormEmbedProps) {
   const [loadError, setLoadError] = useState(false);
+  // Kept in a ref: a new callback on every render must not draw the form again.
+  const onFormReadyRef = useRef(onFormReady);
+  onFormReadyRef.current = onFormReady;
   const idSuffix = useId().replace(/:/g, "");
   const targetId = `hs-form-${variant}-${idSuffix}`;
 
@@ -109,17 +115,18 @@ export function HubSpotFormEmbed({
           formId,
           region: REGION,
           target: `#${targetId}`,
-          onFormReady: iframeCss
-            ? (ready) => {
-                // HubSpot passes the form element, or a jQuery wrapper when jQuery is on the page.
-                const form = "length" in ready ? ready[0] : ready;
-                const doc = form?.ownerDocument;
-                if (!doc || doc === document) return;
-                const style = doc.createElement("style");
-                style.textContent = iframeCss;
-                doc.head.appendChild(style);
-              }
-            : undefined,
+          onFormReady: (ready) => {
+            // HubSpot passes the form element, or a jQuery wrapper when jQuery is on the page. (A form has a `length`
+            // too, its number of fields, so check the tag; `instanceof` fails for forms drawn in an iframe.)
+            const form = ("tagName" in ready && ready.tagName === "FORM" ? ready : ready[0]) as HTMLFormElement | undefined;
+            if (!form) return;
+            onFormReadyRef.current?.(form);
+            const doc = form.ownerDocument;
+            if (!iframeCss || !doc || doc === document) return;
+            const style = doc.createElement("style");
+            style.textContent = iframeCss;
+            doc.head.appendChild(style);
+          },
         });
       });
     };

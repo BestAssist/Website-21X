@@ -1,5 +1,6 @@
 import { SITE_LINKS } from "@/data/home-21x";
 import type { IndustryPage } from "@/data/industries-21x";
+import { getIndustryAgent, SHOW_INDUSTRY_AGENT_BUTTONS, tryAgentHref } from "@/data/try-agents-21x";
 import { cn } from "@/lib/utils";
 import { Reveal } from "../reveal";
 import { ButtonLink, CARD_HOVER, Section, SectionHeader } from "../ui";
@@ -12,6 +13,8 @@ import { ConversationExampleButton } from "./conversation-example";
  */
 export default function ConversationsSection({ industry }: { industry: IndustryPage }) {
   const { conversations } = industry;
+  // The live call comes from this industry's agent (Try the AI with it already picked).
+  const liveCallHref = SHOW_INDUSTRY_AGENT_BUTTONS ? tryAgentHref(getIndustryAgent(industry.slug)) : SITE_LINKS.liveCall;
   return (
     <Section id="conversations" innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14">
       <SectionHeader title={conversations.title} subtitle={conversations.subtitle} subtitleClassName="max-w-[720px]" />
@@ -31,7 +34,7 @@ export default function ConversationsSection({ industry }: { industry: IndustryP
             {item.example ? (
               <ConversationExampleButton example={item.example} />
             ) : item.link === false ? null : (
-              <ButtonLink href={SITE_LINKS.liveCall} variant="tertiary" className="w-fit">
+              <ButtonLink href={liveCallHref} variant="tertiary" className="w-fit">
                 Hear a live AI call
               </ButtonLink>
             )}
