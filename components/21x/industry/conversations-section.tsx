@@ -6,12 +6,12 @@ import { Reveal } from "../reveal";
 import { ButtonLink, CARD_HOVER, Section, SectionHeader } from "../ui";
 import { ChannelIcon } from "./chat";
 import { ConversationExampleButton } from "./conversation-example";
-import { CardVoiceCall } from "./voice-call-player";
+import { FeaturedVoiceDemo } from "./voice-call-player";
 
 /**
  * Three real scenarios for the industry, each with its channel and a link to hear a live AI call; a card with a recorded
- * example opens it instead, and a card can go without the link (Khalid, 11/12). A Voice card with a recorded call
- * plays it on the card (data/voice-calls-21x.ts).
+ * example opens it instead, and a card can go without the link (Khalid, 11/12). The industry's featured voice demo
+ * sits above the cards (data/voice-calls-21x.ts; Khalid, 11/15).
  */
 export default function ConversationsSection({ industry }: { industry: IndustryPage }) {
   const { conversations } = industry;
@@ -20,6 +20,7 @@ export default function ConversationsSection({ industry }: { industry: IndustryP
   return (
     <Section id="conversations" innerClassName="flex flex-col gap-10 md:gap-12 lg:gap-14">
       <SectionHeader title={conversations.title} subtitle={conversations.subtitle} subtitleClassName="max-w-[720px]" />
+      <FeaturedVoiceDemo industry={industry.slug} />
       <Reveal className="grid gap-6 lg:grid-cols-3">
         {conversations.items.map((item, index) => (
           <article
@@ -33,7 +34,6 @@ export default function ConversationsSection({ industry }: { industry: IndustryP
             </p>
             <h3 className="text-h6 text-primary font-semibold">{item.title}</h3>
             <p className="text-body-md text-secondary flex-1">{item.text}</p>
-            <CardVoiceCall industry={industry.slug} title={item.title} />
             {item.example ? (
               <ConversationExampleButton example={item.example} />
             ) : item.link === false ? null : (

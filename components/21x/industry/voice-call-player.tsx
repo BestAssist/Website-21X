@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { getVoiceCall, LIVE_HOSTS, type VoiceCall } from "@/data/voice-calls-21x";
+import { getVoiceDemo, LIVE_HOSTS, type VoiceCall } from "@/data/voice-calls-21x";
+import { ChannelIcon } from "./chat";
 
 /** Starting one call pauses any other on the page. */
 const PLAY_EVENT = "21x-voice-call-play";
@@ -9,21 +10,21 @@ const PLAY_EVENT = "21x-voice-call-play";
 const clock = (seconds: number) =>
   Number.isFinite(seconds) ? `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}` : "0:00";
 
-/**
- * "Listen to the call": a small audio player on a Voice conversation card (data/voice-calls-21x.ts).
- * A sample recording is left out on the live site and carries a "Sample audio" tag everywhere else.
- */
+/** Real recordings show at once; a sample waits until the page knows it is not on the live site. */
+function useShown(sample?: boolean) {
+  const [shown, setShown] = useState(!sample);
+  useEffect(() => {
+    if (sample) setShown(!LIVE_HOSTS.includes(window.location.hostname));
+  }, [sample]);
+  return shown;
+}
+
+/** "Listen to the call": play/pause, position and time for one recorded call, with a "Sample audio" tag on a sample. */
 export function VoiceCallPlayer({ call, title }: { call: VoiceCall; title: string }) {
   const audio = useRef<HTMLAudioElement>(null);
-  // Real recordings show at once; a sample waits until the page knows it is not on the live site.
-  const [shown, setShown] = useState(!call.sample);
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
-
-  useEffect(() => {
-    if (call.sample) setShown(!LIVE_HOSTS.includes(window.location.hostname));
-  }, [call.sample]);
 
   useEffect(() => {
     const pauseOthers = (event: Event) => {
@@ -36,10 +37,8 @@ export function VoiceCallPlayer({ call, title }: { call: VoiceCall; title: strin
   // The length may have loaded before the page came to life (and before onLoadedMetadata was listened to).
   useEffect(() => {
     const element = audio.current;
-    if (shown && element && element.readyState >= 1) setDuration(element.duration);
-  }, [shown]);
-
-  if (!shown) return null;
+    if (element && element.readyState >= 1) setDuration(element.duration);
+  }, []);
 
   const toggle = () => {
     const element = audio.current;
@@ -117,8 +116,27 @@ export function VoiceCallPlayer({ call, title }: { call: VoiceCall; title: strin
   );
 }
 
-/** The player for one conversation card, when that card has a recording. */
-export function CardVoiceCall({ industry, title }: { industry: string; title: string }) {
-  const call = getVoiceCall(industry, title);
-  return call ? <VoiceCallPlayer call={call} title={title} /> : null;
+/**
+ * The industry's featured voice demo (data/voice-calls-21x.ts): what happens in the call, and the player.
+ * A sample is left out on the live site.
+ */
+export function FeaturedVoiceDemo({ industry }: { industry: string }) {
+  const demo = getVoiceDemo(industry);
+  const shown = useShown(demo?.sample);
+  if (!demo || !shown) return null;
+  return (
+    <div className="bg-primary border-primary flex flex-col gap-5 rounded-3xl border p-6 md:p-7 lg:flex-row lg:items-center lg:gap-10">
+      <div className="flex flex-1 flex-col gap-3">
+        <p className="bg-brand-soft text-brand flex w-fit items-center gap-1.5 rounded-full px-3 py-1 text-body-xs font-semibold">
+          <ChannelIcon channel="Voice" />
+          Featured voice demo
+        </p>
+        <h3 className="text-h6 text-primary font-semibold">{demo.title}</h3>
+        <p className="text-body-md text-secondary max-w-[560px]">{demo.text}</p>
+      </div>
+      <div className="w-full lg:max-w-[440px] lg:flex-1">
+        <VoiceCallPlayer call={demo} title={demo.title} />
+      </div>
+    </div>
+  );
 }
