@@ -23,6 +23,47 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
+/** The Industries panel: three columns of industries, each with its icon and a line, the current page highlighted. */
+function IndustriesPanel({ group, onPick }: { group: NavGroup; onPick: () => void }) {
+  const pathname = usePathname();
+  if (!group.links || !group.panel) return null;
+  return (
+    <div className="bg-primary border-primary w-[min(880px,calc(100vw-80px))] rounded-3xl border p-4 shadow-[0_24px_48px_-20px_rgba(29,36,56,0.28)]">
+      <ul className="grid grid-cols-3 gap-1">
+        {group.links.map((link) => {
+          const current = pathname === link.href;
+          return (
+            <li key={link.label}>
+              <Link
+                href={link.href}
+                onClick={onPick}
+                aria-current={current ? "page" : undefined}
+                className={cn("hover:bg-secondary flex gap-3 rounded-2xl p-3 transition-colors", current && "bg-brand-soft hover:bg-brand-soft")}
+              >
+                {link.icon ? (
+                  <span className="bg-brand-soft flex size-9 shrink-0 items-center justify-center rounded-xl">
+                    <Image src={link.icon} alt="" width={18} height={18} />
+                  </span>
+                ) : null}
+                <span className="flex flex-col gap-0.5">
+                  <span className="text-body-sm text-primary font-semibold">{link.label}</span>
+                  <span className="text-body-xs text-secondary">{link.description}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="border-secondary mt-3 flex items-center justify-between gap-4 border-t px-3 pt-3">
+        <p className="text-body-xs text-secondary">{group.panel.note}</p>
+        <Link href={group.panel.more.href} onClick={onPick} className="text-body-sm text-brand font-semibold whitespace-nowrap hover:underline">
+          {group.panel.more.label} →
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 function DesktopMenu({ group }: { group: NavGroup }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -72,19 +113,23 @@ function DesktopMenu({ group }: { group: NavGroup }) {
           open ? "visible opacity-100" : "invisible -translate-y-1 opacity-0",
         )}
       >
-        <ul className="bg-primary border-primary shadow-lg min-w-56 rounded-2xl border p-2">
-          {group.links.map((link) => (
-            <li key={link.label}>
-              <Link
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="text-body-sm text-primary hover:bg-secondary block rounded-xl px-3 py-2 font-medium transition-colors"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {group.panel ? (
+          <IndustriesPanel group={group} onPick={() => setOpen(false)} />
+        ) : (
+          <ul className="bg-primary border-primary shadow-lg min-w-56 rounded-2xl border p-2">
+            {group.links.map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="text-body-sm text-primary hover:bg-secondary block rounded-xl px-3 py-2 font-medium transition-colors"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );
@@ -160,7 +205,12 @@ export default function SiteHeader() {
                     <ul className="flex flex-col gap-2">
                       {group.links.map((link) => (
                         <li key={link.label}>
-                          <Link href={link.href} onClick={() => setMenuOpen(false)} className="text-body-lg text-primary font-medium">
+                          <Link href={link.href} onClick={() => setMenuOpen(false)} className="text-body-lg text-primary flex items-center gap-3 font-medium">
+                            {link.icon ? (
+                              <span className="bg-brand-soft flex size-8 shrink-0 items-center justify-center rounded-lg">
+                                <Image src={link.icon} alt="" width={16} height={16} />
+                              </span>
+                            ) : null}
                             {link.label}
                           </Link>
                         </li>

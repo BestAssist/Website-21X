@@ -1,8 +1,20 @@
 import { getIndustryHref } from "@/data/industries";
 import { SITE_LINKS } from "@/data/home-21x";
+import { INDUSTRY_PAGES } from "@/data/industries-21x";
 
-export type NavLink = { label: string; href: string };
-export type NavGroup = { label: string; href?: string; links?: readonly NavLink[] };
+export type NavLink = {
+  label: string;
+  href: string;
+  icon?: string;
+  description?: string;
+};
+export type NavGroup = {
+  label: string;
+  href?: string;
+  links?: readonly NavLink[];
+  /** A wide panel with icons and descriptions (Industries), with a closing line and link. */
+  panel?: { note: string; more: NavLink };
+};
 
 /** The Product overview first; the planned product pages go to the homepage offers until they exist. */
 const PRODUCT_LINKS: readonly NavLink[] = [
@@ -15,14 +27,12 @@ const PRODUCT_LINKS: readonly NavLink[] = [
   { label: "Integrations", href: "/#product" },
 ];
 
-const INDUSTRY_LINKS: readonly NavLink[] = [
-  // Khalid's names and order (11/11); the other industries join as their pages go live.
-  { label: "Sports", href: getIndustryHref("sports") },
-  { label: "Private Aviation", href: getIndustryHref("aviation") },
-  { label: "Mortgage and Real Estate Services", href: getIndustryHref("mortgage") },
-  { label: "Private and Public Education", href: getIndustryHref("universities") },
-  { label: "Insurance", href: getIndustryHref("insurance") },
-];
+const INDUSTRY_LINKS: readonly NavLink[] = INDUSTRY_PAGES.map((industry) => ({
+  label: industry.name,
+  href: getIndustryHref(industry.slug),
+  icon: industry.icon,
+  description: industry.menuText,
+}));
 
 const COMPANY_LINKS: readonly NavLink[] = [
   { label: "About", href: "/about" },
@@ -30,11 +40,17 @@ const COMPANY_LINKS: readonly NavLink[] = [
 ];
 
 export const HEADER_NAV: readonly NavGroup[] = [
-  // Product is the former How it Works page (Khalid, 11/09); its sub pages (Agent Builder, Sonar,
-  // Ignite, Power-Connect, API) are planned and join a menu here once they exist.
+  // Product is the former How it Works page (Khalid, 11/09); Pricing sits next to it (11/10).
   { label: "Product", href: "/product" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Industries", links: INDUSTRY_LINKS },
+  {
+    label: "Industries",
+    links: INDUSTRY_LINKS,
+    panel: {
+      note: "More industries are on the way, starting with Home Services.",
+      more: { label: "All industries", href: "/#industries" },
+    },
+  },
   // The customer stories move to the News page, so no Customers link (Khalid, 11/11).
   { label: "Company", links: COMPANY_LINKS },
   // Contact Sales on its own, not under Company (Khalid, 11/11).
@@ -59,11 +75,12 @@ export const FOOTER = {
     {
       title: "Industries",
       links: [
-        // Khalid's list (11/11); the other industries join as their pages go live.
+        // Khalid's list (11/11). Home Services goes to its page once it is built.
         { label: "Sports", href: getIndustryHref("sports") },
         { label: "Private Aviation", href: getIndustryHref("aviation") },
         { label: "Mortgage & Real Estate", href: getIndustryHref("mortgage") },
         { label: "Education", href: getIndustryHref("universities") },
+        { label: "Home Services", href: "/#industries" },
         { label: "Insurance", href: getIndustryHref("insurance") },
       ],
     },
