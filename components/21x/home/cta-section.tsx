@@ -24,7 +24,8 @@ export default function ClosingCtaSection({ title, subtitle }: { title?: ReactNo
           </>
         )}
       </p>
-      <div className="flex flex-col items-center gap-6 md:flex-row">
+      {/* The live call pill is wide, so tablets stack it under the button and laptops put them side by side. */}
+      <div className={cn("flex flex-col items-center gap-6", LIVE_CALL_FIELD.show ? "lg:flex-row" : "md:flex-row")}>
         <ButtonLink href={HERO.primaryCta.href} size="lg">
           {HERO.primaryCta.label}
         </ButtonLink>
