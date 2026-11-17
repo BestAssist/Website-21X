@@ -438,7 +438,7 @@ export function VideoHero({
 
             <div className="hero-fade flex flex-wrap items-center gap-6">
               {HERO.phoneField ? (
-                <LiveCallField className="hidden w-[540px] lg:block" />
+                <LiveCallField className="hidden lg:block" />
               ) : (
                 <div className="hidden items-start gap-6 lg:flex">
                   <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>

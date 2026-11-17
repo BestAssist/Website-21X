@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  */
 export function LiveCallField({ className }: { className?: string }) {
   return (
-    <div className={cn("w-full max-w-[560px]", className)}>
+    <div className={cn("w-full sm:w-fit", className)}>
       <LiveDemoPhoneRow layout="pill" submitLabel={LIVE_CALL_FIELD.buttonLabel} trackInView={false} />
     </div>
   );

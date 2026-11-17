@@ -127,11 +127,12 @@ export function LiveDemoPhoneRow({
         AI is calling you now!
       </div>
     ) : (
-      <div ref={wrapperRef} className="flex w-full flex-col items-start gap-1.5">
+      <div ref={wrapperRef} className="flex w-full flex-col items-start gap-1.5 sm:w-fit">
+        {/* From tablets up the pill hugs its content, so the label and its hover never run past the edge. */}
         <form
           onSubmit={submit}
           noValidate
-          className="bg-brand-solid flex w-full flex-col gap-1 rounded-[30px] p-1.5 shadow-[0_16px_32px_-16px_rgba(0,155,73,0.55)] sm:flex-row sm:items-center sm:rounded-full"
+          className="bg-brand-solid flex w-full flex-col gap-1 rounded-[30px] p-1.5 shadow-[0_16px_32px_-16px_rgba(0,155,73,0.55)] sm:w-fit sm:flex-row sm:items-center sm:rounded-full"
         >
           <div className="min-w-0 sm:w-[250px] sm:shrink-0">
             <AuthPhoneInput
@@ -152,7 +153,7 @@ export function LiveDemoPhoneRow({
           </div>
           <button
             type="submit"
-            className="group flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] leading-[22px] font-semibold whitespace-nowrap text-white transition-colors duration-200 hover:bg-white/10"
+            className="group flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] leading-[22px] font-semibold whitespace-nowrap text-white transition-colors duration-200 hover:bg-white/10"
           >
             {submitLabel}
             <svg
