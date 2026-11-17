@@ -18,6 +18,9 @@ export type LiveDemoPhoneRowProps = {
   trackInView?: boolean;
   /** "brand": 21X green submit button and accent line. */
   tone?: "default" | "brand";
+  /** "pill": one green pill, the number on the left and submitLabel on the right as the submit (21X live call field). */
+  layout?: "row" | "pill";
+  submitLabel?: string;
 };
 
 /**
@@ -47,7 +50,13 @@ function LiveDemoAnimatedBorder({ color = "#006FFF" }: { color?: string }) {
   );
 }
 
-export function LiveDemoPhoneRow({ onSubmitPhone, trackInView = true, tone = "default" }: LiveDemoPhoneRowProps) {
+export function LiveDemoPhoneRow({
+  onSubmitPhone,
+  trackInView = true,
+  tone = "default",
+  layout = "row",
+  submitLabel = "Call me",
+}: LiveDemoPhoneRowProps) {
   const accent = tone === "brand" ? "#009B49" : "#006FFF";
   // Several phone rows can share a page (hero, cards, closing call to action, widget), so each error line has its own id.
   const ERROR_ID = `live-demo-phone-error-${useId()}`;
@@ -106,6 +115,66 @@ export function LiveDemoPhoneRow({ onSubmitPhone, trackInView = true, tone = "de
     onSubmitPhone?.(e164);
     submitLiveDemoPhone(e164);
   };
+
+  if (layout === "pill") {
+    return submitted ? (
+      <div
+        ref={wrapperRef}
+        role="status"
+        aria-live="polite"
+        className="bg-brand-solid text-body-md flex min-h-[60px] w-full items-center justify-center rounded-full px-6 font-semibold text-white"
+      >
+        AI is calling you now!
+      </div>
+    ) : (
+      <div ref={wrapperRef} className="flex w-full flex-col items-start gap-1.5">
+        <form
+          onSubmit={submit}
+          noValidate
+          className="bg-brand-solid flex w-full flex-col gap-1 rounded-[30px] p-1.5 shadow-[0_16px_32px_-16px_rgba(0,155,73,0.55)] sm:flex-row sm:items-center sm:rounded-full"
+        >
+          <div className="min-w-0 sm:w-[250px] sm:shrink-0">
+            <AuthPhoneInput
+              embedded
+              lockCountryCode
+              value={raw}
+              onChange={(value) => {
+                setPhoneRaw(sanitizeE164Candidate(value));
+                setSubmitError(null);
+              }}
+              onRegionRestrictionError={setRegionError}
+              placeholder="Enter your number here"
+              aria-label="Phone number"
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? ERROR_ID : undefined}
+              inputClassName="w-full rounded-full bg-white py-3 pr-4 font-sans text-[15px] leading-[22px] font-medium text-[#202020] outline-none placeholder:text-[#A0A0A0]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="group flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] leading-[22px] font-semibold whitespace-nowrap text-white transition-colors duration-200 hover:bg-white/10"
+          >
+            {submitLabel}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              <path d="M3 8h10m0 0L8.5 3.5M13 8l-4.5 4.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </form>
+        {error ? (
+          <p id={ERROR_ID} role="alert" className="rounded-full bg-white/90 px-3 py-0.5 text-[12px] leading-[16px] text-red-600">
+            {error}
+          </p>
+        ) : null}
+      </div>
+    );
+  }
 
   if (submitted) {
     return (

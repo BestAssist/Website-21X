@@ -29,7 +29,7 @@ export type VideoHeroContent = {
   subtitle: string;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
-  /** The "Get a live demo call" phone field instead of the second button (homepage; Khalid, 11/17). */
+  /** The live call field instead of the two buttons (homepage; Khalid, 11/17). */
   phoneField?: boolean;
   video: HeroVideo;
   /** One live card per 4 s scene, then the closing line over the last scene. */
@@ -437,32 +437,34 @@ export function VideoHero({
             <p className="hero-copy text-body-lg text-secondary hidden max-w-[500px] lg:block">{HERO.subtitle}</p>
 
             <div className="hero-fade flex flex-wrap items-center gap-6">
-              <div className="hidden items-start gap-6 lg:flex">
-                <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>
-                {HERO.phoneField ? null : (
+              {HERO.phoneField ? (
+                <LiveCallField className="hidden w-[540px] lg:block" />
+              ) : (
+                <div className="hidden items-start gap-6 lg:flex">
+                  <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>
                   <ButtonLink href={HERO.secondaryCta.href} variant="glass">
                     {HERO.secondaryCta.label}
                   </ButtonLink>
-                )}
-              </div>
+                </div>
+              )}
               <WatchVideoButton onClick={() => setModalOpen(true)} />
             </div>
-            {HERO.phoneField ? <LiveCallField variant="glass" className="hero-fade hidden lg:flex" /> : null}
           </div>
         </div>
       </div>
 
       <div className={cn("flex flex-col items-center gap-6 pt-6 pb-8 md:gap-7 md:pt-8 md:pb-10 lg:hidden", GUTTER)}>
         <p className="hero-copy text-body-md text-secondary max-w-[520px] text-center">{HERO.subtitle}</p>
-        <div className="flex flex-col items-center gap-6 md:flex-row">
-          <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>
-          {HERO.phoneField ? null : (
+        {HERO.phoneField ? (
+          <LiveCallField />
+        ) : (
+          <div className="flex flex-col items-center gap-6 md:flex-row">
+            <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>
             <ButtonLink href={HERO.secondaryCta.href} variant="secondary">
               {HERO.secondaryCta.label}
             </ButtonLink>
-          )}
-        </div>
-        {HERO.phoneField ? <LiveCallField /> : null}
+          </div>
+        )}
       </div>
 
       {modalOpen ? <VideoModal video={content.video} onClose={() => setModalOpen(false)} /> : null}
