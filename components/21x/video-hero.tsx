@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 import { useAiChatWidgetStore } from "@/stores/ai-chat-widget-store";
+import { LiveCallField } from "./live-call-field";
 import { BUTTON_HOVER, ButtonLink, CONTAINER, GUTTER, Mark21X } from "./ui";
 
 export type HeroVideo = {
@@ -28,6 +29,8 @@ export type VideoHeroContent = {
   subtitle: string;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
+  /** The "Get a live demo call" phone field instead of the second button (homepage; Khalid, 11/17). */
+  phoneField?: boolean;
   video: HeroVideo;
   /** One live card per 4 s scene, then the closing line over the last scene. */
   scenes: readonly HeroScene[];
@@ -436,12 +439,15 @@ export function VideoHero({
             <div className="hero-fade flex flex-wrap items-center gap-6">
               <div className="hidden items-start gap-6 lg:flex">
                 <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>
-                <ButtonLink href={HERO.secondaryCta.href} variant="glass">
-                  {HERO.secondaryCta.label}
-                </ButtonLink>
+                {HERO.phoneField ? null : (
+                  <ButtonLink href={HERO.secondaryCta.href} variant="glass">
+                    {HERO.secondaryCta.label}
+                  </ButtonLink>
+                )}
               </div>
               <WatchVideoButton onClick={() => setModalOpen(true)} />
             </div>
+            {HERO.phoneField ? <LiveCallField variant="glass" className="hero-fade hidden lg:flex" /> : null}
           </div>
         </div>
       </div>
@@ -450,10 +456,13 @@ export function VideoHero({
         <p className="hero-copy text-body-md text-secondary max-w-[520px] text-center">{HERO.subtitle}</p>
         <div className="flex flex-col items-center gap-6 md:flex-row">
           <ButtonLink href={HERO.primaryCta.href}>{HERO.primaryCta.label}</ButtonLink>
-          <ButtonLink href={HERO.secondaryCta.href} variant="secondary">
-            {HERO.secondaryCta.label}
-          </ButtonLink>
+          {HERO.phoneField ? null : (
+            <ButtonLink href={HERO.secondaryCta.href} variant="secondary">
+              {HERO.secondaryCta.label}
+            </ButtonLink>
+          )}
         </div>
+        {HERO.phoneField ? <LiveCallField /> : null}
       </div>
 
       {modalOpen ? <VideoModal video={content.video} onClose={() => setModalOpen(false)} /> : null}

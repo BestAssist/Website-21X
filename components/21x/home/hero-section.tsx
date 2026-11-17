@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { HERO } from "@/data/home-21x";
+import { HERO, LIVE_CALL_FIELD } from "@/data/home-21x";
 import { Mark21X } from "../ui";
 import { VideoHero } from "../video-hero";
 
@@ -10,6 +10,7 @@ export default function HeroSection() {
       trackWidget
       content={{
         ...HERO,
+        phoneField: LIVE_CALL_FIELD.show,
         lines: [
           ...HERO.lines,
           <Fragment key="powered">

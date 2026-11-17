@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
-import { CTA_SECTION, HERO } from "@/data/home-21x";
+import { CTA_SECTION, HERO, LIVE_CALL_FIELD } from "@/data/home-21x";
 import { cn } from "@/lib/utils";
+import { LiveCallField } from "../live-call-field";
 import { ButtonLink, Mark21X, Section, TITLE_DISPLAY } from "../ui";
 
-/** The closing call to action; industry pages pass their own title and line. */
+/** The closing call to action; industry pages pass their own title and line. The phone field takes the place of "Hear a live AI call" (Khalid, 11/17). */
 export default function ClosingCtaSection({ title, subtitle }: { title?: ReactNode; subtitle?: ReactNode }) {
   return (
     <Section id="get-started" tone="brand" innerClassName="flex flex-col items-center gap-6 text-center">
@@ -27,9 +28,13 @@ export default function ClosingCtaSection({ title, subtitle }: { title?: ReactNo
         <ButtonLink href={HERO.primaryCta.href} size="lg">
           {HERO.primaryCta.label}
         </ButtonLink>
-        <ButtonLink href={HERO.secondaryCta.href} size="lg" variant="secondary">
-          {HERO.secondaryCta.label}
-        </ButtonLink>
+        {LIVE_CALL_FIELD.show ? (
+          <LiveCallField />
+        ) : (
+          <ButtonLink href={HERO.secondaryCta.href} size="lg" variant="secondary">
+            {HERO.secondaryCta.label}
+          </ButtonLink>
+        )}
       </div>
       <p className="text-body-sm text-secondary">{CTA_SECTION.footnote}</p>
     </Section>

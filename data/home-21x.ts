@@ -14,6 +14,17 @@ export const SITE_LINKS = {
   developers: "/contact",
 } as const;
 
+/**
+ * "Get a live demo call": the phone field that takes the place of the "Hear a live AI call" button in the hero, the
+ * closing call to action and under the industry conversation cards (Khalid, 11/17: one of the top lead drivers).
+ * show: false brings the button back.
+ */
+export const LIVE_CALL_FIELD = {
+  show: true,
+  title: "Get a live demo call",
+  helper: "Enter your number and experience 21X in action — instantly.",
+};
+
 export const HERO = {
   lines: ["Every conversation", "Every channel"],
   subtitle:

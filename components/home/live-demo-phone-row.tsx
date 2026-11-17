@@ -5,7 +5,7 @@ import {
   sanitizeE164Candidate,
   toE164IfValid,
 } from "@/components/_ui/phone-e164-input";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Button from "@/components/_ui/button";
 import { cn } from "@/lib/utils";
 import { useAiChatWidgetStore } from "@/stores/ai-chat-widget-store";
@@ -23,7 +23,6 @@ export type LiveDemoPhoneRowProps = {
 /**
  * Original live-demo layout: gray row, inner flex without border, E.164 input, submit arrow as button.
  */
-const ERROR_ID = "live-demo-phone-error";
 
 /** Animated bottom edge: same blue → fade as solution tabs / CRM accent lines. */
 function LiveDemoAnimatedBorder({ color = "#006FFF" }: { color?: string }) {
@@ -50,6 +49,8 @@ function LiveDemoAnimatedBorder({ color = "#006FFF" }: { color?: string }) {
 
 export function LiveDemoPhoneRow({ onSubmitPhone, trackInView = true, tone = "default" }: LiveDemoPhoneRowProps) {
   const accent = tone === "brand" ? "#009B49" : "#006FFF";
+  // Several phone rows can share a page (hero, cards, closing call to action, widget), so each error line has its own id.
+  const ERROR_ID = `live-demo-phone-error-${useId()}`;
   const raw = useLiveDemoAiCallStore((s) => s.phoneRaw);
   const setPhoneRaw = useLiveDemoAiCallStore((s) => s.setPhoneRaw);
   const submitted = useLiveDemoAiCallStore((s) => s.submitted);

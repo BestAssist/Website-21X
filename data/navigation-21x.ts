@@ -46,9 +46,9 @@ export const HEADER_NAV: readonly NavGroup[] = [
   {
     label: "Industries",
     links: INDUSTRY_LINKS,
-    // The panel ends on a call to action to the Contact page (Khalid, 11/16).
+    // The panel ends on a call to action to the Contact page (Khalid, 11/16; wording 11/17).
     panel: {
-      note: "21X AI can be used across many industries.",
+      note: "21X AI is capable across various industries. Ask us about how we can support your business.",
       more: { label: "Contact Us", href: SITE_LINKS.contact },
     },
   },

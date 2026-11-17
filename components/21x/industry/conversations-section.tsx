@@ -1,7 +1,8 @@
-import { SITE_LINKS } from "@/data/home-21x";
+import { LIVE_CALL_FIELD, SITE_LINKS } from "@/data/home-21x";
 import type { IndustryPage } from "@/data/industries-21x";
 import { getIndustryAgent, SHOW_INDUSTRY_AGENT_BUTTONS, tryAgentHref } from "@/data/try-agents-21x";
 import { cn } from "@/lib/utils";
+import { LiveCallField } from "../live-call-field";
 import { Reveal } from "../reveal";
 import { ButtonLink, CARD_HOVER, Section, SectionHeader } from "../ui";
 import { ChannelIcon } from "./chat";
@@ -11,7 +12,8 @@ import { FeaturedVoiceDemo } from "./voice-call-player";
 /**
  * Three real scenarios for the industry, each with its channel and a link to hear a live AI call; a card with a recorded
  * example opens it instead, and a card can go without the link (Khalid, 11/12). The industry's featured voice demo
- * sits above the cards (data/voice-calls-21x.ts; Khalid, 11/15).
+ * sits above the cards (data/voice-calls-21x.ts; Khalid, 11/15). With the phone field on (Khalid, 11/17), the cards drop
+ * "Hear a live AI call" and one "Get a live demo call" field sits under them.
  */
 export default function ConversationsSection({ industry }: { industry: IndustryPage }) {
   const { conversations } = industry;
@@ -36,7 +38,7 @@ export default function ConversationsSection({ industry }: { industry: IndustryP
             <p className="text-body-md text-secondary flex-1">{item.text}</p>
             {item.example ? (
               <ConversationExampleButton example={item.example} />
-            ) : item.link === false ? null : (
+            ) : item.link === false || LIVE_CALL_FIELD.show ? null : (
               <ButtonLink href={liveCallHref} variant="tertiary" className="w-fit">
                 Hear a live AI call
               </ButtonLink>
@@ -44,6 +46,11 @@ export default function ConversationsSection({ industry }: { industry: IndustryP
           </article>
         ))}
       </Reveal>
+      {LIVE_CALL_FIELD.show ? (
+        <div className="flex justify-center">
+          <LiveCallField />
+        </div>
+      ) : null}
     </Section>
   );
 }

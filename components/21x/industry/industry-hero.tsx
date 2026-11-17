@@ -1,4 +1,4 @@
-import { HERO } from "@/data/home-21x";
+import { HERO, LIVE_CALL_FIELD } from "@/data/home-21x";
 import type { IndustryPage } from "@/data/industries-21x";
 import { getIndustryAgent, SHOW_INDUSTRY_AGENT_BUTTONS, tryAgentHref } from "@/data/try-agents-21x";
 import { VideoHero } from "../video-hero";
@@ -19,6 +19,8 @@ export default function IndustryHero({ industry }: { industry: IndustryPage }) {
         subtitle: hero.subtitle,
         primaryCta: HERO.primaryCta,
         secondaryCta,
+        // Without an agent button, the phone field takes the place of "Hear a live AI call" here too.
+        phoneField: LIVE_CALL_FIELD.show && !agent?.buttonLabel,
         video: hero.video,
         scenes: hero.scenes.map((scene) => ({ ...scene, industry: industry.name })),
         closing: hero.closing,
