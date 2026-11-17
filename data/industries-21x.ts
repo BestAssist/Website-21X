@@ -29,8 +29,22 @@ export type UseCaseTab = {
   card: Exchange;
 };
 
-/** A screen recording of a real conversation (Khalid's RCS demos, 11/12), opened from its card. */
-export type ConversationExample = { video: string; poster: string; label: string };
+/** A 9:16 video of a real conversation, shown under its card (Khalid's RCS demos 11/12; one per card, 11/17 5:24 pm). */
+export type ConversationVideo = { src: string; poster: string };
+
+/**
+ * One example card: Voice, RCS or SMS (Khalid, 11/17 5:24 pm: just these three, the best example of each). The 9:16
+ * video goes under the card; until it arrives the frame shows `preview`, the exchange the video will show.
+ * link: false drops "Hear a live AI call" (only shown with the live call field off).
+ */
+export type ConversationItem = {
+  channel: Channel;
+  title: string;
+  text: string;
+  preview: { ask: string; answer: string };
+  video?: ConversationVideo;
+  link?: boolean;
+};
 
 export type IndustryPage = {
   slug: string;
@@ -64,15 +78,12 @@ export type IndustryPage = {
   };
   story: { style: StoryStyle; title: string; subtitle: string; person: string; moments: readonly StoryMoment[]; route?: readonly string[] };
   results: { title: string; first: string | null };
-  /**
-   * hidden: the section stays off the page for now (Insurance, until there are real conversations; Khalid 11/12).
-   * Per card, link: false drops "Hear a live AI call"; example: a recorded conversation shown on the card.
-   */
+  /** hidden: the section stays off the page for now (Insurance, until there are real conversations; Khalid 11/12). */
   conversations: {
     title: string;
     subtitle: string;
     hidden?: boolean;
-    items: readonly { channel: Channel; title: string; text: string; link?: boolean; example?: ConversationExample }[];
+    items: readonly [ConversationItem, ConversationItem, ConversationItem];
   };
   /** The security section title when the industry has its own; otherwise the homepage title. */
   security?: { title: string };
@@ -188,19 +199,26 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       title: "Experience 21X in real fan conversations",
       subtitle: conversationsSubtitle("fans"),
       items: [
-        { channel: "Voice", title: "Season ticket renewal", text: "21X calls members before renewal day, answers questions about seats and payment plans, and renews them on the call." },
         {
-          channel: "SMS",
-          title: "Game-day upgrade",
-          text: "A fan texts about better seats. 21X offers club seats, holds them and sends the upgrade link in seconds.",
-          link: false,
+          channel: "Voice",
+          title: "Season ticket renewal",
+          text: "21X calls members before renewal day, answers questions about seats and payment plans, and renews them on the call.",
+          preview: { ask: "Can I keep my seats and pay monthly?", answer: "Seats kept · Payment plan set" },
         },
         {
           channel: "RCS",
           title: "Lapsed fan win-back",
           text: "Rich messages with seat maps and offers bring back fans who haven't been to a game this season.",
+          preview: { ask: "Any good seats left for Sunday?", answer: "Seat map sent · Offer applied" },
           // Khalid's Detroit Lions game-day RCS demo (11/12).
-          example: { video: "/videos/21x-rcs-example-sports.mp4", poster: `${ASSETS}/industries/sports/rcs-example-poster.jpg`, label: "Watch the RCS example" },
+          video: { src: "/videos/21x-rcs-example-sports.mp4", poster: `${ASSETS}/industries/sports/rcs-example-poster.jpg` },
+        },
+        {
+          channel: "SMS",
+          title: "Game-day upgrade",
+          text: "A fan texts about better seats. 21X offers club seats, holds them and sends the upgrade link in seconds.",
+          preview: { ask: "Any better seats for tonight?", answer: "Club seats held · Upgrade link sent" },
+          link: false,
         },
       ],
     },
@@ -213,15 +231,15 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
     // Hero badge only: "21X AVIATION"; the menu keeps "Private Aviation" (Khalid, 11/13).
     short: "Aviation",
     icon: `${ICONS}/plane.svg`,
-    menuText: "Answer every charter request and coordinate ground services.",
+    menuText: "Answer every charter request and coordinate FBO concierge services.",
     hero: {
       lines: ["Answer every charter request,", "day or night"],
       subtitle:
-        "Quote trips, arrange ground services and keep every passenger informed, with AI that answers and follows up by voice, SMS and email.",
+        "Quote trips, arrange FBO concierge services and keep every passenger informed, with AI that answers and follows up by voice, SMS and email.",
       video: video("aviation"),
       scenes: [
         { channel: "SMS", ask: "I need a jet to Aspen on Friday.", answer: "Charter quote sent" },
-        { channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "Ground services confirmed" },
+        { channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "FBO Concierge confirmed" },
         { channel: "Voice", ask: "Is there a car waiting when we land?", answer: "Car booked · Arrival 2:40 PM" },
         { channel: "SMS", ask: "Can we add one more passenger?", answer: "Manifest updated" },
       ],
@@ -236,7 +254,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
           label: "Charter",
           items: [
             { title: "Instant charter quotes", text: "Clients get aircraft options and a quote the moment they ask, day or night." },
-            { title: "Ground services, arranged", text: "Fuel, catering and cars are confirmed with the FBO before the client has to ask twice." },
+            { title: "FBO Concierge, arranged", text: "Fuel, catering and cars are confirmed with the FBO before the client has to ask twice." },
             { title: "Every passenger kept informed", text: "Manifest changes, timing updates and arrival details go out by text or voice automatically." },
           ],
           card: { channel: "Voice", ask: "I need a jet to Aspen on Friday.", answer: "Charter quote sent" },
@@ -249,7 +267,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
             { title: "Requests answered day and night", text: "Pilots and dispatchers get answers on services and fees at any hour." },
             { title: "Front desk freed up", text: "21X handles routine calls so the team can focus on the people in the lobby." },
           ],
-          card: { channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "Ground services confirmed" },
+          card: { channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "FBO Concierge confirmed" },
         },
         {
           label: "Aircraft owners",
@@ -281,7 +299,7 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       route: ["09:02", "09:20", "13:10", "13:45"],
       moments: [
         { label: "Request", detail: "FRI 08:00", channel: "Voice", ask: "I need a jet to Aspen on Friday.", answer: "Charter quote sent · 2 options" },
-        { label: "Ground services", detail: "READY 08:00", channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "Confirmed with the FBO" },
+        { label: "FBO Concierge", detail: "READY 08:00", channel: "SMS", ask: "Can you have fuel and catering ready by 8?", answer: "Confirmed with the FBO" },
         { label: "Arrival", detail: "LAND 13:10", channel: "Voice", ask: "Is there a car waiting when we land?", answer: "Car booked · 2:40 PM" },
         { label: "Change", detail: "PAX 5 → 6", channel: "SMS", ask: "Can we add one more passenger?", answer: "Manifest updated" },
       ],
@@ -291,15 +309,26 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       title: "Hear 21X in real charter conversations",
       subtitle: conversationsSubtitle("clients and passengers"),
       items: [
-        { channel: "Voice", title: "Charter request", text: "A client calls for a jet on Friday. 21X checks aircraft, sends a quote and confirms the trip." },
+        {
+          channel: "Voice",
+          title: "Charter request",
+          text: "A client calls for a jet on Friday. 21X checks aircraft, sends a quote and confirms the trip.",
+          preview: { ask: "I need a jet to Aspen on Friday.", answer: "Charter quote sent · 2 options" },
+        },
         {
           channel: "RCS",
-          title: "Ground services",
+          title: "FBO Concierge",
           text: "21X confirms fuel, catering and a car with the FBO and texts the client when everything is set.",
+          preview: { ask: "Can you have fuel and catering ready by 8?", answer: "Fuel, catering and car confirmed" },
           // Khalid's FBO RCS demo (11/12): ramp, fuel and a rental car booked with Susquehanna Jet Center.
-          example: { video: "/videos/21x-rcs-example-aviation.mp4", poster: `${ASSETS}/industries/aviation/rcs-example-poster.jpg`, label: "Watch the RCS example" },
+          video: { src: "/videos/21x-rcs-example-aviation.mp4", poster: `${ASSETS}/industries/aviation/rcs-example-poster.jpg` },
         },
-        { channel: "Voice", title: "Passenger change", text: "A late extra passenger is added, the manifest is updated and everyone gets the new details." },
+        {
+          channel: "SMS",
+          title: "Passenger change",
+          text: "A client texts to add a late passenger. 21X updates the manifest and sends everyone the new details.",
+          preview: { ask: "Can we add one more passenger?", answer: "Manifest updated · Details sent" },
+        },
       ],
     },
     cta: { subtitle: "Find out how 21X can turn more client conversations into booked charters, smooth trips and repeat flyers." },
@@ -384,9 +413,24 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       title: "Hear 21X in real conversations",
       subtitle: conversationsSubtitle("borrowers and homeowners"),
       items: [
-        { channel: "Voice", title: "Refinance check-in", text: "21X calls homeowners when rates move, explains their options and books a call with a loan officer." },
-        { channel: "SMS", title: "Home viewing request", text: "A buyer texts about a listing. 21X shares open times, books the viewing and sends a reminder." },
-        { channel: "Email", title: "Document follow-up", text: "21X reminds borrowers about missing documents and answers their questions until the file is complete." },
+        {
+          channel: "Voice",
+          title: "Refinance check-in",
+          text: "21X calls homeowners when rates move, explains their options and books a call with a loan officer.",
+          preview: { ask: "Is now a good time to refinance?", answer: "Options shared · Loan officer call booked" },
+        },
+        {
+          channel: "RCS",
+          title: "Home viewing request",
+          text: "A buyer asks about a listing. 21X sends photos and open times in a rich message, books the viewing and sends a reminder.",
+          preview: { ask: "Can we see this home on Saturday?", answer: "Viewing booked · Saturday 10 AM" },
+        },
+        {
+          channel: "SMS",
+          title: "Document follow-up",
+          text: "21X texts borrowers about missing documents and answers their questions until the file is complete.",
+          preview: { ask: "Which documents are still missing?", answer: "Checklist sent · Upload link shared" },
+        },
       ],
     },
     cta: { subtitle: "Find out how 21X can turn more borrower and homeowner conversations into booked calls, closed loans and repeat business." },
@@ -537,12 +581,23 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       title: "Hear 21X in real applicant conversations",
       subtitle: conversationsSubtitle("applicants and families"),
       items: [
-        { channel: "SMS", title: "Deadline reminder", text: "21X reaches prospective students before a deadline, answers questions and shares the next step." },
-        { channel: "Voice", title: "Student-services request", text: "A student explains what they need. 21X answers, routes or schedules the appropriate campus support." },
         {
-          channel: "Email",
+          channel: "Voice",
+          title: "Student-services request",
+          text: "A student explains what they need. 21X answers, routes or schedules the appropriate campus support.",
+          preview: { ask: "I need to speak with an academic advisor.", answer: "Advising appointment booked · Thursday" },
+        },
+        {
+          channel: "RCS",
           title: "Alumni giving outreach",
-          text: "21X reconnects with an alum, learns which priorities matter and schedules a development conversation when interest is present.",
+          text: "21X reconnects with an alum in a rich message, learns which priorities matter and schedules a development conversation when interest is present.",
+          preview: { ask: "I'd like to support first-generation students.", answer: "Development conversation booked · Tuesday" },
+        },
+        {
+          channel: "SMS",
+          title: "Deadline reminder",
+          text: "21X reaches prospective students before a deadline, answers questions and shares the next step.",
+          preview: { ask: "When is the application due?", answer: "Deadline and checklist sent" },
         },
       ],
     },
@@ -652,9 +707,24 @@ export const INDUSTRY_PAGES: readonly IndustryPage[] = [
       subtitle: conversationsSubtitle("policyholders"),
       hidden: true,
       items: [
-        { channel: "SMS", title: "Adding a new car", text: "A customer texts about a new car. 21X adds it to the policy and sends the updated card." },
-        { channel: "Voice", title: "Rental coverage question", text: "A caller asks if a rental is covered. 21X checks the policy and sends the details." },
-        { channel: "Voice", title: "Claim after a storm", text: "A homeowner calls about fence damage. 21X opens the claim and books the adjuster." },
+        {
+          channel: "Voice",
+          title: "Rental coverage question",
+          text: "A caller asks if a rental is covered. 21X checks the policy and sends the details.",
+          preview: { ask: "Am I covered for a rental?", answer: "Approved answer provided · Details sent" },
+        },
+        {
+          channel: "RCS",
+          title: "Adding a new car",
+          text: "A customer messages about a new car. 21X adds it to the policy and sends the updated ID card in a rich message.",
+          preview: { ask: "I need to add a car to my policy.", answer: "Car added · New ID card sent" },
+        },
+        {
+          channel: "SMS",
+          title: "Claim after a storm",
+          text: "A homeowner texts about fence damage. 21X collects the loss details and books the adjuster.",
+          preview: { ask: "A storm damaged my fence.", answer: "Loss details collected · Adjuster booked" },
+        },
       ],
     },
     security: { title: "Security and governance built for enterprise review" },

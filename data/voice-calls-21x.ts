@@ -15,8 +15,11 @@ export type VoiceDemo = VoiceCall & { title: string; text: string };
 /** The live site, where sample recordings are never shown. */
 export const LIVE_HOSTS: readonly string[] = ["21xai.com", "www.21xai.com"];
 
-/** false = no voice demos anywhere (the pages look as before). */
-export const SHOW_VOICE_DEMOS = true;
+/**
+ * false = no voice demos anywhere. Off since Khalid's 11/17 5:24 pm message: the examples are just Voice, RCS and SMS,
+ * each with its 9:16 video, so the Voice card carries the voice example. true brings the featured demo back.
+ */
+export const SHOW_VOICE_DEMOS = false;
 
 const demo = (file: string, title: string, text: string, sample = true): VoiceDemo => ({
   src: `/audio/voice-demos/${file}`,

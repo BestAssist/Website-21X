@@ -583,11 +583,13 @@ export const OFFERINGS: readonly Offering[] = [
   },
 ];
 
+/** hidden: the badge stays off the site for now (SOC 2 Type II, Khalid 11/17 5:24 pm); delete the line to bring it back. */
 export const COMPLIANCE_SECTION = {
   title: "Enterprise-grade security and compliance",
   badges: [
     {
       name: "SOC 2 Type II",
+      hidden: true,
       text: "Independently audited security controls",
       seal: "soc2-aicpa.png",
       sealAlt: "AICPA SOC 2 seal",
@@ -610,7 +612,9 @@ export const COMPLIANCE_SECTION = {
       seal: "pci-dss.png",
       sealAlt: "PCI DSS seal",
     },
-  ].map((badge) => ({ ...badge, seal: `${ASSETS}/compliance/${badge.seal}` })),
+  ]
+    .filter((badge: { hidden?: boolean }) => !badge.hidden)
+    .map((badge) => ({ ...badge, seal: `${ASSETS}/compliance/${badge.seal}` })),
 };
 
 export const CTA_SECTION = {

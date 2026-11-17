@@ -153,7 +153,7 @@ export function LiveDemoPhoneRow({
           </div>
           <button
             type="submit"
-            className="group flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] leading-[22px] font-semibold whitespace-nowrap text-white transition-colors duration-200 hover:bg-white/10"
+            className="group flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[14px] leading-[22px] font-semibold whitespace-nowrap text-white transition-colors duration-200 hover:bg-white/10 sm:px-6 sm:text-[15px]"
           >
             {submitLabel}
             <svg

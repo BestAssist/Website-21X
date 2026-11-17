@@ -19,7 +19,7 @@ export const INDUSTRIES: readonly Industry[] = [
     slug: "aviation",
     name: "Private Aviation",
     summary:
-      "Deliver exceptional service around the clock. Automate flight requests, coordinate ground services, and connect passengers, operators, and FBOs.",
+      "Deliver exceptional service around the clock. Automate flight requests, coordinate FBO concierge services, and connect passengers, operators, and FBOs.",
     featured: true,
   },
   {

@@ -5,8 +5,8 @@ import { LiveCallField } from "../live-call-field";
 import { ButtonLink, Mark21X, Section, TITLE_DISPLAY } from "../ui";
 
 /**
- * The closing call to action; industry pages pass their own title and line. liveCall (homepage) puts the live call pill
- * next to "Talk to our team"; Product and the industry pages keep just "Talk to our team" (Khalid, 11/17 1:13 pm).
+ * The closing call to action; industry pages pass their own title and line. Every page keeps just "Talk to our team"
+ * (Khalid, 11/17 1:13 pm; the homepage too, 5:24 pm); liveCall would put the live call pill next to it.
  */
 export default function ClosingCtaSection({
   title,

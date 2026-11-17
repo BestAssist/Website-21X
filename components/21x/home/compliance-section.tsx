@@ -8,9 +8,9 @@ export default function ComplianceSection({ joined = true, title = COMPLIANCE_SE
   return (
     <Section id="security" className={cn(joined && "pt-0! md:pt-0! lg:pt-0!")} innerClassName="flex flex-col gap-10 lg:gap-12">
       <h2 className={cn(TITLE_SECTION, "text-primary text-center")}>{title}</h2>
-      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-6 md:grid-cols-3">
         {COMPLIANCE_SECTION.badges.map((badge) => (
-          <li key={badge.name} className={cn("group bg-primary border-primary flex items-center gap-3.5 rounded-2xl border p-5 lg:h-[108px]", CARD_HOVER)}>
+          <li key={badge.name} className={cn("group bg-primary border-primary flex items-center gap-3.5 rounded-2xl border p-5 md:flex-col md:items-start lg:h-[108px] lg:flex-row lg:items-center", CARD_HOVER)}>
             {/* On hover the seal turns once around its vertical axis like a coin. */}
             <span className="size-14 shrink-0 [perspective:420px]">
               <span className="coin-turn relative block size-full">
