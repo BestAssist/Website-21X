@@ -1,6 +1,7 @@
 import Button from "@/components/_ui/button";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { LIVE_CALL_FIELD } from "@/data/home-21x";
 import type { PricingComparisonContent } from "@/sanity/pricing-types";
 
 export const DEFAULT_PRICING_COMPARISON_CONTENT: PricingComparisonContent = {
@@ -174,6 +175,14 @@ export default function PricingComparisonCardsSection({
               );
             })}
           </div>
+          {/* Moved here from the hero, where the live call pill took its place (Khalid, 11/17 1:13 pm). */}
+          {LIVE_CALL_FIELD.show ? (
+            <div className="flex justify-center px-4 pt-4 pb-10 md:pb-12">
+              <Link href="/product">
+                <Button variant="secondary">See how it works</Button>
+              </Link>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

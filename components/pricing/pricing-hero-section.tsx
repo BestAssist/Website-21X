@@ -3,6 +3,8 @@
 import { Text21X } from "@/components/_ui/rich-heading";
 import Link from "next/link";
 import Button from "@/components/_ui/button";
+import { LiveCallField } from "@/components/21x/live-call-field";
+import { LIVE_CALL_FIELD } from "@/data/home-21x";
 import type { PricingHeroContent } from "@/sanity/pricing-types";
 
 export type BillingCycle = "monthly" | "annual";
@@ -127,15 +129,21 @@ export default function PricingHeroSection({
               </div>
             ) : null}
 
-            {/* Hero CTAs are shared across the site and stay hardcoded. */}
-            <div className="flex items-center justify-center gap-4">
-              <Link href="/try">
-                <Button variant="primary">Try the AI</Button>
-              </Link>
-              <Link href="/product">
-                <Button variant="secondary">See how It Works</Button>
-              </Link>
-            </div>
+            {/* Just the live call pill here; "See how it works" sits under the plan cards (Khalid, 11/17 1:13 pm). */}
+            {LIVE_CALL_FIELD.show ? (
+              <div className="design-21x flex w-full justify-center bg-transparent px-4">
+                <LiveCallField />
+              </div>
+            ) : (
+              <div className="flex items-center justify-center gap-4">
+                <Link href="/try">
+                  <Button variant="primary">Try the AI</Button>
+                </Link>
+                <Link href="/product">
+                  <Button variant="secondary">See how It Works</Button>
+                </Link>
+              </div>
+            )}
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-1 border-t border-[#E5E7EB] py-6 md:gap-[19px] md:px-6">

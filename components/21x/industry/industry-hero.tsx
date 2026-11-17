@@ -19,8 +19,8 @@ export default function IndustryHero({ industry }: { industry: IndustryPage }) {
         subtitle: hero.subtitle,
         primaryCta: HERO.primaryCta,
         secondaryCta,
-        // Without an agent button, the phone field takes the place of "Hear a live AI call" here too.
-        phoneField: LIVE_CALL_FIELD.show && !agent?.buttonLabel,
+        // The live call pill in place of both buttons, "Talk to the X agent" included (Khalid, 11/17 1:13 pm).
+        phoneField: LIVE_CALL_FIELD.show,
         video: hero.video,
         scenes: hero.scenes.map((scene) => ({ ...scene, industry: industry.name })),
         closing: hero.closing,

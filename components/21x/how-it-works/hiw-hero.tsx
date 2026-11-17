@@ -5,6 +5,8 @@ import Badge from "@/components/_ui/badge";
 import { DEFAULT_HERO_BUTTONS_CONTENT } from "@/components/how-it-works/hero-buttons";
 import type { HeroButtonsContent } from "@/sanity/how-it-works-types";
 import { PRODUCT_CRMS, PRODUCT_HERO } from "@/data/product-21x";
+import { LIVE_CALL_FIELD } from "@/data/home-21x";
+import { LiveCallField } from "../live-call-field";
 import ReskinHero from "../reskin-hero";
 import { HiwIcon, OUTCOME_ICONS, SOURCE_ICONS, iconFor } from "./icons";
 import "./hiw.css";
@@ -52,26 +54,35 @@ export default function HiwHero({
               <span className="rk-21x">{PRODUCT_HERO.title.mark}</span>
             </h1>
             <p className="hiw-hero-line">{PRODUCT_HERO.subtitle}</p>
-            <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row">
-              {primary ? (
-                <Link
-                  href={primary.href || "/try"}
-                  target={isExternal(primary.href || "") ? "_blank" : undefined}
-                >
-                  <Button variant="primary">{primary.label}</Button>
-                </Link>
-              ) : null}
-              {secondary ? (
-                <Link
-                  href={secondary.href || "/contact"}
-                  target={
-                    isExternal(secondary.href || "") ? "_blank" : undefined
-                  }
-                >
-                  <Button variant="secondary">{secondary.label}</Button>
-                </Link>
-              ) : null}
-            </div>
+            {/* The live call pill in place of the two buttons (Khalid, 11/17 1:13 pm); show: false brings them back. */}
+            {LIVE_CALL_FIELD.show ? (
+              <div className="design-21x mt-3 flex w-full justify-center bg-transparent">
+                <LiveCallField />
+              </div>
+            ) : (
+              <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row">
+                {primary ? (
+                  <Link
+                    href={primary.href || "/try"}
+                    target={
+                      isExternal(primary.href || "") ? "_blank" : undefined
+                    }
+                  >
+                    <Button variant="primary">{primary.label}</Button>
+                  </Link>
+                ) : null}
+                {secondary ? (
+                  <Link
+                    href={secondary.href || "/contact"}
+                    target={
+                      isExternal(secondary.href || "") ? "_blank" : undefined
+                    }
+                  >
+                    <Button variant="secondary">{secondary.label}</Button>
+                  </Link>
+                ) : null}
+              </div>
+            )}
             <dl className="hiw-stats">
               {PRODUCT_HERO.stats.map((stat) => (
                 <div key={stat.value}>

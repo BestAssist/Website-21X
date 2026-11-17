@@ -4,8 +4,20 @@ import { cn } from "@/lib/utils";
 import { LiveCallField } from "../live-call-field";
 import { ButtonLink, Mark21X, Section, TITLE_DISPLAY } from "../ui";
 
-/** The closing call to action; industry pages pass their own title and line. The phone field takes the place of "Hear a live AI call" (Khalid, 11/17). */
-export default function ClosingCtaSection({ title, subtitle }: { title?: ReactNode; subtitle?: ReactNode }) {
+/**
+ * The closing call to action; industry pages pass their own title and line. liveCall (homepage) puts the live call pill
+ * next to "Talk to our team"; Product and the industry pages keep just "Talk to our team" (Khalid, 11/17 1:13 pm).
+ */
+export default function ClosingCtaSection({
+  title,
+  subtitle,
+  liveCall = false,
+}: {
+  title?: ReactNode;
+  subtitle?: ReactNode;
+  liveCall?: boolean;
+}) {
+  const showLiveCall = liveCall && LIVE_CALL_FIELD.show;
   return (
     <Section id="get-started" tone="brand" innerClassName="flex flex-col items-center gap-6 text-center">
       <h2 className={cn(TITLE_DISPLAY, "text-primary text-balance")}>
@@ -25,17 +37,16 @@ export default function ClosingCtaSection({ title, subtitle }: { title?: ReactNo
         )}
       </p>
       {/* The live call pill is wide, so tablets stack it under the button and laptops put them side by side. */}
-      <div className={cn("flex flex-col items-center gap-6", LIVE_CALL_FIELD.show ? "lg:flex-row" : "md:flex-row")}>
+      <div className={cn("flex flex-col items-center gap-6", showLiveCall ? "lg:flex-row" : "md:flex-row")}>
         <ButtonLink href={HERO.primaryCta.href} size="lg">
           {HERO.primaryCta.label}
         </ButtonLink>
-        {LIVE_CALL_FIELD.show ? (
-          <LiveCallField />
-        ) : (
+        {showLiveCall ? <LiveCallField /> : null}
+        {liveCall && !LIVE_CALL_FIELD.show ? (
           <ButtonLink href={HERO.secondaryCta.href} size="lg" variant="secondary">
             {HERO.secondaryCta.label}
           </ButtonLink>
-        )}
+        ) : null}
       </div>
       <p className="text-body-sm text-secondary">{CTA_SECTION.footnote}</p>
     </Section>

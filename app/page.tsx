@@ -29,7 +29,7 @@ export default function HomePage() {
       <ProductSection />
       <BuildSection />
       <ComplianceSection />
-      <ClosingCtaSection />
+      <ClosingCtaSection liveCall />
       <SiteFooter />
     </main>
   );
