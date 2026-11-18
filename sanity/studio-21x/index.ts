@@ -6,7 +6,9 @@
  * schemaTypes/21x and are added next to the existing types:
  *
  *   schemaTypes: [...schemaTypes, ...schemaTypes21x]
- *   structure: (S) => structure21x(S, {current: [pricing, about, contact, try, news], older: [home, header, footer, ...]})
+ *   structure: structure21x
+ *
+ * older.ts says which older Structurely types are reused, which change and which are retired; the menu follows it.
  *
  * The Studio also needs @sanity/icons in its dependencies (it comes with sanity; listed so the import is explicit).
  *
