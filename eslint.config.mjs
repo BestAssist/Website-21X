@@ -18,6 +18,8 @@ const eslintConfig = [
       "out/**",
       "build/**",
       "next-env.d.ts",
+      // Studio schemas (they import "sanity", installed only in the Studio).
+      "sanity/studio-21x/**",
     ],
   },
 ];
