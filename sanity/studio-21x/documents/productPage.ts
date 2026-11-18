@@ -1,3 +1,4 @@
+import {RocketIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 
 export const PRODUCT_PAGE_21X_ID = 'productPage21x'
@@ -46,6 +47,7 @@ export const productPage21x = defineType({
   name: 'productPage21x',
   title: 'Product',
   type: 'document',
+  icon: RocketIcon,
   groups: [
     {name: 'top', title: 'Hero and steps', default: true},
     {name: 'steps', title: 'The four steps'},

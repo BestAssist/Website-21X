@@ -1,3 +1,4 @@
+import {ArchiveIcon, CogIcon, EarthGlobeIcon} from '@sanity/icons'
 import type {StructureBuilder} from 'sanity/structure'
 import {HOME_PAGE_21X_ID} from './documents/homePage'
 import {PRODUCT_PAGE_21X_ID} from './documents/productPage'
@@ -16,6 +17,7 @@ const single = (S: StructureBuilder, type: string, title: string) =>
   S.listItem()
     .title(title)
     .id(type)
+    .schemaType(type)
     .child(S.document().schemaType(type).documentId(SINGLETONS_21X[type]).title(title))
 
 /**
@@ -35,6 +37,7 @@ export const structure21x = (
       S.listItem()
         .title('Site')
         .id('site21x')
+        .icon(CogIcon)
         .child(
           S.list()
             .title('Site')
@@ -50,6 +53,7 @@ export const structure21x = (
       S.listItem()
         .title('Industry pages')
         .id('industryPage')
+        .icon(EarthGlobeIcon)
         .child(
           S.documentTypeList('industryPage')
             .title('Industry pages')
@@ -60,5 +64,6 @@ export const structure21x = (
       S.listItem()
         .title('Older content (not on the site)')
         .id('older')
+        .icon(ArchiveIcon)
         .child(S.list().title('Older content, kept for the record').items(older)),
     ])

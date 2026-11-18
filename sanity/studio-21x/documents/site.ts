@@ -1,3 +1,4 @@
+import {CogIcon, MenuIcon, ThListIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 
 export const SITE_SETTINGS_ID = 'siteSettings'
@@ -9,6 +10,7 @@ export const siteSettings = defineType({
   name: 'siteSettings',
   title: 'Site settings',
   type: 'document',
+  icon: CogIcon,
   groups: [
     {name: 'main', title: 'Main', default: true},
     {name: 'switches', title: 'Switches'},
@@ -69,6 +71,7 @@ export const siteHeader21x = defineType({
   name: 'siteHeader21x',
   title: 'Header',
   type: 'document',
+  icon: MenuIcon,
   fields: [
     defineField({name: 'nav', title: 'Menu', type: 'array', of: [{type: 'navGroup'}]}),
     defineField({name: 'signIn', title: 'Sign in', type: 'ctaLink'}),
@@ -82,6 +85,7 @@ export const siteFooter21x = defineType({
   name: 'siteFooter21x',
   title: 'Footer',
   type: 'document',
+  icon: ThListIcon,
   fields: [
     defineField({name: 'tagline', title: 'Tagline', type: 'string'}),
     defineField({

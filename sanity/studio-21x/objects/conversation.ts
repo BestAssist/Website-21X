@@ -1,3 +1,4 @@
+import {CommentIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {channelField} from '../fields'
 
@@ -6,6 +7,7 @@ export const channelExchange = defineType({
   name: 'channelExchange',
   title: 'Live card',
   type: 'object',
+  icon: CommentIcon,
   fields: [
     defineField({
       name: 'industry',
@@ -86,6 +88,7 @@ export const conversationCard = defineType({
   name: 'conversationCard',
   title: 'Example card',
   type: 'object',
+  icon: CommentIcon,
   fields: [
     channelField(),
     defineField({name: 'title', title: 'Title', type: 'string', validation: (Rule) => Rule.required()}),

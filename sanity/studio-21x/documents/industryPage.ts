@@ -1,3 +1,4 @@
+import {EarthGlobeIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {headingFields, hiddenField, pathField, twoLines} from '../fields'
 
@@ -9,6 +10,7 @@ export const industryPage = defineType({
   name: 'industryPage',
   title: 'Industry page',
   type: 'document',
+  icon: EarthGlobeIcon,
   groups: [
     {name: 'page', title: 'Page', default: true},
     {name: 'hero', title: 'Hero'},

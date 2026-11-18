@@ -8,6 +8,8 @@
  *   schemaTypes: [...schemaTypes, ...schemaTypes21x]
  *   structure: (S) => structure21x(S, {current: [pricing, about, contact, try, news], older: [home, header, footer, ...]})
  *
+ * The Studio also needs @sanity/icons in its dependencies (it comes with sanity; listed so the import is explicit).
+ *
  * New documents
  * - Site settings: live call pill, main links, award line, switches, default SEO and share image.
  * - Header and Footer of the new design (the old siteHeader and siteFooter stay for the legal pages until they move).

@@ -1,3 +1,4 @@
+import {BarChartIcon, LinkIcon, LockIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {pathField} from '../fields'
 
@@ -6,6 +7,7 @@ export const metricItem = defineType({
   name: 'metricItem',
   title: 'Number',
   type: 'object',
+  icon: BarChartIcon,
   fields: [
     defineField({name: 'value', title: 'Number', type: 'string', description: 'Such as "78%" or "<1 sec".', validation: (Rule) => Rule.required()}),
     defineField({name: 'label', title: 'Label', type: 'string', validation: (Rule) => Rule.required()}),
@@ -45,6 +47,7 @@ export const securityBadge = defineType({
   name: 'securityBadge',
   title: 'Security badge',
   type: 'object',
+  icon: LockIcon,
   fields: [
     defineField({name: 'name', title: 'Name', type: 'string', validation: (Rule) => Rule.required()}),
     defineField({name: 'text', title: 'Text', type: 'string'}),
@@ -105,6 +108,7 @@ export const ctaLink = defineType({
   name: 'ctaLink',
   title: 'Button',
   type: 'object',
+  icon: LinkIcon,
   fields: [
     defineField({name: 'label', title: 'Label', type: 'string'}),
     defineField({name: 'href', title: 'Link', type: 'string', description: 'A page ("/contact") or a full URL.'}),

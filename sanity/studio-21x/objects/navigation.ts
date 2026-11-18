@@ -1,3 +1,4 @@
+import {LinkIcon, MenuIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {pathField} from '../fields'
 
@@ -6,6 +7,7 @@ export const navItem = defineType({
   name: 'navItem',
   title: 'Link',
   type: 'object',
+  icon: LinkIcon,
   fields: [
     defineField({name: 'label', title: 'Label', type: 'string', validation: (Rule) => Rule.required()}),
     defineField({name: 'href', title: 'Link', type: 'string', description: 'A page ("/pricing") or a full URL.', validation: (Rule) => Rule.required()}),
@@ -20,6 +22,7 @@ export const navGroup = defineType({
   name: 'navGroup',
   title: 'Menu entry',
   type: 'object',
+  icon: MenuIcon,
   fields: [
     defineField({name: 'label', title: 'Label', type: 'string', validation: (Rule) => Rule.required()}),
     defineField({name: 'href', title: 'Link', type: 'string', description: 'Leave empty for a dropdown.'}),

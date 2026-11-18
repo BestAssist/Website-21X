@@ -1,3 +1,4 @@
+import {ImageIcon, PlayIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {pathField} from '../fields'
 
@@ -11,6 +12,7 @@ export const heroVideo = defineType({
   name: 'heroVideo',
   title: 'Hero video',
   type: 'object',
+  icon: PlayIcon,
   options: {collapsible: true, collapsed: true},
   fields: [
     pathField('desktop', 'Desktop video (MP4)', 'video', 'For example /videos/21x-hero-desktop.mp4'),
@@ -31,6 +33,7 @@ export const videoWithPoster = defineType({
   name: 'videoWithPoster',
   title: 'Video',
   type: 'object',
+  icon: PlayIcon,
   fields: [
     pathField('src', 'Video (MP4)', 'video', 'For example /videos/21x-rcs-example-sports.mp4'),
     pathField('poster', 'Poster', 'image', 'Shown until the video plays.'),
@@ -46,6 +49,7 @@ export const logoItem = defineType({
   name: 'logoItem',
   title: 'Logo',
   type: 'object',
+  icon: ImageIcon,
   fields: [
     defineField({name: 'name', title: 'Company', type: 'string', validation: (Rule) => Rule.required()}),
     defineField({name: 'image', title: 'Logo image', type: 'image'}),

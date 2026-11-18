@@ -1,3 +1,4 @@
+import {HomeIcon} from '@sanity/icons'
 import {defineField, defineType} from 'sanity'
 import {headingFields, twoLines} from '../fields'
 
@@ -11,6 +12,7 @@ export const homePage21x = defineType({
   name: 'homePage21x',
   title: 'Homepage',
   type: 'document',
+  icon: HomeIcon,
   groups: [
     {name: 'hero', title: 'Hero', default: true},
     {name: 'sections', title: 'Sections'},
